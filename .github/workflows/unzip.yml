@@ -1,0 +1,21 @@
+name: Auto Unzip
+on:
+  push:
+    paths:
+      - '**.zip'
+permissions:
+  contents: write
+jobs:
+  unzip:
+    runs-on: ubuntu-latest
+    steps:
+      - uses: actions/checkout@v4
+      - run: |
+          find . -name "*.zip" -exec sh -c 'unzip -o "$1" -d . && rm "$1"' _ {} \;
+      - run: |
+          git config user.name "GitHub Action"
+          git config user.email "action@github.com"
+          git add .
+          git commit -m "Unzipped files" || exit 0
+          git push
+
