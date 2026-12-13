@@ -1,0 +1,53 @@
+# AutoWebix — clean URLs (page name only, no .html)
+ErrorDocument 404 /404.html
+DirectoryIndex index.html
+Options -Indexes
+
+# Security headers
+<IfModule mod_headers.c>
+  Header set X-Content-Type-Options "nosniff"
+  Header set X-Frame-Options "SAMEORIGIN"
+  Header set Referrer-Policy "strict-origin-when-cross-origin"
+</IfModule>
+
+# Never serve sensitive files from anywhere in the tree
+<FilesMatch "(^\.ht|\.(sql|sqlite3?|lock|log|env|bak|swp)$|~$)">
+  Require all denied
+</FilesMatch>
+
+RewriteEngine On
+
+# Backend internals stay private (backend/api/*.php and install.php remain reachable;
+# install.php locks itself with 403 once setup is complete)
+RewriteRule ^backend/(config|lib)\.php$ - [F,L]
+RewriteRule ^backend/.*\.(sql|sqlite|lock|log)$ - [F,L]
+
+# Home: /index.html -> /
+RewriteCond %{THE_REQUEST} \s/+index\.html[\s?] [NC]
+RewriteRule ^ / [R=301,L]
+
+# Redirect any .html URL to its clean name (real files like backend/*.php untouched)
+RewriteCond %{THE_REQUEST} \s/+(.+?)\.html[\s?] [NC]
+RewriteCond %1 !^backend/
+RewriteRule ^ /%1 [R=301,L,NE]
+
+# Admin shortcut: /admin opens the Admin Portal login form directly
+# (address bar keeps /admin). /admin/ is normalized to /admin first so the
+# page's relative asset/API paths resolve from the site root.
+RewriteRule ^admin/$ /admin [R=301,L]
+RewriteRule ^admin$ admin-login.html [L]
+
+# Serve clean names from the matching .html file
+RewriteCond %{REQUEST_FILENAME} !-f
+RewriteCond %{REQUEST_FILENAME} !-d
+RewriteRule ^([A-Za-z0-9\-_/]+)$ $1.html [L]
+
+# PWA (workstream F) — additive only; does not relax any deny above.
+# Correct MIME for the web app manifest on hosts without a default mapping.
+AddType application/manifest+json .webmanifest
+# Service worker + manifest must revalidate so PWA updates land promptly.
+<FilesMatch "^(sw\.js|manifest\.webmanifest)$">
+  <IfModule mod_headers.c>
+    Header set Cache-Control "no-cache"
+  </IfModule>
+</FilesMatch>

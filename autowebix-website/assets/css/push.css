@@ -1,0 +1,72 @@
+/* AutoWebix push notifications UI — bell button + compact settings popover.
+   Self-contained; matches the dashboards' dark glass sidebar style. */
+
+.aw-push-wrap { position: relative; }
+.aw-push-btn {
+  width: 100%; min-height: 44px; padding: 10px 12px; border-radius: 12px;
+  display: flex; align-items: center; justify-content: center; gap: 8px;
+  font-size: 12px; font-weight: 700; color: #e2e8f0; cursor: pointer;
+  background: rgba(255,255,255,.05); border: 1px solid rgba(255,255,255,.12);
+  transition: background .15s ease, border-color .15s ease, filter .15s ease;
+}
+.aw-push-btn:hover { background: rgba(255,255,255,.09); }
+.aw-push-btn svg { width: 16px; height: 16px; flex-shrink: 0; }
+.aw-push-btn .aw-push-dot {
+  width: 8px; height: 8px; border-radius: 999px; background: #64748b; flex-shrink: 0;
+}
+.aw-push-btn.is-on { border-color: rgba(52,211,153,.45); color: #a7f3d0; }
+.aw-push-btn.is-on .aw-push-dot { background: #34d399; box-shadow: 0 0 8px rgba(52,211,153,.7); }
+.aw-push-btn.is-blocked { border-color: rgba(251,191,36,.4); color: #fde68a; }
+.aw-push-btn.is-blocked .aw-push-dot { background: #fbbf24; }
+.aw-push-btn.is-warn { border-color: rgba(251,191,36,.4); color: #fde68a; }
+.aw-push-btn.is-warn .aw-push-dot { background: #fbbf24; box-shadow: 0 0 8px rgba(251,191,36,.6); }
+.aw-push-btn[disabled] { opacity: .65; cursor: wait; }
+.aw-push-hint { margin-top: 6px; text-align: center; font-size: 10px; line-height: 1.45; color: #94a3b8; }
+
+.aw-push-panel {
+  position: fixed; z-index: 99990; width: min(300px, calc(100vw - 24px));
+  background: #0B1328; color: #e2e8f0; border: 1px solid rgba(125,211,252,.28);
+  border-radius: 16px; padding: 16px; box-shadow: 0 24px 60px rgba(0,0,0,.55);
+  font-family: system-ui, -apple-system, "Segoe UI", Roboto, sans-serif;
+}
+.aw-push-panel h4 { margin: 0 0 2px; font-size: 14px; color: #fff; }
+.aw-push-panel .aw-push-sub { margin: 0 0 12px; font-size: 11.5px; color: #94a3b8; line-height: 1.5; }
+.aw-push-panel .aw-push-state {
+  margin: 0 0 4px; padding: 8px 10px; border-radius: 10px;
+  background: rgba(125,211,252,.08); border: 1px solid rgba(125,211,252,.18);
+  font-size: 11.5px; font-weight: 600; color: #bae6fd; line-height: 1.5;
+}
+.aw-push-row {
+  display: flex; align-items: center; justify-content: space-between; gap: 12px;
+  padding: 9px 0; border-top: 1px solid rgba(148,163,184,.14);
+}
+.aw-push-row:first-of-type { border-top: 0; }
+.aw-push-row .aw-push-label { font-size: 13px; font-weight: 600; color: #e2e8f0; }
+.aw-push-row .aw-push-desc { font-size: 11px; color: #94a3b8; margin-top: 1px; line-height: 1.4; }
+.aw-push-switch { position: relative; width: 44px; height: 24px; flex-shrink: 0; }
+.aw-push-switch input { opacity: 0; width: 0; height: 0; position: absolute; }
+.aw-push-switch .aw-push-track {
+  position: absolute; inset: 0; border-radius: 999px; cursor: pointer;
+  background: rgba(148,163,184,.3); transition: background .15s ease;
+}
+.aw-push-switch .aw-push-track::after {
+  content: ""; position: absolute; top: 3px; left: 3px; width: 18px; height: 18px;
+  border-radius: 999px; background: #fff; transition: transform .15s ease;
+}
+.aw-push-switch input:checked + .aw-push-track { background: linear-gradient(135deg, #0450F5, #0EBEF6); }
+.aw-push-switch input:checked + .aw-push-track::after { transform: translateX(20px); }
+.aw-push-switch input:disabled + .aw-push-track { opacity: .45; cursor: not-allowed; }
+.aw-push-test {
+  width: 100%; margin-top: 12px; padding: 10px; border: 0; border-radius: 12px;
+  background: linear-gradient(135deg, #0450F5, #0EBEF6); color: #fff;
+  font-size: 13px; font-weight: 700; cursor: pointer;
+}
+.aw-push-test:hover { filter: brightness(1.12); }
+.aw-push-test[disabled] { opacity: .6; cursor: wait; }
+.aw-push-status { margin-top: 10px; font-size: 11.5px; line-height: 1.5; color: #7dd3fc; min-height: 16px; }
+.aw-push-status.is-error { color: #fca5a5; }
+.aw-push-close {
+  position: absolute; top: 10px; right: 12px; width: 28px; height: 28px;
+  border: 0; border-radius: 8px; background: rgba(255,255,255,.06); color: #cbd5e1;
+  font-size: 15px; line-height: 1; cursor: pointer;
+}

@@ -1,0 +1,576 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8" />
+<script src="/assets/js/app-mode.js"></script>
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>Admin Login | AutoWebix</title>
+  <meta name="description" content="AutoWebix builds custom websites, business software and AI automation for growing businesses. Based in Multan, Pakistan, serving clients worldwide."/>
+  <meta property="og:type" content="website"/>
+  <meta property="og:locale" content="en_PK"/>
+  <meta property="og:site_name" content="AutoWebix"/>
+  <meta property="og:title" content="Admin Login | AutoWebix"/>
+  <meta property="og:description" content="AutoWebix builds custom websites, business software and AI automation for growing businesses. Based in Multan, Pakistan, serving clients worldwide."/>
+  <meta property="og:url" content="https://autowebix.com/admin-login"/>
+  <meta property="og:image" content="https://autowebix.com/assets/images/og/og-share.jpg"/>
+  <meta property="og:image:type" content="image/jpeg"/>
+  <meta property="og:image:width" content="1200"/>
+  <meta property="og:image:height" content="630"/>
+  <meta property="og:image:alt" content="Admin Login | AutoWebix"/>
+  <meta name="twitter:card" content="summary_large_image"/>
+  <meta name="twitter:title" content="Admin Login | AutoWebix"/>
+  <meta name="twitter:description" content="AutoWebix builds custom websites, business software and AI automation for growing businesses. Based in Multan, Pakistan, serving clients worldwide."/>
+  <meta name="twitter:image" content="https://autowebix.com/assets/images/og/og-share.jpg"/>
+  <meta name="twitter:image:alt" content="Admin Login | AutoWebix"/>
+<meta name="robots" content="noindex, nofollow">
+  <link rel="icon" type="image/png" sizes="48x48" href="assets/images/favicons/favicon-48x48.png" />
+<link rel="icon" type="image/png" sizes="96x96" href="assets/images/favicons/favicon-96x96.png" />
+<link rel="icon" type="image/png" sizes="192x192" href="assets/images/favicons/favicon-192x192.png" />
+<link rel="icon" type="image/png" sizes="32x32" href="assets/images/favicons/favicon-32x32.png" />
+  <style>
+@font-face{font-family:'Space Grotesk';font-style:normal;font-weight:300;font-display:swap;src:url(assets/fonts/space-grotesk-latin-300-normal.woff2) format('woff2')}
+@font-face{font-family:'Space Grotesk';font-style:normal;font-weight:400;font-display:swap;src:url(assets/fonts/space-grotesk-latin-400-normal.woff2) format('woff2')}
+@font-face{font-family:'Space Grotesk';font-style:normal;font-weight:500;font-display:swap;src:url(assets/fonts/space-grotesk-latin-500-normal.woff2) format('woff2')}
+@font-face{font-family:'Space Grotesk';font-style:normal;font-weight:600;font-display:swap;src:url(assets/fonts/space-grotesk-latin-600-normal.woff2) format('woff2')}
+@font-face{font-family:'Space Grotesk';font-style:normal;font-weight:700;font-display:swap;src:url(assets/fonts/space-grotesk-latin-700-normal.woff2) format('woff2')}
+@font-face{font-family:'Marcellus';font-style:normal;font-weight:400;font-display:swap;src:url(assets/fonts/marcellus-latin-400-normal.woff2) format('woff2')}
+
+:root {
+  --techguru-base-rgb: 56, 189, 248;
+}
+*, *::before, *::after { box-sizing: border-box; margin: 0; padding: 0; }
+html, body {
+  min-height: 100%;
+  font-family: "Space Grotesk", -apple-system, BlinkMacSystemFont, "Segoe UI", Roboto, sans-serif;
+  background-color: #050914;
+  color: #E2E8F0;
+  -webkit-font-smoothing: antialiased;
+}
+a { text-decoration: none; color: inherit; transition: all 0.22s ease; }
+
+/* Exact Website 3-Dot Preloader */
+.loader {
+  position: fixed;
+  top: 0;
+  left: 0;
+  width: 100%;
+  height: 100%;
+  background: #fff;
+  z-index: 20000;
+  overflow-x: hidden !important;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+}
+.loader div {
+  width: 20px;
+  height: 20px;
+  margin: 0 10px 0;
+  border-radius: 50px;
+  transform-origin: 50% 0;
+  display: inline-block;
+  animation: bouncing 1.4s linear infinite;
+}
+.loader div:last-child { margin: 0; }
+.loader div:nth-child(1) { background-color: rgba(var(--techguru-base-rgb), 1.0); }
+.loader div:nth-child(2) { background-color: rgba(var(--techguru-base-rgb), 0.70); animation-delay: 0.2s; }
+.loader div:nth-child(3) { background-color: rgba(var(--techguru-base-rgb), 0.40); animation-delay: 0.4s; }
+@keyframes bouncing {
+  0%, 100% { transform: translateY(0) scale(1, 1); animation-timing-function: ease-in; }
+  45% { transform: translateY(50px) scale(1, 1); animation-timing-function: linear; }
+  50% { transform: translateY(50px) scale(1.5, 0.5); animation-timing-function: linear; }
+  55% { transform: translateY(50px) scale(1, 1); animation-timing-function: ease-out; }
+}
+.loader.js-preloader {
+  background: #050914 !important;
+  transition: opacity 0.4s ease, visibility 0.4s ease;
+}
+.loader.js-preloader.hide {
+  opacity: 0;
+  visibility: hidden;
+  pointer-events: none;
+}
+
+/* STRICT 50/50 Desktop Side-by-Side Split Layout */
+.auth-shell {
+  min-height: 100vh;
+  width: 100%;
+  display: flex;
+  flex-direction: row;
+  align-items: stretch;
+  background: #050914;
+}
+.auth-visual {
+  flex: 1 1 52%;
+  width: 52%;
+  min-height: 100vh;
+  position: relative;
+  display: flex;
+  flex-direction: column;
+  justify-content: space-between;
+  padding: 40px 48px;
+  background-size: cover;
+  background-position: center;
+  overflow: hidden;
+  border-right: 1px solid rgba(56, 189, 248, 0.16);
+}
+.auth-visual::before {
+  content: "";
+  position: absolute;
+  inset: 0;
+  background:
+    radial-gradient(ellipse 70% 55% at 20% 15%, rgba(4, 80, 245, 0.34) 0%, transparent 65%),
+    radial-gradient(ellipse 60% 50% at 85% 85%, rgba(14, 190, 246, 0.24) 0%, transparent 65%),
+    linear-gradient(180deg, rgba(5, 9, 20, 0.56) 0%, rgba(5, 9, 20, 0.78) 55%, rgba(5, 9, 20, 0.96) 100%);
+  z-index: 1;
+}
+.auth-visual > * { position: relative; z-index: 2; }
+
+.auth-brand-bar {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  gap: 16px;
+}
+.auth-brand-bar img { height: 38px; width: auto; display: block; }
+.auth-back-pill {
+  display: inline-flex;
+  align-items: center;
+  gap: 8px;
+  padding: 9px 16px;
+  border-radius: 999px;
+  background: rgba(5, 9, 20, 0.65);
+  border: 1px solid rgba(255, 255, 255, 0.16);
+  color: #E2E8F0;
+  font-size: 13.5px;
+  font-weight: 600;
+  backdrop-filter: blur(10px);
+}
+.auth-back-pill:hover { border-color: #38BDF8; color: #38BDF8; }
+
+.auth-visual-bottom { max-width: 520px; }
+.auth-kicker {
+  display: inline-flex;
+  align-items: center;
+  gap: 7px;
+  padding: 5px 13px;
+  border-radius: 999px;
+  background: rgba(14, 190, 246, 0.14);
+  border: 1px solid rgba(56, 189, 248, 0.36);
+  color: #38BDF8;
+  font-size: 12px;
+  font-weight: 700;
+  letter-spacing: 0.05em;
+  text-transform: uppercase;
+  margin-bottom: 16px;
+}
+.auth-visual-bottom h1 {
+  font-size: clamp(32px, 3vw, 44px);
+  font-weight: 700;
+  line-height: 1.15;
+  color: #FFFFFF;
+  margin-bottom: 14px;
+}
+.auth-visual-bottom h1 span {
+  color: #38BDF8;
+  font-family: "Marcellus", Georgia, serif;
+  font-weight: 400;
+}
+.auth-visual-bottom > p {
+  font-size: 15.5px;
+  line-height: 1.65;
+  color: #CBD5E1;
+  margin-bottom: 26px;
+}
+.auth-quote-glass {
+  background: rgba(11, 19, 40, 0.74);
+  border: 1px solid rgba(56, 189, 248, 0.24);
+  border-radius: 16px;
+  padding: 20px 22px;
+  backdrop-filter: blur(12px);
+  display: flex;
+  gap: 14px;
+  align-items: flex-start;
+}
+.auth-quote-glass .shield-badge {
+  flex-shrink: 0;
+  width: 42px;
+  height: 42px;
+  border-radius: 12px;
+  background: linear-gradient(135deg, #0450F5 0%, #0EBEF6 100%);
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+  color: #FFFFFF;
+  box-shadow: 0 8px 20px rgba(4, 80, 245, 0.38);
+}
+.auth-quote-text { font-size: 14px; line-height: 1.6; color: #E2E8F0; margin-bottom: 6px; }
+.auth-quote-meta { font-size: 12.5px; color: #94A3B8; font-weight: 600; }
+.auth-quote-meta strong { color: #FFFFFF; }
+
+/* RIGHT 48%: Form Panel */
+.auth-panel {
+  flex: 1 1 48%;
+  width: 48%;
+  min-height: 100vh;
+  display: flex;
+  flex-direction: column;
+  justify-content: center;
+  align-items: center;
+  padding: 36px 44px;
+  background:
+    radial-gradient(ellipse 65% 45% at 85% 10%, rgba(4, 80, 245, 0.16) 0%, transparent 65%),
+    radial-gradient(ellipse 55% 45% at 15% 90%, rgba(124, 58, 237, 0.12) 0%, transparent 65%),
+    #050914;
+}
+.auth-box {
+  width: 100%;
+  max-width: 520px;
+  background: rgba(11, 19, 40, 0.74);
+  border: 1px solid rgba(56, 189, 248, 0.22);
+  border-radius: 24px;
+  padding: 36px 38px;
+  box-shadow: 0 24px 56px rgba(0, 0, 0, 0.48), 0 0 0 1px rgba(255, 255, 255, 0.04) inset;
+  backdrop-filter: blur(14px);
+}
+.auth-mobile-top {
+  display: none;
+  align-items: center;
+  justify-content: space-between;
+  margin-bottom: 24px;
+}
+.auth-mobile-top img { height: 32px; width: auto; }
+
+.admin-badge-row {
+  display: flex;
+  align-items: center;
+  gap: 14px;
+  margin-bottom: 20px;
+}
+.admin-badge {
+  flex-shrink: 0;
+  width: 52px;
+  height: 52px;
+  border-radius: 15px;
+  background: linear-gradient(135deg, #0450F5 0%, #0EBEF6 100%);
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+  color: #FFFFFF;
+  box-shadow: 0 10px 24px rgba(4, 80, 245, 0.40);
+}
+.admin-badge-text .auth-heading { margin-bottom: 2px; }
+.admin-badge-text .auth-sub { margin-bottom: 0; }
+
+.auth-heading { font-size: 27px; font-weight: 700; color: #FFFFFF; margin-bottom: 6px; }
+.auth-sub { font-size: 14px; color: #94A3B8; margin-bottom: 22px; line-height: 1.6; }
+
+.field { margin-bottom: 15px; }
+.field label { display: block; font-size: 13px; font-weight: 600; color: #CBD5E1; margin-bottom: 6px; }
+.input-wrap { position: relative; }
+.input-wrap input {
+  width: 100%;
+  height: 48px;
+  padding: 0 42px 0 16px;
+  border-radius: 11px;
+  background: rgba(5, 9, 20, 0.85);
+  border: 1px solid rgba(255, 255, 255, 0.14);
+  color: #FFFFFF;
+  font-family: inherit;
+  font-size: 14.5px;
+  transition: border-color 0.22s ease, box-shadow 0.22s ease;
+}
+.input-wrap input::placeholder { color: #94A3B8; opacity: 1; }
+.input-wrap input { color-scheme: dark; caret-color: #38BDF8; }
+.input-wrap input:-webkit-autofill { -webkit-text-fill-color: #FFFFFF !important; -webkit-box-shadow: 0 0 0 1000px #050914 inset !important; caret-color: #FFFFFF; }
+.input-wrap input:focus {
+  outline: none;
+  border-color: #0EBEF6;
+  box-shadow: 0 0 0 3px rgba(14, 190, 246, 0.18);
+}
+.eye-btn {
+  position: absolute;
+  right: 12px;
+  top: 50%;
+  transform: translateY(-50%);
+  background: none;
+  border: none;
+  color: #64748B;
+  cursor: pointer;
+  padding: 4px;
+  display: inline-flex;
+}
+.eye-btn:hover { color: #38BDF8; }
+
+.auth-meta-row {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  gap: 12px;
+  margin: 4px 0 22px;
+  font-size: 13.5px;
+}
+.check-wrap {
+  display: flex;
+  align-items: flex-start;
+  gap: 10px;
+  color: #CBD5E1;
+  font-size: 13.5px;
+  line-height: 1.5;
+  cursor: pointer;
+  margin: 6px 0 20px;
+}
+.check-wrap input[type="checkbox"] {
+  width: 18px;
+  height: 18px;
+  accent-color: #0EBEF6;
+  margin-top: 2px;
+  flex-shrink: 0;
+  cursor: pointer;
+}
+.forgot-link { color: #38BDF8; font-weight: 600; }
+.forgot-link:hover { color: #FFFFFF; }
+
+.auth-submit-btn {
+  width: 100%;
+  height: 50px;
+  border: none;
+  border-radius: 12px;
+  background: linear-gradient(135deg, #0450F5 0%, #0EBEF6 100%);
+  color: #FFFFFF;
+  font-family: inherit;
+  font-size: 15.5px;
+  font-weight: 700;
+  cursor: pointer;
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+  gap: 10px;
+  box-shadow: 0 10px 26px rgba(4, 80, 245, 0.34);
+  transition: transform 0.22s ease, box-shadow 0.22s ease;
+}
+.auth-submit-btn:hover {
+  transform: translateY(-2px);
+  box-shadow: 0 14px 32px rgba(14, 190, 246, 0.42);
+}
+.auth-submit-btn:disabled { opacity: 0.65; transform: none; cursor: default; }
+
+.auth-msg {
+  display: none;
+  margin-top: 14px;
+  padding: 12px 15px;
+  border-radius: 10px;
+  font-size: 13.5px;
+  font-weight: 600;
+  line-height: 1.55;
+}
+.auth-msg.error { display: block; background: rgba(239, 68, 68, 0.14); border: 1px solid rgba(239, 68, 68, 0.45); color: #FCA5A5; }
+.auth-msg.ok { display: block; background: rgba(14, 190, 246, 0.14); border: 1px solid rgba(56, 189, 248, 0.45); color: #38BDF8; }
+.auth-msg a { color: #FFFFFF; text-decoration: underline; font-weight: 700; }
+
+.admin-secure-note {
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  gap: 8px;
+  margin-top: 20px;
+  font-size: 12.5px;
+  color: #64748B;
+  font-weight: 600;
+}
+.admin-secure-note svg { color: #38BDF8; flex-shrink: 0; }
+.auth-foot-note { text-align: center; margin-top: 14px; font-size: 13.5px; color: #94A3B8; }
+.auth-foot-note a { color: #38BDF8; font-weight: 700; }
+
+@media (max-width: 960px) {
+  .auth-shell { flex-direction: column; }
+  .auth-visual { display: none; }
+  .auth-panel { width: 100%; flex: 1 1 100%; padding: 28px 20px; }
+  .auth-mobile-top { display: flex; }
+  .auth-box { padding: 28px 22px; }
+}
+@media (max-width: 420px) {
+  .auth-panel { padding: 18px 14px; }
+  .auth-box { padding: 22px 16px; border-radius: 18px; }
+  .auth-box input { font-size: 16px; }
+  .admin-badge { width: 46px; height: 46px; border-radius: 13px; }
+  .auth-heading { font-size: 23px; }
+}
+</style>
+<style>
+/* AutoWebix logo lockup (fix round 2026-12-08) */
+.aw-logo{display:inline-flex;align-items:center;gap:10px;line-height:0}
+.aw-logo img{display:block;width:auto;max-height:none}
+.aw-logo-icon{height:46px;animation:awIconFloat 4.5s ease-in-out infinite;filter:drop-shadow(0 0 6px rgba(56,189,248,.35))}
+.aw-logo-word{height:28px}
+@keyframes awIconFloat{0%,100%{transform:translateY(0)}50%{transform:translateY(-3px)}}
+@media (prefers-reduced-motion:reduce){.aw-logo-icon{animation:none}}
+#sidebar .aw-logo-icon{height:38px}
+#sidebar .aw-logo-word{height:23px}
+</style>
+<!-- AW-PWA head (workstream F) -->
+<link rel="manifest" href="/manifest.webmanifest"/>
+<meta name="theme-color" content="#0B1328"/>
+<link rel="apple-touch-icon" href="/assets/images/pwa/apple-touch-icon.png"/>
+<meta name="apple-mobile-web-app-capable" content="yes"/>
+<meta name="apple-mobile-web-app-status-bar-style" content="black-translucent"/>
+<meta name="apple-mobile-web-app-title" content="AutoWebix"/>
+<!-- /AW-PWA head -->
+</head>
+<body>
+  <!--Start Preloader-->
+  <div class="loader js-preloader" id="roAuthLoader">
+    <div></div>
+    <div></div>
+    <div></div>
+  </div>
+  <!--End Preloader-->
+
+  <div class="auth-shell">
+    <div class="auth-visual" style="background-image: url('assets/images/backgrounds/slider-2-2.jpg');">
+      <div class="auth-brand-bar">
+        <a href="/"><span class="aw-logo"><img class="aw-logo-icon" src="assets/images/resources/autowebix-icon-dark.png" alt=""/><img class="aw-logo-word" src="assets/images/resources/autowebix-wordmark-dark.png" alt="AutoWebix"/></span></a>
+        <a href="/" class="auth-back-pill">← Back to Website</a>
+      </div>
+      <div class="auth-visual-bottom">
+        <span class="auth-kicker"><svg width="13" height="13" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.4" stroke-linecap="round" stroke-linejoin="round"><rect x="3" y="11" width="18" height="11" rx="2"/><path d="M7 11V7a5 5 0 0 1 10 0v4"/></svg> Admin Portal</span>
+        <h1>Command Center. <span>Full Control.</span></h1>
+        <p>Manage leads, clients, projects and live chat for AutoWebix — one secure dashboard for the whole agency.</p>
+        <div class="auth-quote-glass">
+          <span class="shield-badge"><svg width="21" height="21" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round"><path d="M12 22s8-4 8-10V5l-8-3-8 3v7c0 6 8 10 8 10z"/><path d="m9 12 2 2 4-4"/></svg></span>
+          <div>
+            <p class="auth-quote-text">Admin access is fully separated from client accounts. Only the administrator account can sign in here.</p>
+            <div class="auth-quote-meta"><strong>AutoWebix Security</strong> · Protected admin session</div>
+          </div>
+        </div>
+      </div>
+    </div>
+
+    <div class="auth-panel">
+      <div class="auth-box">
+        <div class="auth-mobile-top">
+          <a href="/"><span class="aw-logo"><img class="aw-logo-icon" src="assets/images/resources/autowebix-icon-dark.png" alt=""/><img class="aw-logo-word" src="assets/images/resources/autowebix-wordmark-dark.png" alt="AutoWebix"/></span></a>
+          <a href="/" class="auth-back-pill">← Home</a>
+        </div>
+        <div class="admin-badge-row">
+          <span class="admin-badge"><svg width="26" height="26" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round"><path d="M12 22s8-4 8-10V5l-8-3-8 3v7c0 6 8 10 8 10z"/><path d="m9 12 2 2 4-4"/></svg></span>
+          <div class="admin-badge-text">
+            <h2 class="auth-heading">Admin Portal</h2>
+            <p class="auth-sub">Authorized access only</p>
+          </div>
+        </div>
+        <form id="adminLoginPageForm" novalidate>
+          <div class="field">
+            <label for="adminEmail">Admin Email</label>
+            <div class="input-wrap"><input id="adminEmail" type="email" placeholder="Enter admin email address" autocomplete="username" required></div>
+          </div>
+          <div class="field">
+            <label for="adminPass">Password</label>
+            <div class="input-wrap">
+              <input id="adminPass" type="password" placeholder="Enter admin password" autocomplete="current-password" required>
+              <button type="button" class="eye-btn" data-target="adminPass" aria-label="Toggle Password"><svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M1 12s4-8 11-8 11 8 11 8-4 8-11 8-11-8-11-8z"/><circle cx="12" cy="12" r="3"/></svg></button>
+            </div>
+          </div>
+          <div class="auth-meta-row">
+            <label class="check-wrap" style="margin:0;"><input type="checkbox" checked><span>Remember me</span></label>
+            <a href="/forgot-password?portal=admin" class="forgot-link">Forgot password?</a>
+          </div>
+          <button type="submit" class="auth-submit-btn" id="adminSubmitBtn"><svg width="17" height="17" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.4" stroke-linecap="round" stroke-linejoin="round"><rect x="3" y="11" width="18" height="11" rx="2"/><path d="M7 11V7a5 5 0 0 1 10 0v4"/></svg> Sign In to Admin Dashboard</button>
+          <div id="authMsg" class="auth-msg"></div>
+        </form>
+        <p class="admin-secure-note"><svg width="14" height="14" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.4" stroke-linecap="round" stroke-linejoin="round"><path d="M12 22s8-4 8-10V5l-8-3-8 3v7c0 6 8 10 8 10z"/></svg> Secure admin session · Client accounts cannot sign in here</p>
+      </div>
+    </div>
+  </div>
+
+<script>
+window.addEventListener('load', function() {
+  var loader = document.getElementById('roAuthLoader');
+  if (loader) setTimeout(function() { loader.classList.add('hide'); }, 400);
+});
+
+// Password eye toggle
+document.querySelectorAll('.eye-btn').forEach(function(btn) {
+  btn.addEventListener('click', function() {
+    var inp = document.getElementById(btn.getAttribute('data-target'));
+    if (!inp) return;
+    inp.type = inp.type === 'password' ? 'text' : 'password';
+  });
+});
+
+var msg = document.getElementById('authMsg');
+function showMsg(text, ok) {
+  msg.className = 'auth-msg ' + (ok ? 'ok' : 'error');
+  msg.innerHTML = text;
+}
+function api(path, data) {
+  return fetch('backend/api/csrf.php', { credentials: 'same-origin' })
+    .then(function (r) { return r.json(); })
+    .then(function (j) {
+      var fd = new FormData();
+      Object.keys(data).forEach(function (k) { fd.append(k, data[k]); });
+      fd.append('csrf', (j && j.csrf) || '');
+      return fetch(path, { method: 'POST', body: fd, credentials: 'same-origin' }).then(function (r) {
+        return r.text().then(function (txt) {
+          try { return JSON.parse(txt); } catch (e) { return { ok: false, error: 'Sign-in service is temporarily unavailable. Please try again shortly.' }; }
+        });
+      });
+    })
+    .catch(function () { return { ok: false, error: 'Sign-in service is temporarily unavailable. Please try again shortly.' }; });
+}
+
+// Already signed in? Admins go straight to the dashboard; clients are
+// pointed to their own portal (admin and client logins never mix).
+fetch('backend/api/auth.php?action=me', { credentials: 'same-origin' })
+  .then(function (r) { return r.json(); })
+  .then(function (j) {
+    if (j && j.ok && j.user && j.user.role === 'admin') {
+      try { sessionStorage.setItem('ro_admin_auth', '1'); } catch (e) {}
+      window.location.replace('/admin-dashboard');
+    } else if (j && j.ok && j.user) {
+      if (window.AWAppMode && window.AWAppMode.mode === 'admin') {
+        // Admin app: client login is not available here at all.
+        showMsg('You are signed in with an account that cannot open the Admin Dashboard. Please sign in with the admin account.', false);
+      } else {
+        showMsg('You are signed in as a client. Please use the <a href="/login">Client Login</a> to open your dashboard.', false);
+      }
+    }
+  })
+  .catch(function () {});
+
+var form = document.getElementById('adminLoginPageForm');
+form.addEventListener('submit', function (e) {
+  e.preventDefault();
+  var em = document.getElementById('adminEmail');
+  var pw = document.getElementById('adminPass');
+  var btn = document.getElementById('adminSubmitBtn');
+  if (!/^[^\s@]+@[^\s@]+\.[^\s@]+$/.test(em.value.trim())) {
+    showMsg('Please enter a valid email address.', false); em.focus(); return;
+  }
+  if (pw.value.length < 1) {
+    showMsg('Please enter your password.', false); pw.focus(); return;
+  }
+  btn.disabled = true;
+  api('backend/api/auth.php?action=login', { email: em.value.trim(), password: pw.value, portal: 'admin' })
+    .then(function (j) {
+      if (j && j.ok) {
+        try { sessionStorage.setItem('ro_admin_auth', '1'); } catch (err) {}
+        showMsg('Signed in successfully! Opening your Admin Dashboard...', true);
+        setTimeout(function () {
+          var loader = document.getElementById('roAuthLoader');
+          if (loader) loader.classList.remove('hide');
+          setTimeout(function () { window.location.href = '/admin-dashboard'; }, 350);
+        }, 650);
+      } else {
+        btn.disabled = false;
+        showMsg((j && j.error) || 'Incorrect email or password.', false);
+      }
+    })
+    .catch(function () { btn.disabled = false; showMsg('Network error. Please try again.', false); });
+});
+</script>
+
+<script src="assets/js/backend-bridge.js"></script>
+<!-- AW-PWA script (workstream F) --><script src="/assets/js/pwa.js" defer></script><!-- /AW-PWA script -->
+</body>
+</html>

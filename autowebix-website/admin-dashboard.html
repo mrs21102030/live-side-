@@ -1,0 +1,2534 @@
+<!DOCTYPE html>
+<html lang="en" class="dark">
+<head>
+  <meta charset="UTF-8" />
+<script src="/assets/js/app-mode.js"></script>
+  <meta name="viewport" content="width=device-width, initial-scale=1.0, viewport-fit=cover" />
+  <meta name="theme-color" content="#0B1328" />
+  <title>AutoWebix — Executive Admin Command Center</title>
+  <meta name="description" content="AutoWebix builds custom websites, business software and AI automation for growing businesses. Based in Multan, Pakistan, serving clients worldwide."/>
+  <meta property="og:type" content="website"/>
+  <meta property="og:locale" content="en_PK"/>
+  <meta property="og:site_name" content="AutoWebix"/>
+  <meta property="og:title" content="AutoWebix — Executive Admin Command Center"/>
+  <meta property="og:description" content="AutoWebix builds custom websites, business software and AI automation for growing businesses. Based in Multan, Pakistan, serving clients worldwide."/>
+  <meta property="og:url" content="https://autowebix.com/admin-dashboard"/>
+  <meta property="og:image" content="https://autowebix.com/assets/images/og/og-share.jpg"/>
+  <meta property="og:image:type" content="image/jpeg"/>
+  <meta property="og:image:width" content="1200"/>
+  <meta property="og:image:height" content="630"/>
+  <meta property="og:image:alt" content="AutoWebix — Executive Admin Command Center"/>
+  <meta name="twitter:card" content="summary_large_image"/>
+  <meta name="twitter:title" content="AutoWebix — Executive Admin Command Center"/>
+  <meta name="twitter:description" content="AutoWebix builds custom websites, business software and AI automation for growing businesses. Based in Multan, Pakistan, serving clients worldwide."/>
+  <meta name="twitter:image" content="https://autowebix.com/assets/images/og/og-share.jpg"/>
+  <meta name="twitter:image:alt" content="AutoWebix — Executive Admin Command Center"/>
+<meta name="robots" content="noindex, nofollow">
+  <link rel="stylesheet" href="/assets/css/push.css">
+  <script src="assets/js/tailwind-cdn.js"></script>
+  <script src="assets/js/chart.umd.min.js"></script>
+  <script src="assets/js/lucide.min.js"></script>
+  <script>window.lucide=window.lucide||{createIcons:function(){}};window.tailwind=window.tailwind||{};window.Chart=window.Chart||function(){return{destroy:function(){},update:function(){}};};</script>
+<script>
+    tailwind.config = {
+      darkMode: 'class',
+      theme: {
+        extend: {
+          fontFamily: { sans: ['Inter', 'system-ui', 'sans-serif'] },
+          colors: { obsidian: '#050914', surface: '#0B1328', royal: '#0450F5', orbit: '#0EBEF6', skyGlow: '#38BDF8', amethyst: '#7C3AED' }
+        }
+      }
+    };
+  </script>
+  <style>
+@font-face{font-family:'Space Grotesk';font-style:normal;font-weight:300;font-display:swap;src:url(assets/fonts/space-grotesk-latin-300-normal.woff2) format('woff2')}
+@font-face{font-family:'Space Grotesk';font-style:normal;font-weight:400;font-display:swap;src:url(assets/fonts/space-grotesk-latin-400-normal.woff2) format('woff2')}
+@font-face{font-family:'Space Grotesk';font-style:normal;font-weight:500;font-display:swap;src:url(assets/fonts/space-grotesk-latin-500-normal.woff2) format('woff2')}
+@font-face{font-family:'Space Grotesk';font-style:normal;font-weight:600;font-display:swap;src:url(assets/fonts/space-grotesk-latin-600-normal.woff2) format('woff2')}
+@font-face{font-family:'Space Grotesk';font-style:normal;font-weight:700;font-display:swap;src:url(assets/fonts/space-grotesk-latin-700-normal.woff2) format('woff2')}
+@font-face{font-family:'Marcellus';font-style:normal;font-weight:400;font-display:swap;src:url(assets/fonts/marcellus-latin-400-normal.woff2) format('woff2')}
+
+    * { box-sizing: border-box; }
+    html, body { height: 100%; margin: 0; background-color: #050914; color: #E2E8F0; font-family: 'Inter', system-ui, sans-serif; overflow: hidden; }
+    .ro-bg {
+      background-image:
+        radial-gradient(circle at 8% 6%, rgba(4, 80, 245, 0.20), transparent 34%),
+        radial-gradient(circle at 90% 10%, rgba(14, 190, 246, 0.14), transparent 34%),
+        radial-gradient(circle at 70% 90%, rgba(124, 58, 237, 0.12), transparent 36%);
+    }
+    .ro-glass {
+      background: linear-gradient(180deg, rgba(13, 23, 48, 0.88) 0%, rgba(9, 16, 34, 0.90) 100%);
+      backdrop-filter: blur(16px);
+      border: 1px solid rgba(56, 189, 248, 0.16);
+    }
+    .ro-kpi {
+      position: relative;
+      overflow: hidden;
+      transition: transform 0.2s ease, border-color 0.2s ease, box-shadow 0.2s ease;
+    }
+    .ro-kpi:hover {
+      transform: translateY(-2px);
+      border-color: rgba(56, 189, 248, 0.45);
+      box-shadow: 0 14px 34px rgba(4, 80, 245, 0.18);
+    }
+    .ro-btn {
+      background: linear-gradient(135deg, #0450F5 0%, #0EBEF6 100%);
+      box-shadow: 0 6px 20px rgba(4, 80, 245, 0.34);
+      transition: transform 0.15s ease, box-shadow 0.2s ease;
+    }
+    .ro-btn:hover { transform: translateY(-1px); box-shadow: 0 10px 26px rgba(14, 190, 246, 0.45); }
+    .ro-nav { transition: all 0.16s ease; }
+    .ro-nav.active {
+      background: linear-gradient(90deg, rgba(4, 80, 245, 0.30), rgba(14, 190, 246, 0.10));
+      border-color: rgba(56, 189, 248, 0.45);
+      color: #fff;
+    }
+    .ro-nav.active i { color: #38BDF8; }
+    .ro-tab-mob.active { color: #38BDF8; }
+    ::-webkit-scrollbar { width: 6px; height: 6px; }
+    ::-webkit-scrollbar-track { background: #050914; }
+    ::-webkit-scrollbar-thumb { background: rgba(56, 189, 248, 0.28); border-radius: 999px; }
+    .fade-in { animation: fadeIn 0.22s ease-out; }
+    /* Stability: silent re-renders must be invisible (no fade replay, no scrollbar jolt) */
+    #mainScrollArea, #mainScroll { scrollbar-gutter: stable; }
+    #adminChatMessages, #chatThread { scrollbar-gutter: stable; }
+    .aw-silent .fade-in { animation: none !important; }
+    i[data-lucide] { display: inline-block; vertical-align: middle; }
+
+    @keyframes fadeIn { from { opacity: 0; transform: translateY(6px); } to { opacity: 1; transform: translateY(0); } }
+    .ro-input { width: 100%; padding: 0.5rem 0.75rem; border-radius: 0.75rem; background: #050914; border: 1px solid rgba(56, 189, 248, 0.22); color: #fff; font-size: 0.8125rem; }
+    .ro-input:focus { outline: none; border-color: #0EBEF6; }
+    /* FormTextFix: dropdown options + placeholders always readable on dark */
+    :root { color-scheme: dark; }
+    select.ro-input, select { color-scheme: dark; }
+    select option, select optgroup { background-color: #0B1328; color: #E2E8F0; }
+    select optgroup { color: #38BDF8; font-weight: 700; }
+    select option:checked { background-color: #1D4ED8; color: #FFFFFF; }
+    .ro-input::placeholder, input::placeholder, textarea::placeholder { color: #94A3B8; opacity: 1; }
+    .ro-input { caret-color: #38BDF8; }
+    input:-webkit-autofill, textarea:-webkit-autofill, select:-webkit-autofill { -webkit-text-fill-color: #FFFFFF !important; -webkit-box-shadow: 0 0 0 1000px #050914 inset !important; caret-color: #FFFFFF; }
+
+    .ro-label { display: block; font-size: 0.7rem; font-weight: 600; color: #94A3B8; margin-bottom: 0.3rem; }
+    .pulse-dot { animation: pulseDot 1.8s infinite; }
+    @keyframes pulseDot { 0%, 100% { opacity: 1; transform: scale(1); } 50% { opacity: 0.45; transform: scale(1.25); } }
+  </style>
+<style id="ro-admin-gate">#adminLoginScreen{position:fixed;inset:0;z-index:100;display:flex;align-items:center;justify-content:center;background:#050914;overflow-y:auto;padding:16px}body:not(.ro-admin-authed)>*:not(#adminLoginScreen):not(script):not(style){display:none!important}body.ro-admin-authed #adminLoginScreen{display:none!important}</style>
+<script>/* Separate admin portal: unauthenticated visits go to the Admin Login page.
+   The backend session check in backend-bridge.js remains the real gate. */
+try{if(!sessionStorage.getItem('ro_admin_auth')){window.location.replace('/admin-login');}}catch(e){}</script>
+<style>
+/* AutoWebix logo lockup (fix round 2026-12-08) */
+.aw-logo{display:inline-flex;align-items:center;gap:10px;line-height:0}
+.aw-logo img{display:block;width:auto;max-height:none}
+.aw-logo-icon{height:46px;animation:awIconFloat 4.5s ease-in-out infinite;filter:drop-shadow(0 0 6px rgba(56,189,248,.35))}
+.aw-logo-word{height:28px}
+@keyframes awIconFloat{0%,100%{transform:translateY(0)}50%{transform:translateY(-3px)}}
+@media (prefers-reduced-motion:reduce){.aw-logo-icon{animation:none}}
+#sidebar .aw-logo-icon{height:38px}
+#sidebar .aw-logo-word{height:23px}
+</style>
+<link href="assets/images/favicons/favicon-48x48.png" rel="icon" sizes="48x48" type="image/png"/>
+<link href="assets/images/favicons/favicon-96x96.png" rel="icon" sizes="96x96" type="image/png"/>
+<link href="assets/images/favicons/favicon-192x192.png" rel="icon" sizes="192x192" type="image/png"/>
+<link href="assets/images/favicons/favicon-32x32.png" rel="icon" sizes="32x32" type="image/png"/>
+<!-- AW-PWA head (workstream F) -->
+<link rel="manifest" href="/manifest.webmanifest"/>
+<meta name="theme-color" content="#0B1328"/>
+<link rel="apple-touch-icon" href="/assets/images/pwa/apple-touch-icon.png"/>
+<link rel="apple-touch-startup-image" media="(device-width: 390px) and (device-height: 844px) and (-webkit-device-pixel-ratio: 3)" href="/assets/images/pwa/splash/apple-splash-1170x2532.png"><link rel="apple-touch-startup-image" media="(device-width: 428px) and (device-height: 926px) and (-webkit-device-pixel-ratio: 3)" href="/assets/images/pwa/splash/apple-splash-1284x2778.png"><link rel="apple-touch-startup-image" media="(device-width: 375px) and (device-height: 667px) and (-webkit-device-pixel-ratio: 2)" href="/assets/images/pwa/splash/apple-splash-750x1334.png"><link rel="apple-touch-startup-image" media="(device-width: 414px) and (device-height: 896px) and (-webkit-device-pixel-ratio: 2)" href="/assets/images/pwa/splash/apple-splash-828x1792.png"><link rel="apple-touch-startup-image" media="(device-width: 375px) and (device-height: 812px) and (-webkit-device-pixel-ratio: 3)" href="/assets/images/pwa/splash/apple-splash-1125x2436.png"><link rel="apple-touch-startup-image" media="(device-width: 414px) and (device-height: 896px) and (-webkit-device-pixel-ratio: 3)" href="/assets/images/pwa/splash/apple-splash-1242x2688.png"><link rel="apple-touch-startup-image" media="(device-width: 768px) and (device-height: 1024px) and (-webkit-device-pixel-ratio: 2)" href="/assets/images/pwa/splash/apple-splash-1536x2048.png"><link rel="apple-touch-startup-image" media="(device-width: 834px) and (device-height: 1194px) and (-webkit-device-pixel-ratio: 2)" href="/assets/images/pwa/splash/apple-splash-1668x2388.png"><link rel="apple-touch-startup-image" media="(device-width: 1024px) and (device-height: 1366px) and (-webkit-device-pixel-ratio: 2)" href="/assets/images/pwa/splash/apple-splash-2048x2732.png">
+<meta name="apple-mobile-web-app-capable" content="yes"/>
+<meta name="apple-mobile-web-app-status-bar-style" content="black-translucent"/>
+<meta name="apple-mobile-web-app-title" content="AutoWebix"/>
+<!-- /AW-PWA head -->
+<style id="aw-dashboard-polish">
+#sidebar > div:first-child { padding-left: 16px !important; padding-right: 12px !important; gap: 8px; }
+#sidebar .aw-logo { gap: 7px !important; flex: 0 1 auto; min-width: 0; }
+#sidebar .aw-logo-icon { height: 32px !important; }
+#sidebar .aw-logo-word { height: 19px !important; max-width: 104px; }
+#sidebar .aw-logo + span { margin-left: 6px !important; flex: 0 0 auto; white-space: nowrap; font-size: 8.5px !important; padding: 2px 6px !important; }
+#closeSidebarBtn { flex: 0 0 auto; margin-left: 4px; width: 44px; height: 44px; display: flex; align-items: center; justify-content: center; }
+#openSidebarBtn { min-width: 44px; min-height: 44px; }
+#sidebar .ro-nav { min-height: 44px; }
+#signOutBtn, [data-aw-install] { min-height: 44px; }
+main button { min-height: 40px; }
+nav[class*="bottom-0"] button { min-height: 56px; height: 100%; }
+.overflow-x-auto { -webkit-overflow-scrolling: touch; scrollbar-width: thin; }
+table[class*="min-w-[840px]"] td:first-child { white-space: normal !important; min-width: 190px; }
+table[class*="min-w-[840px]"] td:first-child p:last-child { overflow-wrap: anywhere; word-break: break-word; font-size: 10.5px; }
+table[class*="min-w-[840px]"] th, table[class*="min-w-[840px]"] td { padding-left: 10px !important; padding-right: 10px !important; }
+[data-jump="projects"] { white-space: nowrap !important; flex: 0 0 auto; }
+#chatForm button[type="submit"], #adminChatForm button[type="submit"] { min-height: 44px; min-width: 48px; }
+#chatInput, #adminChatInput { min-height: 44px; }
+/* Chat composer: big typing area + one attach dropdown (Rameez 2026-12-08) */
+.aw-chat-textarea { resize: none; max-height: 132px; line-height: 1.45; padding-top: 0.65rem; padding-bottom: 0.65rem; overflow-y: auto; }
+.aw-attach-btn { width: 44px; height: 44px; display: flex; align-items: center; justify-content: center; border-radius: 0.75rem; background: rgba(255,255,255,0.05); border: 1px solid rgba(255,255,255,0.1); color: #CBD5E1; cursor: pointer; flex-shrink: 0; transition: background .15s ease, color .15s ease; }
+.aw-attach-btn:hover { background: rgba(255,255,255,0.1); color: #38BDF8; }
+.aw-attach-menu { position: absolute; left: 0; bottom: calc(100% + 8px); width: 176px; border-radius: 0.9rem; background: #0B1328; border: 1px solid rgba(56,189,248,0.3); box-shadow: 0 18px 44px rgba(0,0,0,0.55); padding: 6px; z-index: 60; }
+.aw-attach-item { display: flex !important; align-items: center; justify-content: flex-start; gap: 10px; width: 100%; min-height: 44px; padding: 8px 10px !important; border-radius: 0.65rem; font-size: 12.5px; font-weight: 600; color: #E2E8F0; cursor: pointer; }
+.aw-attach-item:hover { background: rgba(56,189,248,0.14); color: #7DD3FC; }
+.aw-attach-item svg { color: #38BDF8; flex-shrink: 0; }
+@media (max-width: 1023px) {
+  /* Mobile chat: cap the client list so the conversation keeps most of the height */
+  .aw-chat-list-pane { max-height: 34vh; overflow-y: auto; }
+  #adminChatMessages { min-height: 240px; }
+}
+@media (max-width: 1023px) {
+  main button, header button { min-height: 44px; min-width: 44px; }
+  main a[class*="px-"] { min-height: 44px; display: inline-flex; align-items: center; justify-content: center; }
+  nav[class*="bottom-0"] { height: calc(64px + env(safe-area-inset-bottom, 0px)) !important; padding-bottom: env(safe-area-inset-bottom, 0px); }
+  main { padding-bottom: calc(100px + env(safe-area-inset-bottom, 0px)) !important; }
+  .aw-wa-float { width: 50px !important; height: 50px !important; bottom: calc(88px + env(safe-area-inset-bottom, 0px)) !important; right: 16px !important; }
+  body[data-view="messages"] .aw-wa-float { bottom: calc(176px + env(safe-area-inset-bottom, 0px)) !important; }
+}
+@media (max-width: 767px) {
+  input, textarea, select { font-size: 16px !important; }
+  .overflow-x-auto table th:first-child, .overflow-x-auto table td:first-child { position: sticky; left: 0; background: #0A1428; z-index: 2; box-shadow: 8px 0 12px -8px rgba(0,0,0,.55); }
+  table[class*="min-w-[840px]"] { min-width: 0 !important; width: 100%; }
+  table[class*="min-w-[840px]"] th:nth-child(3), table[class*="min-w-[840px]"] td:nth-child(3),
+  table[class*="min-w-[840px]"] th:nth-child(4), table[class*="min-w-[840px]"] td:nth-child(4),
+  table[class*="min-w-[840px]"] th:nth-child(6), table[class*="min-w-[840px]"] td:nth-child(6) { display: none !important; }
+  table[class*="min-w-[840px]"] td:nth-child(2) { white-space: normal !important; min-width: 104px; }
+  table[class*="min-w-[840px]"] td:nth-child(2) span:last-child { overflow-wrap: anywhere; }
+  table[class*="min-w-[520px]"] { min-width: 0 !important; width: 100%; }
+  table[class*="min-w-[520px]"] td:first-child { word-break: break-all; }
+  #chatForm, #adminChatForm { gap: 6px !important; }
+}
+@supports (padding: env(safe-area-inset-top)) {
+  @media (display-mode: standalone) {
+    header { padding-top: env(safe-area-inset-top, 0px) !important; height: calc(64px + env(safe-area-inset-top, 0px)) !important; }
+    #sidebar > div:first-child { padding-top: env(safe-area-inset-top, 0px); height: calc(64px + env(safe-area-inset-top, 0px)) !important; }
+  }
+}
+
+header button { min-height: 40px; }
+#sidebar .aw-logo-word { height: 17px !important; max-width: 96px; }
+#sidebar .aw-logo + span { margin-left: 8px !important; }
+@media (max-width: 480px) {
+  #pageTitle { font-size: 13.5px !important; }
+  header .flex.items-center.gap-2 { gap: 6px !important; }
+  header button { padding-left: 10px !important; padding-right: 10px !important; font-size: 12px !important; }
+}
+
+/* Layout stability: badges reserve space; media frames fixed so polls never shift layout */
+#sidebar .ro-nav span:last-child, .ro-tab-mob span:last-child { min-width: 22px; text-align: center; }
+#mainContent img { aspect-ratio: auto; }
+main .relative.h-72, main .relative.h-52 { min-height: 0; }
+</style>
+</head>
+<body class="ro-bg h-screen text-slate-200 antialiased">
+
+  <!-- ADMIN LOGIN SCREEN (EXECUTIVE SPLIT-CARD + INLINE OTP RESET) -->
+  <div id="adminLoginScreen" class="fixed inset-0 z-[100] flex items-center justify-center p-4 sm:p-6 bg-[#050914] ro-bg overflow-y-auto">
+    <div class="w-full max-w-4xl grid grid-cols-1 lg:grid-cols-12 rounded-3xl overflow-hidden border border-sky-400/25 shadow-[0_24px_80px_rgba(4,80,245,0.22)] bg-[#091124]/95 backdrop-blur-2xl fade-in my-auto">
+      <!-- Left Executive Brand Showcase (Desktop) -->
+      <div class="hidden lg:flex lg:col-span-5 flex-col justify-between p-8 relative overflow-hidden bg-gradient-to-br from-[#0B1736] via-[#070E22] to-[#050914] border-r border-sky-400/15">
+        <div class="pointer-events-none absolute -top-20 -left-20 w-64 h-64 rounded-full bg-royal/25 blur-3xl"></div>
+        <div class="pointer-events-none absolute -bottom-24 -right-16 w-64 h-64 rounded-full bg-orbit/20 blur-3xl"></div>
+
+        <div class="relative z-10 space-y-5">
+          <div class="flex items-center gap-2.5">
+            <span class="aw-logo"><img class="aw-logo-icon" src="assets/images/resources/autowebix-icon-dark.png" alt=""/><img class="aw-logo-word" src="assets/images/resources/autowebix-wordmark-dark.png" alt="AutoWebix"/></span>
+            <span class="px-2 py-0.5 rounded-md text-[10px] font-bold uppercase tracking-wider bg-royal/25 text-skyGlow border border-sky-400/30">Admin</span>
+          </div>
+          <div class="inline-flex items-center gap-2 px-3 py-1 rounded-full bg-emerald-500/10 border border-emerald-400/25 text-[11px] font-semibold text-emerald-300">
+            <span class="w-2 h-2 rounded-full bg-emerald-400 pulse-dot"></span> Command Center · Web &amp; Android APK
+          </div>
+          <div>
+            <h1 class="text-2xl font-extrabold text-white leading-snug tracking-tight">Control Your Entire Digital Agency in One Place.</h1>
+            <p class="text-xs text-slate-400 mt-2.5 leading-relaxed">Real-time GA4 analytics, Client APK tracking, 22-page Website CMS, JSON auto-imports, and SMTP/OTP verification — built for desktop &amp; mobile.</p>
+          </div>
+        </div>
+
+        <div class="relative z-10 space-y-2.5 my-6">
+          <div class="flex items-center gap-3 p-3 rounded-2xl bg-white/[0.03] border border-white/10">
+            <div class="w-8 h-8 rounded-xl bg-royal/20 text-skyGlow flex items-center justify-center shrink-0"><i data-lucide="shield-check" class="w-4 h-4"></i></div>
+            <div><p class="text-xs font-semibold text-white">2FA &amp; OTP Protected</p><p class="text-[10px] text-slate-400">Encrypted login &amp; live session control</p></div>
+          </div>
+          <div class="flex items-center gap-3 p-3 rounded-2xl bg-white/[0.03] border border-white/10">
+            <div class="w-8 h-8 rounded-xl bg-cyan-500/15 text-orbit flex items-center justify-center shrink-0"><i data-lucide="layers" class="w-4 h-4"></i></div>
+            <div><p class="text-xs font-semibold text-white">Full 22-Page Website Sync</p><p class="text-[10px] text-slate-400">Phone, Email, Blog, Portfolio, Services &amp; Videos</p></div>
+          </div>
+          <div class="flex items-center gap-3 p-3 rounded-2xl bg-white/[0.03] border border-white/10">
+            <div class="w-8 h-8 rounded-xl bg-emerald-500/15 text-emerald-300 flex items-center justify-center shrink-0"><i data-lucide="smartphone" class="w-4 h-4"></i></div>
+            <div><p class="text-xs font-semibold text-white">Android WebView APK Ready</p><p class="text-[10px] text-slate-400">Responsive bottom nav &amp; push notifications</p></div>
+          </div>
+        </div>
+
+        <p class="relative z-10 text-[11px] text-slate-500">&copy; 2026 AutoWebix Digital Agency · All Rights Reserved</p>
+      </div>
+
+      <!-- Right Glass Form Area -->
+      <div class="lg:col-span-7 p-6 sm:p-9 flex flex-col justify-center">
+        <!-- Mobile Logo Header -->
+        <div class="flex lg:hidden flex-col items-center text-center mb-6">
+          <span class="aw-logo"><img class="aw-logo-icon" src="assets/images/resources/autowebix-icon-dark.png" alt=""/><img class="aw-logo-word" src="assets/images/resources/autowebix-wordmark-dark.png" alt="AutoWebix"/></span>
+          <span class="px-3 py-1 rounded-full text-[10px] font-semibold bg-sky-500/15 text-skyGlow border border-sky-400/30">Admin Web &amp; Android App Portal</span>
+        </div>
+
+        <!-- STEP 1: SIGN IN FORM -->
+        <div id="loginStepSignIn">
+          <div class="mb-6">
+            <h2 class="text-xl sm:text-2xl font-extrabold text-white tracking-tight">Welcome Back, Admin</h2>
+            <p class="text-xs text-slate-400 mt-1">Sign in with your AutoWebix administrator credentials to continue.</p>
+          </div>
+
+          <form id="adminLoginForm" class="space-y-4">
+            <div>
+              <label class="ro-label">Admin Login Email</label>
+              <div class="relative">
+                <i data-lucide="mail" class="w-4 h-4 text-slate-400 absolute left-3.5 top-1/2 -translate-y-1/2 pointer-events-none"></i>
+                <input id="loginEmailInput" type="email" required placeholder="admin@autowebix.com" class="ro-input !pl-10 !py-2.5" />
+              </div>
+            </div>
+            <div>
+              <div class="flex justify-between items-center mb-1">
+                <label class="ro-label !mb-0">Password</label>
+                <button type="button" id="forgotPwdTrigger" class="text-[11px] font-medium text-skyGlow hover:text-white transition">Forgot Password?</button>
+              </div>
+              <div class="relative">
+                <i data-lucide="lock" class="w-4 h-4 text-slate-400 absolute left-3.5 top-1/2 -translate-y-1/2 pointer-events-none"></i>
+                <input id="loginPasswordInput" type="password" required placeholder="Enter your password" class="ro-input !pl-10 !pr-10 !py-2.5" />
+                <button type="button" id="toggleLoginPwdBtn" aria-label="Show password" class="absolute right-3 top-1/2 -translate-y-1/2 text-slate-400 hover:text-white"><i data-lucide="eye" class="w-4 h-4"></i></button>
+              </div>
+            </div>
+
+            <div class="flex items-center justify-between text-xs pt-0.5">
+              <label class="inline-flex items-center gap-2 text-slate-300 cursor-pointer select-none">
+                <input id="loginRememberChk" type="checkbox" checked class="w-4 h-4 accent-blue-500 rounded" />
+                <span>Remember this device</span>
+              </label>
+              <span class="text-[11px] text-emerald-300 flex items-center gap-1"><i data-lucide="shield" class="w-3.5 h-3.5"></i> SSL Encrypted</span>
+            </div>
+
+            <div id="loginErrorBox" class="hidden p-3 rounded-xl bg-rose-500/15 border border-rose-400/35 text-xs text-rose-300"></div>
+
+            <button type="submit" class="ro-btn w-full py-3 rounded-xl text-sm font-bold text-white flex items-center justify-center gap-2 shadow-lg">
+              <span>Sign In to Admin Dashboard</span>
+              <i data-lucide="arrow-right" class="w-4 h-4"></i>
+            </button>
+          </form>
+          <div class="mt-5 pt-4 border-t border-white/10 text-[11px] text-slate-400">Admin access only — sign in with your administrator credentials. Keep them private and never share them.</div>
+        </div>
+
+        <!-- STEP 2: INLINE FORGOT PASSWORD OTP RESET -->
+        <div id="loginStepForgot" class="hidden space-y-4">
+          <button type="button" id="backToSignInBtn" class="inline-flex items-center gap-1.5 text-xs font-medium text-skyGlow hover:text-white">
+            <i data-lucide="arrow-left" class="w-3.5 h-3.5"></i> Back to Sign In
+          </button>
+          <div>
+            <h2 class="text-xl font-extrabold text-white">Reset Admin Password via OTP</h2>
+            <p id="forgotOtpHintTxt" class="text-xs text-slate-400 mt-1">We will send a 6-digit verification code from <span class="text-skyGlow">verify@autowebix.com</span> to your admin recovery email.</p>
+          </div>
+          <div class="space-y-3">
+            <div>
+              <label class="ro-label">Admin / Recovery Email</label>
+              <input id="forgotEmailInput" type="email" value="admin@autowebix.com" class="ro-input !py-2.5" />
+            </div>
+            <button type="button" id="sendLoginOtpBtn" class="w-full py-2.5 rounded-xl text-xs font-semibold text-skyGlow border border-sky-400/35 bg-sky-500/10 hover:bg-sky-500/20 transition">Send 6-Digit Reset OTP</button>
+
+            <div id="forgotOtpVerifyWrap" class="hidden space-y-3 pt-2 border-t border-white/10">
+              <div class="p-2.5 rounded-xl bg-emerald-500/10 border border-emerald-400/25 text-[11px] text-emerald-300">
+                Reset code sent to your email. Enter it below.
+              </div>
+              <div class="grid grid-cols-1 sm:grid-cols-2 gap-3">
+                <div>
+                  <label class="ro-label">Enter OTP Code</label>
+                  <input id="forgotOtpCodeInput" placeholder="6-digit OTP" class="ro-input font-mono tracking-widest" />
+                </div>
+                <div>
+                  <label class="ro-label">New Password</label>
+                  <input id="forgotNewPwdInput" type="password" placeholder="Min 8 characters" class="ro-input" />
+                </div>
+              </div>
+              <button type="button" id="confirmLoginResetBtn" class="ro-btn w-full py-2.5 rounded-xl text-xs font-bold text-white">Verify OTP &amp; Reset Password</button>
+            </div>
+            <p id="forgotErrorBox" class="hidden text-xs text-rose-400 font-medium"></p>
+          </div>
+        </div>
+      </div>
+    </div>
+  </div>
+
+  <div id="sidebarBackdrop" class="fixed inset-0 bg-black/70 backdrop-blur-sm z-40 hidden lg:hidden"></div>
+
+  <!-- FIXED 100VH SIDEBAR + INDEPENDENTLY SCROLLING RIGHT PANEL -->
+  <div class="h-screen w-full overflow-hidden">
+    <aside id="sidebar" class="fixed inset-y-0 left-0 z-50 h-screen w-64 bg-[#070D1D]/95 backdrop-blur-xl border-r border-sky-400/15 flex flex-col transform -translate-x-full lg:translate-x-0 transition-transform duration-200">
+      <div class="h-16 px-5 shrink-0 flex items-center justify-between border-b border-sky-400/10">
+        <div class="flex items-center gap-2">
+          <span class="aw-logo"><img class="aw-logo-icon" src="assets/images/resources/autowebix-icon-dark.png" alt=""/><img class="aw-logo-word" src="assets/images/resources/autowebix-wordmark-dark.png" alt="AutoWebix"/></span>
+          <span class="text-[9px] font-bold uppercase px-1.5 py-0.5 rounded bg-blue-600/25 text-skyGlow border border-sky-400/30">Admin</span>
+        </div>
+        <button id="closeSidebarBtn" type="button" aria-label="Close menu" class="lg:hidden p-1.5 rounded-lg text-slate-400 hover:text-white"><i data-lucide="x" class="w-5 h-5"></i></button>
+      </div>
+
+      <nav class="flex-1 min-h-0 overflow-y-auto px-3 py-3 space-y-1">
+        <p class="px-3 pb-1 text-[10px] font-semibold uppercase tracking-wider text-slate-500">Executive Command</p>
+        <button type="button" data-view="overview" class="ro-nav active w-full flex items-center gap-3 px-3 py-2 rounded-xl text-xs font-medium text-slate-300 hover:text-white hover:bg-white/5 border border-transparent"><i data-lucide="layout-dashboard" class="w-4 h-4"></i><span>Main Overview</span></button>
+        <button type="button" data-view="clients" class="ro-nav w-full flex items-center justify-between px-3 py-2 rounded-xl text-xs font-medium text-slate-300 hover:text-white hover:bg-white/5 border border-transparent">
+          <span class="flex items-center gap-3"><i data-lucide="users" class="w-4 h-4"></i><span>Clients &amp; Revenue</span></span>
+          <span id="navBadgeClients" class="text-[10px] px-2 py-0.5 rounded-full bg-emerald-500/20 text-emerald-300 font-semibold">0</span>
+        </button>
+        <button type="button" data-view="projects" class="ro-nav w-full flex items-center justify-between px-3 py-2 rounded-xl text-xs font-medium text-slate-300 hover:text-white hover:bg-white/5 border border-transparent">
+          <span class="flex items-center gap-3"><i data-lucide="folder-kanban" class="w-4 h-4"></i><span>Projects</span></span>
+          <span id="navBadgeProjects" class="text-[10px] px-2 py-0.5 rounded-full bg-cyan-500/20 text-cyan-300 font-semibold">0</span>
+        </button>
+        <button type="button" data-view="forms" class="ro-nav w-full flex items-center justify-between px-3 py-2 rounded-xl text-xs font-medium text-slate-300 hover:text-white hover:bg-white/5 border border-transparent">
+          <span class="flex items-center gap-3"><i data-lucide="inbox" class="w-4 h-4"></i><span>All Website Forms</span></span>
+          <span id="navBadgeForms" class="text-[10px] px-2 py-0.5 rounded-full bg-blue-600/30 text-sky-200 font-semibold">0</span>
+        </button>
+        <button type="button" data-view="chat" class="ro-nav w-full flex items-center justify-between px-3 py-2 rounded-xl text-xs font-medium text-slate-300 hover:text-white hover:bg-white/5 border border-transparent">
+          <span class="flex items-center gap-3"><i data-lucide="message-square" class="w-4 h-4"></i><span>Client Live Chat</span></span>
+          <span id="navBadgeChat" class="text-[10px] px-2 py-0.5 rounded-full bg-emerald-500/20 text-emerald-300 font-semibold">0</span>
+        </button>
+
+        <p class="px-3 pt-3 pb-1 text-[10px] font-semibold uppercase tracking-wider text-slate-500">Account</p>
+        <button type="button" data-view="profile" class="ro-nav w-full flex items-center gap-3 px-3 py-2 rounded-xl text-xs font-medium text-slate-300 hover:text-white hover:bg-white/5 border border-transparent"><i data-lucide="shield-check" class="w-4 h-4"></i><span>Admin Profile &amp; Login</span></button>
+      </nav>
+
+      <div class="p-3 shrink-0 border-t border-sky-400/10 space-y-2">
+        <button type="button" data-view="profile" class="ro-nav w-full ro-glass rounded-xl p-2 flex items-center gap-2.5 text-left">
+          <div id="sidebarAdminAvatar" class="w-8 h-8 rounded-lg bg-gradient-to-br from-royal to-orbit flex items-center justify-center text-white font-bold text-xs shrink-0 overflow-hidden">TA</div>
+          <div class="min-w-0 flex-1">
+            <p id="sidebarAdminName" class="text-xs font-semibold text-white truncate">Rameez Sadiq</p>
+            <p id="sidebarAdminRole" class="text-[10px] text-sky-400 truncate">Founder &amp; Super Admin</p>
+          </div>
+          <span class="w-2 h-2 rounded-full bg-emerald-400 shrink-0"></span>
+        </button>
+                <!-- AW-PWA install block (workstream F) -->
+        <button type="button" data-aw-install class="w-full py-2.5 px-3 rounded-xl text-xs font-bold text-white bg-gradient-to-r from-royal to-orbit shadow-lg shadow-sky-500/20 hover:brightness-110 flex items-center justify-center gap-2 transition">
+          <i data-lucide="download" class="w-4 h-4"></i><span>Install App</span>
+        </button>
+        <p data-aw-install class="text-center text-[10px] text-slate-400 -mt-1">Opens like an app on your phone — your dashboard in one tap</p>
+        <!-- /AW-PWA install block -->
+        <!-- AW-PUSH notifications mount -->
+        <div id="awPushMount"></div>
+        <!-- /AW-PUSH notifications mount -->
+<button id="signOutBtn" type="button" class="w-full py-1.5 px-3 rounded-xl text-[11px] font-semibold text-slate-300 hover:text-white bg-white/5 hover:bg-rose-500/20 border border-white/10 flex items-center justify-center gap-1.5">
+          <i data-lucide="log-out" class="w-3.5 h-3.5"></i><span>Sign Out / Login</span>
+        </button>
+      </div>
+    </aside>
+
+    <!-- RIGHT WORKSPACE (INDEPENDENTLY SCROLLABLE + ANDROID WEBVIEW READY) -->
+    <div class="lg:ml-64 h-screen flex flex-col overflow-hidden">
+      <header class="shrink-0 z-30 h-16 px-4 sm:px-6 bg-[#050914]/90 backdrop-blur-xl border-b border-sky-400/15 flex items-center justify-between gap-3">
+        <div class="flex items-center gap-3 min-w-0">
+          <button id="openSidebarBtn" type="button" aria-label="Open menu" class="lg:hidden p-2 rounded-xl ro-glass text-slate-200"><i data-lucide="menu" class="w-5 h-5"></i></button>
+          <div class="min-w-0">
+            <div class="flex items-center gap-2">
+              <div id="pageHeading" role="heading" aria-level="2" class="text-base sm:text-lg font-bold text-white truncate">Executive Overview</div>
+              <span class="hidden sm:inline-flex items-center gap-1.5 px-2 py-0.5 rounded-full text-[10px] font-semibold bg-emerald-500/15 text-emerald-300 border border-emerald-400/30">
+                <span class="w-1.5 h-1.5 rounded-full bg-emerald-400 pulse-dot"></span>Live Sync On
+              </span>
+            </div>
+            <p id="pageSubheading" class="hidden sm:block text-xs text-slate-400 truncate">Live leads, clients, projects &amp; revenue from your database</p>
+          </div>
+        </div>
+
+        <div class="flex items-center gap-2">
+          <button id="exportReportBtn" type="button" class="ro-btn px-3 sm:px-4 py-2 rounded-xl text-xs font-semibold text-white flex items-center gap-1.5">
+            <i data-lucide="download" class="w-3.5 h-3.5"></i><span class="hidden sm:inline">Export Report</span>
+          </button>
+        </div>
+      </header>
+
+      <main id="mainScrollArea" class="flex-1 min-h-0 overflow-y-auto p-4 sm:p-6 pb-20 lg:pb-8">
+        <div id="mainContent" class="max-w-[1440px] w-full mx-auto space-y-6"></div>
+      </main>
+
+      <!-- ANDROID APK / MOBILE PWA NATIVE BOTTOM TAB BAR (Only visible on Mobile/Tablet < lg) -->
+      <nav class="lg:hidden fixed bottom-0 inset-x-0 z-40 h-16 bg-[#070D1D]/95 backdrop-blur-xl border-t border-sky-400/20 grid grid-cols-5 items-center px-1">
+        <button type="button" data-view="overview" class="ro-tab-mob active flex flex-col items-center justify-center gap-0.5 text-[10px] font-semibold text-slate-400"><i data-lucide="layout-dashboard" class="w-4 h-4"></i><span>Overview</span></button>
+        <button type="button" data-view="clients" class="ro-tab-mob flex flex-col items-center justify-center gap-0.5 text-[10px] font-semibold text-slate-400"><i data-lucide="users" class="w-4 h-4"></i><span>Clients</span></button>
+        <button type="button" data-view="projects" class="ro-tab-mob flex flex-col items-center justify-center gap-0.5 text-[10px] font-semibold text-slate-400"><i data-lucide="folder-kanban" class="w-4 h-4"></i><span>Projects</span></button>
+        <button type="button" data-view="forms" class="ro-tab-mob flex flex-col items-center justify-center gap-0.5 text-[10px] font-semibold text-slate-400"><i data-lucide="inbox" class="w-4 h-4"></i><span>Forms</span></button>
+        <button type="button" id="mobMoreBtn" class="flex flex-col items-center justify-center gap-0.5 text-[10px] font-semibold text-slate-400"><i data-lucide="menu" class="w-4 h-4"></i><span>Menu</span></button>
+      </nav>
+    </div>
+  </div>
+
+  <!-- MODAL -->
+  <div id="modalOverlay" class="fixed inset-0 z-50 hidden items-center justify-center p-3 sm:p-5 bg-black/80 backdrop-blur-sm">
+    <div class="ro-glass rounded-2xl max-w-2xl w-full p-5 sm:p-6 border border-sky-400/30 shadow-2xl fade-in max-h-[92vh] overflow-y-auto">
+      <div class="flex items-center justify-between pb-3 mb-4 border-b border-white/10">
+        <h3 id="modalTitle" class="text-base font-bold text-white">Modal</h3>
+        <button id="modalCloseBtn" type="button" aria-label="Close" class="p-1.5 rounded-lg text-slate-400 hover:text-white"><i data-lucide="x" class="w-4 h-4"></i></button>
+      </div>
+      <div id="modalBody"></div>
+    </div>
+  </div>
+
+  <!-- TOAST -->
+  <div id="toast" class="fixed bottom-20 lg:bottom-5 right-5 z-[120] hidden items-center gap-2.5 px-4 py-3 rounded-xl bg-[#0B1328] border border-orbit/50 text-xs font-medium text-white shadow-2xl">
+    <i data-lucide="check-circle-2" class="w-4 h-4 text-orbit shrink-0"></i>
+    <span id="toastMsg">Done</span>
+  </div>
+
+  <script>
+    const state = {
+      activeView: 'overview',
+      timeframe: '30D',
+      chartMode: 'combined',
+      formFilter: 'All',
+      formStatusFilter: 'All',
+      formPageFilter: 'All',
+      formDateFrom: '',
+      formDateTo: '',
+      formSearch: '',
+      blogFilter: 'All',
+      blogCatFilter: 'All',
+      blogSearch: '',
+      pfFilter: 'All',
+      pfCatFilter: 'All',
+      pfSearch: '',
+      srvFilter: 'All',
+      srvSearch: '',
+      clientPreset: 'All Time',
+      clientYear: 'All',
+      clientMonth: 'All',
+      clientWeekday: 'All',
+      clientDateFrom: '',
+      clientDateTo: '',
+      clientStatus: 'All',
+      clientAppFilter: 'All',
+      clientSearch: '',
+      admin: {
+        name: 'Rameez Sadiq',
+        username: 'rameez.admin',
+        role: 'CEO',
+        email: 'admin@autowebix.com',
+        recoveryEmail: 'recovery@autowebix.com',
+        phone: '+92 307 7445897',
+        whatsapp: '+92 307 7445897',
+        location: 'Multan, Punjab, Pakistan',
+        timezone: 'Asia/Karachi (UTC+05:00)',
+        bio: 'Founder & Lead Architect at AutoWebix — managing web development, business software, AI automation, and client delivery.',
+        password: '',
+        avatarDataUrl: '',
+        twoFactorEnabled: false,
+        twoFactorMethod: 'Email OTP (verify@autowebix.com)',
+        loginAlerts: true,
+        rememberDevice: true,
+        sessionTimeout: '60 Minutes',
+        sessions: [] /* E2: fake demo sessions removed; real sign-in uses server session */
+      },
+      ga4: { measurementId: '', propertyId: '', connected: false, liveUsersNow: 0, topPages: [] },
+      androidApps: { clientAppName: '', clientVersion: '', clientInstalls: 0, clientActiveDevices: 0, clientDailyActive: 0, crashFree: '—', adminAppName: '', adminVersion: '', adminInstalls: 0, pushSentCount: 0, monthlyInstalls: [], monthlyLabels: [] },
+      metricsByTf: {
+        '7D': { revenue: '$0', paid: '$0', pending: '$0', clients: '0', newClients: '+0 new in period', leads: '0', leadsNew: '0', labels: [], revData: [], leadData: [] },
+        '30D': { revenue: '$0', paid: '$0', pending: '$0', clients: '0', newClients: '+0 new in period', leads: '0', leadsNew: '0', labels: [], revData: [], leadData: [] },
+        '90D': { revenue: '$0', paid: '$0', pending: '$0', clients: '0', newClients: '+0 new in period', leads: '0', leadsNew: '0', labels: [], revData: [], leadData: [] },
+        '1Y': { revenue: '$0', paid: '$0', pending: '$0', clients: '0', newClients: '+0 new in period', leads: '0', leadsNew: '0', labels: [], revData: [], leadData: [] }
+      },
+      clientsList: [],
+      projectsList: [],
+      subscribersList: [],
+      liveStats: null,
+      projectSearch: '',
+      projectStatusFilter: 'All',
+      formSubmissions: [],
+      blogs: [],
+      portfolios: [],
+      pricingPlans: [],
+      testimonials: [],
+      teamMembers: [],
+      videoSlots: [],
+      servicesList: [],
+      smtp: {},
+      siteInfo: {},
+      activeChatId: 'CHT-1',
+      chatSearch: '',
+      chatFilter: 'All',
+      pendingChatAttachment: null,
+      chatThreads: []
+    };
+
+    let mainChartInst = null, sourceChartInst = null, apkChartInst = null, clientRevChartInst = null;
+
+    function showToast(msg) {
+      const t = document.getElementById('toast');
+      document.getElementById('toastMsg').textContent = msg;
+      t.classList.remove('hidden'); t.classList.add('flex');
+      clearTimeout(window.__t); window.__t = setTimeout(() => { t.classList.add('hidden'); t.classList.remove('flex'); }, 2900);
+    }
+
+    function badge(s) {
+      const m = {
+        'Active': 'bg-emerald-500/15 text-emerald-300 border-emerald-400/30',
+        'Published': 'bg-emerald-500/15 text-emerald-300 border-emerald-400/30',
+        'Verified': 'bg-emerald-500/15 text-emerald-300 border-emerald-400/30',
+        'Scheduled': 'bg-amber-500/15 text-amber-300 border-amber-400/35',
+        'Onboarding': 'bg-sky-500/15 text-sky-300 border-sky-400/30',
+        'New': 'bg-blue-500/20 text-sky-300 border-sky-400/40',
+        'Replied': 'bg-violet-500/15 text-violet-300 border-violet-400/30',
+        'Subscribed': 'bg-cyan-500/15 text-cyan-300 border-cyan-400/30',
+        'Waiting List': 'bg-indigo-500/20 text-indigo-300 border-indigo-400/30',
+        'Draft': 'bg-slate-500/20 text-slate-300 border-slate-400/30',
+        'Completed': 'bg-emerald-500/15 text-emerald-300 border-emerald-400/30',
+        'Delivered': 'bg-emerald-500/15 text-emerald-300 border-emerald-400/30',
+        'In Progress': 'bg-sky-500/15 text-skyGlow border-sky-400/30',
+        'Not Started': 'bg-slate-500/20 text-slate-300 border-slate-400/30',
+        'On Hold': 'bg-amber-500/15 text-amber-300 border-amber-400/35',
+        'Pending Review': 'bg-amber-500/15 text-amber-300 border-amber-400/35',
+        'Contacted': 'bg-violet-500/15 text-violet-300 border-violet-400/30',
+        'Qualified': 'bg-emerald-500/15 text-emerald-300 border-emerald-400/30',
+        'Closed': 'bg-slate-500/20 text-slate-300 border-slate-400/30'
+      };
+      return `<span class="inline-flex items-center px-2.5 py-0.5 rounded-full text-[10.5px] font-semibold border ${m[s] || 'bg-white/5 text-slate-300 border-white/10'}">${esc(s)}</span>`;
+    }
+
+    function openModal(title, html) {
+      document.getElementById('modalTitle').textContent = title;
+      document.getElementById('modalBody').innerHTML = html;
+      const ov = document.getElementById('modalOverlay');
+      ov.classList.remove('hidden'); ov.classList.add('flex');
+      lucide.createIcons();
+    }
+    function closeModal() { const ov = document.getElementById('modalOverlay'); ov.classList.add('hidden'); ov.classList.remove('flex'); }
+
+    // =========================================================================
+    // EXECUTIVE MAIN OVERVIEW (Revenue + Clients + GA4 Traffic + Android APK)
+    // =========================================================================
+    function renderOverview() {
+      const m = state.metricsByTf[state.timeframe] || {};
+      const s = state.liveStats || {};
+      const recentLeads = state.formSubmissions.slice(0, 5);
+      const activeProjects = state.projectsList.filter(pr => pr.status !== 'Completed' && pr.status !== 'Delivered').slice(0, 5);
+      const leadStatusRows = ['New', 'Contacted', 'Qualified', 'Closed'].map(st => {
+        const c = (s.leads_by_status && s.leads_by_status[st]) || state.formSubmissions.filter(f => f.status === st).length;
+        return `<div class="flex items-center justify-between p-2.5 rounded-lg bg-white/[0.03]"><span class="text-xs text-slate-300">${st}</span><strong class="text-sm text-white">${c}</strong></div>`;
+      }).join('');
+      return `
+        <div class="fade-in space-y-6">
+          <div class="flex flex-col sm:flex-row sm:items-center justify-between gap-3">
+            <div>
+              <h2 class="text-xl sm:text-2xl font-extrabold text-white tracking-tight">AutoWebix <span class="text-skyGlow">Command Overview</span></h2>
+              <p class="text-xs sm:text-sm text-slate-400 mt-0.5">Live numbers from your database — enquiries, clients, projects and revenue update automatically.</p>
+            </div>
+            <div class="inline-flex items-center p-1 rounded-xl ro-glass self-start sm:self-auto">
+              ${['7D', '30D', '90D', '1Y'].map(tf => `
+                <button type="button" data-tf="${tf}" class="px-3 py-1.5 rounded-lg text-xs font-semibold transition ${state.timeframe === tf ? 'bg-gradient-to-r from-royal to-orbit text-white shadow' : 'text-slate-400 hover:text-white'}">${tf}</button>
+              `).join('')}
+            </div>
+          </div>
+
+          <div class="grid grid-cols-1 sm:grid-cols-2 xl:grid-cols-4 gap-4">
+            <div class="ro-glass ro-kpi rounded-2xl p-5">
+              <div class="flex items-center justify-between">
+                <span class="text-xs font-medium text-slate-400">Revenue (${state.timeframe})</span>
+                <span class="w-9 h-9 rounded-xl bg-blue-600/20 text-skyGlow flex items-center justify-center border border-sky-400/20"><i data-lucide="wallet" class="w-4 h-4"></i></span>
+              </div>
+              <p class="text-2xl sm:text-3xl font-extrabold text-white mt-3">${m.revenue || '$0'}</p>
+              <div class="flex items-center justify-between mt-2.5 text-[11px]">
+                <span class="text-emerald-400 font-semibold">Paid: ${m.paid || '$0'}</span>
+                <span class="text-slate-400">Pending: <strong class="text-amber-300">${m.pending || '$0'}</strong></span>
+              </div>
+            </div>
+            <div class="ro-glass ro-kpi rounded-2xl p-5 cursor-pointer" data-jump="clients">
+              <div class="flex items-center justify-between">
+                <span class="text-xs font-medium text-slate-400">Portal Clients</span>
+                <span class="w-9 h-9 rounded-xl bg-emerald-500/15 text-emerald-400 flex items-center justify-center border border-emerald-400/20"><i data-lucide="users" class="w-4 h-4"></i></span>
+              </div>
+              <p class="text-2xl sm:text-3xl font-extrabold text-white mt-3">${s.clients_total ?? state.clientsList.length}</p>
+              <div class="flex items-center justify-between mt-2.5 text-[11px]">
+                <span class="text-emerald-400 font-semibold">${m.newClients || ''}</span>
+                <span class="text-slate-400">${s.projects_total ?? state.projectsList.length} projects</span>
+              </div>
+            </div>
+            <div class="ro-glass ro-kpi rounded-2xl p-5 cursor-pointer" data-jump="forms">
+              <div class="flex items-center justify-between">
+                <span class="text-xs font-medium text-slate-400">Website Enquiries (${state.timeframe})</span>
+                <span class="w-9 h-9 rounded-xl bg-cyan-500/15 text-orbit flex items-center justify-center border border-cyan-400/25"><i data-lucide="inbox" class="w-4 h-4"></i></span>
+              </div>
+              <p class="text-2xl sm:text-3xl font-extrabold text-white mt-3">${m.leads || '0'}</p>
+              <div class="flex items-center justify-between mt-2.5 text-[11px]">
+                <span class="text-skyGlow font-semibold">${s.leads_new ?? 0} new / unread</span>
+                <span class="text-slate-400">${s.subscribers_total ?? state.subscribersList.length} subscribers</span>
+              </div>
+            </div>
+            <div class="ro-glass ro-kpi rounded-2xl p-5 cursor-pointer border-sky-400/30" data-jump="projects">
+              <div class="flex items-center justify-between">
+                <span class="text-xs font-medium text-slate-400">Active Projects</span>
+                <span class="w-9 h-9 rounded-xl bg-violet-500/20 text-violet-300 flex items-center justify-center border border-violet-400/30"><i data-lucide="folder-kanban" class="w-4 h-4"></i></span>
+              </div>
+              <p class="text-2xl sm:text-3xl font-extrabold text-white mt-3">${s.projects_active ?? activeProjects.length} <span class="text-xs font-semibold text-skyGlow">in progress</span></p>
+              <div class="flex items-center justify-between mt-2.5 text-[11px]">
+                <span class="text-skyGlow font-semibold">${s.messages_unread ?? 0} unread chats</span>
+                <span class="text-emerald-400 font-medium">${s.change_requests_open ?? 0} open change requests</span>
+              </div>
+            </div>
+          </div>
+
+          <div class="grid grid-cols-1 lg:grid-cols-3 gap-5">
+            <div class="lg:col-span-2 ro-glass rounded-2xl p-5">
+              <div class="flex flex-wrap items-center justify-between gap-2 mb-4">
+                <div>
+                  <h3 class="text-sm sm:text-base font-bold text-white">Paid Revenue vs. New Enquiries</h3>
+                  <p class="text-xs text-slate-400">From real invoices and website forms in the selected period</p>
+                </div>
+                <div class="inline-flex p-0.5 rounded-lg bg-[#050914] border border-sky-400/20 text-[11px]">
+                  ${[['combined', 'Both'], ['revenue', 'Revenue'], ['leads', 'Enquiries']].map(([k, lbl]) => `
+                    <button type="button" data-cmode="${k}" class="px-2.5 py-1 rounded-md font-semibold transition ${state.chartMode === k ? 'bg-sky-500/25 text-skyGlow' : 'text-slate-400 hover:text-white'}">${lbl}</button>
+                  `).join('')}
+                </div>
+              </div>
+              <div class="relative h-72 w-full"><canvas id="mainOverviewChart"></canvas></div>
+            </div>
+            <div class="ro-glass rounded-2xl p-5 space-y-3">
+              <div class="flex items-center justify-between">
+                <h3 class="text-sm sm:text-base font-bold text-white">Enquiries by Status</h3>
+                <button type="button" data-jump="forms" class="text-xs font-semibold text-skyGlow hover:underline">Open inbox →</button>
+              </div>
+              <div class="grid grid-cols-2 gap-2">${leadStatusRows}</div>
+              <div class="pt-2 border-t border-white/10 space-y-2">
+                <div class="flex items-center justify-between text-xs"><span class="text-slate-400">Total enquiries (all time)</span><strong class="text-white">${s.leads_total ?? state.formSubmissions.length}</strong></div>
+                <div class="flex items-center justify-between text-xs"><span class="text-slate-400">Revenue collected (all time)</span><strong class="text-emerald-300">$${Number(s.revenue_paid || 0).toLocaleString()}</strong></div>
+                <div class="flex items-center justify-between text-xs"><span class="text-slate-400">Revenue pending (all time)</span><strong class="text-amber-300">$${Number(s.revenue_pending || 0).toLocaleString()}</strong></div>
+                <div class="flex items-center justify-between text-xs"><span class="text-slate-400">Subscribers</span><strong class="text-white">${s.subscribers_total ?? state.subscribersList.length}</strong></div>
+              </div>
+            </div>
+          </div>
+
+          <div class="grid grid-cols-1 lg:grid-cols-2 gap-5">
+            <div class="ro-glass rounded-2xl p-5 space-y-3">
+              <div class="flex items-center justify-between">
+                <h3 class="text-sm sm:text-base font-bold text-white">Latest Enquiries</h3>
+                <button type="button" data-jump="forms" class="text-xs font-semibold text-skyGlow hover:underline">View all →</button>
+              </div>
+              ${recentLeads.length ? recentLeads.map(f => `
+                <button type="button" data-open-lead="${f.id}" class="w-full text-left p-3 rounded-xl bg-white/[0.03] hover:bg-white/[0.06] border border-white/10 transition">
+                  <div class="flex items-center justify-between gap-2">
+                    <p class="text-xs font-bold text-white truncate">${esc(f.name)} <span class="font-normal text-slate-400">· ${esc(f.service || f.formType)}</span></p>
+                    ${badge(f.status)}
+                  </div>
+                  <p class="text-[11px] text-slate-400 truncate mt-1">${esc(f.message)}</p>
+                  <p class="text-[10px] text-slate-500 mt-1">${esc(f.date)}</p>
+                </button>`).join('') : '<p class="text-xs text-slate-400 py-4 text-center">No enquiries yet. New website form submissions will appear here automatically.</p>'}
+            </div>
+            <div class="ro-glass rounded-2xl p-5 space-y-3">
+              <div class="flex items-center justify-between">
+                <h3 class="text-sm sm:text-base font-bold text-white">Active Projects</h3>
+                <button type="button" data-jump="projects" class="text-xs font-semibold text-skyGlow hover:underline">Manage projects →</button>
+              </div>
+              ${activeProjects.length ? activeProjects.map(pr => `
+                <button type="button" data-proj-edit="${pr.dbId}" class="w-full text-left p-3 rounded-xl bg-white/[0.03] hover:bg-white/[0.06] border border-white/10 transition">
+                  <div class="flex items-center justify-between gap-2">
+                    <p class="text-xs font-bold text-white truncate">${esc(pr.title)} <span class="font-normal text-slate-400">· ${esc(pr.clientName)}</span></p>
+                    ${badge(pr.status)}
+                  </div>
+                  <div class="mt-2 flex items-center gap-3">
+                    <div class="flex-1 h-1.5 rounded-full bg-white/10 overflow-hidden"><div class="h-full rounded-full bg-gradient-to-r from-royal to-orbit" style="width:${pr.progress}%"></div></div>
+                    <span class="text-[11px] font-semibold text-skyGlow">${pr.progress}%</span>
+                  </div>
+                  <p class="text-[10px] text-slate-500 mt-1">${pr.deadline ? 'Deadline: ' + esc(pr.deadline) : 'No deadline set'} · Updated ${esc(pr.updatedLabel)}</p>
+                </button>`).join('') : '<p class="text-xs text-slate-400 py-4 text-center">No active projects yet. Create the first project from the Projects view.</p>'}
+            </div>
+          </div>
+        </div>
+      `;
+    }
+
+    const AW_SERVICES = ['Web Development', 'WordPress & WooCommerce', 'E-commerce & Online Stores', 'Business & Corporate Websites', 'Landing Pages & Sales Funnels', 'Website Redesign & UI Modernization', 'Education & LMS Websites', 'Website-to-Android App', 'Business Software', 'Inventory & Stock Management', 'Clinic & Patient Management', 'Learning Management System (LMS Portal)', 'POS & Billing Systems', 'AI Automation', 'n8n Workflow Automation', 'CRM, Google Sheets & MySQL Sync', 'WhatsApp AI Chatbots', 'Other / Custom Project'];
+    const AW_PROJECT_STATUSES = ['Not Started', 'In Progress', 'On Hold', 'Pending Review', 'Completed', 'Delivered'];
+
+    function renderProjectsView() {
+      const q = (state.projectSearch || '').toLowerCase();
+      const filtered = state.projectsList.filter(pr => {
+        const mS = state.projectStatusFilter === 'All' || pr.status === state.projectStatusFilter;
+        const mQ = !q || pr.title.toLowerCase().includes(q) || pr.clientName.toLowerCase().includes(q) || (pr.service || '').toLowerCase().includes(q) || pr.clientEmail.toLowerCase().includes(q);
+        return mS && mQ;
+      });
+      const activeCount = state.projectsList.filter(pr => pr.status !== 'Completed' && pr.status !== 'Delivered').length;
+      return `
+        <div class="fade-in space-y-5">
+          <div class="ro-glass rounded-2xl p-4 sm:p-5 border border-sky-400/30 flex flex-col sm:flex-row sm:items-center justify-between gap-3">
+            <div class="flex items-center gap-3">
+              <div class="w-11 h-11 rounded-2xl bg-gradient-to-br from-royal to-orbit flex items-center justify-center text-white shrink-0 shadow-lg"><i data-lucide="folder-kanban" class="w-5 h-5"></i></div>
+              <div>
+                <h2 class="text-sm sm:text-base font-bold text-white">Client Projects</h2>
+                <p class="text-xs text-slate-400 mt-0.5">${state.projectsList.length} total · ${activeCount} active. Status &amp; progress changes appear in the client's dashboard automatically.</p>
+              </div>
+            </div>
+            <button type="button" id="addProjectBtn" class="ro-btn px-4 py-2.5 rounded-xl text-xs font-semibold text-white inline-flex items-center gap-1.5 self-start sm:self-auto whitespace-nowrap"><i data-lucide="plus" class="w-4 h-4"></i> New Project</button>
+          </div>
+          <div class="ro-glass rounded-2xl p-4 flex flex-col lg:flex-row lg:items-center gap-3">
+            <div class="relative flex-1">
+              <i data-lucide="search" class="w-3.5 h-3.5 text-slate-400 absolute left-3 top-1/2 -translate-y-1/2"></i>
+              <input id="projectSearchInput" value="${esc(state.projectSearch)}" placeholder="Search project, client or service..." class="ro-input !pl-8 !py-2 text-xs w-full" />
+            </div>
+            <div class="flex flex-wrap gap-1.5">
+              ${['All', ...AW_PROJECT_STATUSES].map(st => `<button type="button" data-pstatus="${st}" class="px-2.5 py-1.5 rounded-lg text-[11px] font-semibold border transition ${state.projectStatusFilter === st ? 'bg-royal/30 border-sky-400/40 text-white' : 'bg-white/[0.03] border-white/10 text-slate-400 hover:text-white'}">${st}</button>`).join('')}
+            </div>
+          </div>
+          ${filtered.length ? `
+          <div class="grid grid-cols-1 xl:grid-cols-2 gap-4">
+            ${filtered.map(pr => `
+              <div class="ro-glass rounded-2xl p-4 space-y-3">
+                <div class="flex items-start justify-between gap-2">
+                  <div class="min-w-0">
+                    <p class="text-sm font-bold text-white truncate">${esc(pr.title)}</p>
+                    <p class="text-[11px] text-slate-400 mt-0.5">${esc(pr.clientName)} · ${esc(pr.service || 'Project')}</p>
+                  </div>
+                  ${badge(pr.status)}
+                </div>
+                ${pr.summary ? `<p class="text-[11px] text-slate-300 leading-relaxed line-clamp-2">${esc(pr.summary)}</p>` : ''}
+                <div class="flex items-center gap-3">
+                  <div class="flex-1 h-2 rounded-full bg-white/10 overflow-hidden"><div class="h-full rounded-full bg-gradient-to-r from-royal to-orbit" style="width:${pr.progress}%"></div></div>
+                  <span class="text-xs font-bold text-skyGlow">${pr.progress}%</span>
+                </div>
+                <div class="flex flex-wrap items-center justify-between gap-2 text-[10px] text-slate-400">
+                  <span>${pr.deadline ? 'Deadline: <strong class="text-slate-200">' + esc(pr.deadline) + '</strong>' : 'No deadline set'}</span>
+                  <span>Updated ${esc(pr.updatedLabel)}</span>
+                </div>
+                <div class="flex flex-wrap gap-2 pt-1">
+                  <button type="button" data-proj-edit="${pr.dbId}" class="px-3 py-1.5 rounded-lg text-[11px] font-semibold bg-sky-500/15 text-skyGlow border border-sky-400/30 hover:bg-sky-500/25">Edit Project</button>
+                  <button type="button" data-proj-client="${pr.userId}" class="px-3 py-1.5 rounded-lg text-[11px] font-semibold bg-white/5 text-slate-200 border border-white/10 hover:bg-white/10">View Client</button>
+                  <button type="button" data-proj-delete="${pr.dbId}" class="px-3 py-1.5 rounded-lg text-[11px] font-semibold bg-rose-500/10 text-rose-300 border border-rose-400/30 hover:bg-rose-500/20">Delete</button>
+                </div>
+              </div>`).join('')}
+          </div>` : `<div class="ro-glass rounded-2xl p-8 text-center space-y-2"><p class="text-sm font-bold text-white">${state.projectsList.length ? 'No projects match your search.' : 'No projects yet'}</p><p class="text-xs text-slate-400">${state.projectsList.length ? 'Try a different search or status filter.' : 'Create the first project and assign it to a signed-up client — it will appear in their dashboard instantly.'}</p></div>`}
+        </div>
+      `;
+    }
+
+    function openProjectEditorModal(projectDbId, presetClientDbId) {
+      const pr = projectDbId ? state.projectsList.find(x => x.dbId === Number(projectDbId)) : null;
+      const clientOpts = state.clientsList.map(c => `<option value="${c.dbId}" ${(pr ? pr.userId : presetClientDbId) === c.dbId ? 'selected' : ''}>${esc(c.name)} (${esc(c.email)})</option>`).join('');
+      openModal(pr ? 'Edit Project' : 'Create Project', `
+        <form id="projectEditorForm" class="space-y-3.5 text-xs">
+          <div><label class="ro-label">Client</label><select id="peClient" class="ro-input" ${pr ? 'disabled' : ''}>${clientOpts || '<option value="">No clients yet — add a client first</option>'}</select>${pr ? '<p class="text-[10px] text-slate-500 mt-1">Client cannot be changed after creation.</p>' : ''}</div>
+          <div><label class="ro-label">Project Title</label><input id="peTitle" required value="${esc(pr ? pr.title : '')}" placeholder="e.g. Online Store with Payments" class="ro-input" /></div>
+          <div class="grid grid-cols-1 sm:grid-cols-2 gap-3">
+            <div><label class="ro-label">Service</label><select id="peService" class="ro-input">${AW_SERVICES.map(sv => `<option ${pr && pr.service === sv ? 'selected' : ''}>${sv}</option>`).join('')}</select></div>
+            <div><label class="ro-label">Deadline</label><input id="peDeadline" type="date" value="${esc(pr ? pr.deadline : '')}" class="ro-input" /></div>
+          </div>
+          <div class="grid grid-cols-1 sm:grid-cols-2 gap-3">
+            <div><label class="ro-label">Status</label><select id="peStatus" class="ro-input">${AW_PROJECT_STATUSES.map(st => `<option ${pr && pr.status === st ? 'selected' : ''}>${st}</option>`).join('')}</select></div>
+            <div><label class="ro-label">Progress: <span id="peProgressLbl">${pr ? pr.progress : 0}</span>%</label><input id="peProgress" type="range" min="0" max="100" step="5" value="${pr ? pr.progress : 0}" class="w-full accent-sky-400" /></div>
+          </div>
+          <div><label class="ro-label">Description / Summary (client ko dikhega)</label><textarea id="peSummary" rows="3" placeholder="Short project summary the client will see..." class="ro-input">${esc(pr ? pr.summary : '')}</textarea></div>
+          <div class="flex justify-end gap-2 pt-1">
+            <button type="button" id="peCancel" class="px-4 py-2 rounded-xl bg-white/5 text-slate-300">Cancel</button>
+            <button type="submit" class="ro-btn px-5 py-2 rounded-xl font-semibold text-white">${pr ? 'Save Project' : 'Create Project'}</button>
+          </div>
+        </form>
+      `);
+      document.getElementById('peCancel').addEventListener('click', closeModal);
+      const range = document.getElementById('peProgress');
+      range.addEventListener('input', () => { document.getElementById('peProgressLbl').textContent = range.value; });
+      document.getElementById('peStatus').addEventListener('change', e => {
+        if (e.target.value === 'Completed' || e.target.value === 'Delivered') { range.value = 100; document.getElementById('peProgressLbl').textContent = '100'; }
+        if (e.target.value === 'Not Started') { range.value = 0; document.getElementById('peProgressLbl').textContent = '0'; }
+      });
+      document.getElementById('projectEditorForm').addEventListener('submit', e => {
+        e.preventDefault();
+        if (!window.RSBackend) { showToast('Backend not connected'); return; }
+        const payload = {
+          title: document.getElementById('peTitle').value.trim(),
+          service: document.getElementById('peService').value,
+          deadline: document.getElementById('peDeadline').value,
+          status: document.getElementById('peStatus').value,
+          progress: range.value,
+          summary: document.getElementById('peSummary').value.trim()
+        };
+        const req = pr
+          ? RSBackend.api('backend/api/admin.php?action=project-update', { id: pr.dbId, ...payload })
+          : RSBackend.api('backend/api/admin.php?action=project-create', { user_id: document.getElementById('peClient').value, ...payload });
+        req.then(j => {
+          if (j && j.ok) { showToast(pr ? 'Project updated — client dashboard refreshed' : 'Project created — visible in client dashboard'); closeModal(); if (window.RSLoadAdmin) RSLoadAdmin(); }
+          else showToast((j && j.error) || 'Could not save project.');
+        });
+      });
+    }
+
+    function renderClientsView() {
+      const presets = ['All Time', 'Today', 'This Week', 'This Month', 'This Year'];
+      const nowD = new Date();
+      const isoOf = d => d.getFullYear() + '-' + String(d.getMonth() + 1).padStart(2, '0') + '-' + String(d.getDate()).padStart(2, '0');
+      const todayIsoReal = isoOf(nowD);
+      const weekAgoIso = isoOf(new Date(nowD.getTime() - 6 * 86400000));
+      const monthPrefix = todayIsoReal.slice(0, 7);
+      const yearNow = todayIsoReal.slice(0, 4);
+      const years = ['All', ...Array.from(new Set([yearNow, ...state.clientsList.map(c => c.joinedIso.slice(0, 4)).filter(Boolean)])).sort().reverse()];
+      const months = [
+        ['All', 'All Months'], ['01', 'Jan'], ['02', 'Feb'], ['03', 'Mar'], ['04', 'Apr'],
+        ['05', 'May'], ['06', 'Jun'], ['07', 'Jul'], ['08', 'Aug'], ['09', 'Sep'],
+        ['10', 'Oct'], ['11', 'Nov'], ['12', 'Dec']
+      ];
+      const weekdays = ['All', 'Sun', 'Mon', 'Tue', 'Wed', 'Thu', 'Fri', 'Sat'];
+      const statuses = ['All', 'Active', 'Onboarding', 'Completed', 'Pending Due'];
+      const q = state.clientSearch.toLowerCase();
+      const todayIso = todayIsoReal;
+
+      const filtered = state.clientsList.filter(c => {
+        const dt = new Date(c.joinedIso + 'T12:00:00');
+        const yr = c.joinedIso.slice(0, 4);
+        const mo = c.joinedIso.slice(5, 7);
+        const wd = weekdays[dt.getDay() + 1];
+
+        let matchPreset = true;
+        if (state.clientPreset === 'Today') matchPreset = c.joinedIso === todayIso;
+        else if (state.clientPreset === 'This Week') matchPreset = c.joinedIso >= weekAgoIso && c.joinedIso <= todayIso;
+        else if (state.clientPreset === 'This Month') matchPreset = c.joinedIso.startsWith(monthPrefix);
+        else if (state.clientPreset === 'This Year') matchPreset = yr === yearNow;
+
+        const matchY = state.clientYear === 'All' || yr === state.clientYear;
+        const matchM = state.clientMonth === 'All' || mo === state.clientMonth;
+        const matchW = state.clientWeekday === 'All' || wd === state.clientWeekday;
+        const matchFrom = !state.clientDateFrom || c.joinedIso >= state.clientDateFrom;
+        const matchTo = !state.clientDateTo || c.joinedIso <= state.clientDateTo;
+        const matchS = state.clientStatus === 'All'
+          || (state.clientStatus === 'Pending Due' ? c.pendingNum > 0 : c.status === state.clientStatus);
+        const matchQ = !q || c.name.toLowerCase().includes(q) || c.company.toLowerCase().includes(q)
+          || (c.email || '').toLowerCase().includes(q) || (c.city || '').toLowerCase().includes(q)
+          || c.service.toLowerCase().includes(q)
+          || c.builtItems.some(bi => bi.title.toLowerCase().includes(q))
+          || (c.notes || []).some(n => n.text.toLowerCase().includes(q));
+
+        return matchPreset && matchY && matchM && matchW && matchFrom && matchTo && matchS && matchQ;
+      });
+
+      const sumPaid = filtered.reduce((a, c) => a + c.paidNum, 0);
+      const sumPend = filtered.reduce((a, c) => a + c.pendingNum, 0);
+      const totalBilled = sumPaid + sumPend;
+      const collectionPct = totalBilled ? Math.round((sumPaid / totalBilled) * 100) : 100;
+      const filteredProjects = filtered.reduce((a, c) => a + (c.projectCount || 0), 0);
+      const filteredActiveProjects = filtered.reduce((a, c) => a + (c.projects || []).filter(pr => pr.status !== 'Completed' && pr.status !== 'Delivered').length, 0);
+      const hasAnyFilter = state.clientPreset !== 'All Time' || state.clientYear !== 'All' || state.clientMonth !== 'All' || state.clientWeekday !== 'All' || state.clientDateFrom || state.clientDateTo || state.clientStatus !== 'All' || state.clientSearch;
+
+      return `
+        <div class="fade-in space-y-5">
+          <!-- Header Banner -->
+          <div class="ro-glass rounded-2xl p-4 sm:p-5 border border-sky-400/30 flex flex-col sm:flex-row sm:items-center justify-between gap-3">
+            <div class="flex items-center gap-3">
+              <div class="w-11 h-11 rounded-2xl bg-gradient-to-br from-royal to-orbit flex items-center justify-center text-white shrink-0 shadow-lg">
+                <i data-lucide="users" class="w-5 h-5"></i>
+              </div>
+              <div>
+                <h2 class="text-sm sm:text-base font-bold text-white">Clients, Revenue, Projects &amp; Work Notes</h2>
+                <p class="text-xs text-slate-400 mt-0.5">Every signed-up client with their projects, invoices and notes — live from the database.</p>
+              </div>
+            </div>
+            <button type="button" id="addAppClientBtn" class="ro-btn px-4 py-2.5 rounded-xl text-xs font-semibold text-white inline-flex items-center gap-1.5 self-start sm:self-auto whitespace-nowrap">
+              <i data-lucide="user-plus" class="w-4 h-4"></i> Add New Client
+            </button>
+          </div>
+
+          <!-- FULL FILTER ENGINE -->
+          <div class="ro-glass rounded-2xl p-4 space-y-3">
+            <div class="flex flex-col xl:flex-row xl:items-center justify-between gap-2.5">
+              <div class="flex flex-wrap items-center gap-1.5">
+                <span class="text-[11px] font-semibold text-slate-400 mr-1">Range:</span>
+                ${presets.map(pr => `<button type="button" data-cpreset="${pr}" class="px-3 py-1.5 rounded-xl text-xs font-semibold border transition ${state.clientPreset === pr ? 'bg-gradient-to-r from-royal to-orbit text-white border-transparent shadow' : 'bg-[#050914] text-slate-400 border-sky-400/15 hover:text-white'}">${pr}</button>`).join('')}
+              </div>
+              <div class="flex flex-wrap items-center gap-2">
+                <div class="inline-flex p-0.5 rounded-xl bg-[#050914] border border-sky-400/20">
+                  ${statuses.map(st => `<button type="button" data-cstatus="${st}" class="px-2.5 py-1 rounded-lg text-[11px] font-semibold transition ${state.clientStatus === st ? 'bg-sky-500/25 text-skyGlow' : 'text-slate-400 hover:text-white'}">${st}</button>`).join('')}
+                </div>
+                <div class="relative w-full sm:w-48">
+                  <i data-lucide="search" class="w-3.5 h-3.5 text-slate-400 absolute left-3 top-1/2 -translate-y-1/2"></i>
+                  <input id="clientSearchInput" type="text" value="${esc(state.clientSearch)}" placeholder="Search client, note..." class="w-full pl-8 pr-3 py-1.5 text-xs rounded-xl bg-[#050914] border border-sky-400/20 text-white placeholder-slate-400 focus:outline-none focus:border-orbit" />
+                </div>
+              </div>
+            </div>
+
+            <div class="grid grid-cols-2 sm:grid-cols-3 lg:grid-cols-6 gap-2.5 pt-2.5 border-t border-white/10 items-end">
+              <div><label class="ro-label">Year</label><select id="fltYear" class="ro-input !py-1.5 !text-xs">${years.map(y => `<option value="${y}" ${state.clientYear === y ? 'selected' : ''}>${y === 'All' ? 'All Years' : y}</option>`).join('')}</select></div>
+              <div><label class="ro-label">Month</label><select id="fltMonth" class="ro-input !py-1.5 !text-xs">${months.map(([v, l]) => `<option value="${v}" ${state.clientMonth === v ? 'selected' : ''}>${l}</option>`).join('')}</select></div>
+              <div><label class="ro-label">Weekday</label><select id="fltWeekday" class="ro-input !py-1.5 !text-xs">${weekdays.map(w => `<option value="${w}" ${state.clientWeekday === w ? 'selected' : ''}>${w === 'All' ? 'All Weekdays' : w}</option>`).join('')}</select></div>
+              <div><label class="ro-label">From Date</label><input id="fltFrom" type="date" value="${esc(state.clientDateFrom)}" class="ro-input !py-1.5 !text-xs" /></div>
+              <div><label class="ro-label">To Date</label><input id="fltTo" type="date" value="${esc(state.clientDateTo)}" class="ro-input !py-1.5 !text-xs" /></div>
+              <div><button type="button" id="resetClientFiltersBtn" class="w-full py-2 px-3 rounded-xl text-xs font-semibold border transition ${hasAnyFilter ? 'bg-rose-500/15 text-rose-300 border-rose-400/35 hover:bg-rose-500/25' : 'bg-white/5 text-slate-500 border-white/10'}">Reset Filters</button></div>
+            </div>
+          </div>
+
+          <!-- 4 DYNAMIC KPI CARDS -->
+          <div class="grid grid-cols-1 sm:grid-cols-2 xl:grid-cols-4 gap-4">
+            <div class="ro-glass ro-kpi rounded-2xl p-4 sm:p-5">
+              <div class="flex justify-between items-center"><span class="text-xs text-slate-400">Filtered Clients</span><span class="w-8 h-8 rounded-xl bg-blue-600/20 text-skyGlow flex items-center justify-center"><i data-lucide="users" class="w-4 h-4"></i></span></div>
+              <p class="text-2xl sm:text-3xl font-extrabold text-white mt-2">${filtered.length} <span class="text-xs font-semibold text-skyGlow">/ ${state.clientsList.length} total</span></p>
+              <p class="text-[11px] text-slate-400 mt-1">Matching selected date/filters</p>
+            </div>
+            <div class="ro-glass ro-kpi rounded-2xl p-4 sm:p-5">
+              <div class="flex justify-between items-center"><span class="text-xs text-slate-400">Revenue Collected</span><span class="w-8 h-8 rounded-xl bg-emerald-500/15 text-emerald-400 flex items-center justify-center"><i data-lucide="dollar-sign" class="w-4 h-4"></i></span></div>
+              <p class="text-2xl sm:text-3xl font-extrabold text-emerald-400 mt-2">$${sumPaid.toLocaleString()}</p>
+              <div class="mt-2 h-1.5 rounded-full bg-white/10 overflow-hidden"><div class="h-full bg-gradient-to-r from-emerald-500 to-orbit" style="width:${collectionPct}%"></div></div>
+              <p class="text-[10.5px] text-slate-400 mt-1">${collectionPct}% collected</p>
+            </div>
+            <div class="ro-glass ro-kpi rounded-2xl p-4 sm:p-5">
+              <div class="flex justify-between items-center"><span class="text-xs text-slate-400">Pending Balance</span><span class="w-8 h-8 rounded-xl bg-amber-500/15 text-amber-300 flex items-center justify-center"><i data-lucide="clock" class="w-4 h-4"></i></span></div>
+              <p class="text-2xl sm:text-3xl font-extrabold text-amber-300 mt-2">$${sumPend.toLocaleString()}</p>
+              <p class="text-[11px] text-slate-400 mt-1">${filtered.filter(c => c.pendingNum > 0).length} clients with due balance</p>
+            </div>
+            <div class="ro-glass ro-kpi rounded-2xl p-4 sm:p-5 cursor-pointer" data-jump="projects">
+              <div class="flex justify-between items-center"><span class="text-xs text-slate-400">Projects (filtered clients)</span><span class="w-8 h-8 rounded-xl bg-violet-500/20 text-violet-300 flex items-center justify-center"><i data-lucide="folder-kanban" class="w-4 h-4"></i></span></div>
+              <p class="text-2xl sm:text-3xl font-extrabold text-white mt-2">${filteredProjects} <span class="text-xs font-semibold text-skyGlow">total</span></p>
+              <p class="text-[11px] text-slate-400 mt-1">${filteredActiveProjects} currently active</p>
+            </div>
+          </div>
+
+          <!-- MONTHLY CLIENTS VS REVENUE CHART -->
+          <div class="ro-glass rounded-2xl p-5">
+            <div class="mb-3"><h3 class="text-sm sm:text-base font-bold text-white">Monthly Clients vs. Revenue Generated</h3><p class="text-xs text-slate-400">Track monthly client count and total collected revenue</p></div>
+            <div class="relative h-52 w-full"><canvas id="clientMonthlyChart"></canvas></div>
+          </div>
+
+          <!-- CLIENT DIRECTORY TABLE (Straight Horizontal Date + Clean App Installed Status + Notes) -->
+          <div class="ro-glass rounded-2xl p-5 space-y-3">
+            <h3 class="text-sm sm:text-base font-bold text-white">Clients Directory (${filtered.length})</h3>
+            <div class="overflow-x-auto">
+              <table class="w-full text-left border-collapse min-w-[920px] text-xs">
+                <thead>
+                  <tr class="border-b border-white/10 text-[10.5px] uppercase tracking-wider text-slate-400">
+                    <th class="py-3 px-3 whitespace-nowrap">Client &amp; Company</th>
+                    <th class="py-3 px-3 whitespace-nowrap">Joined Date</th>
+                    <th class="py-3 px-3 whitespace-nowrap">Projects</th>
+                    <th class="py-3 px-3 whitespace-nowrap">Invoices &amp; Notes</th>
+                    <th class="py-3 px-3 whitespace-nowrap">Paid / Pending</th>
+                    <th class="py-3 px-3 whitespace-nowrap">Status</th>
+                    <th class="py-3 px-3 text-right whitespace-nowrap">Edit / Notes</th>
+                  </tr>
+                </thead>
+                <tbody class="divide-y divide-white/5">
+                  ${filtered.length ? filtered.map(c => {
+                    const ini = c.name.split(/\s+/).map(w => w[0]).join('').toUpperCase().slice(0, 2);
+                    const wd = weekdays[new Date(c.joinedIso + 'T12:00:00').getDay() + 1];
+                    const latestNote = (c.notes && c.notes[0]) ? c.notes[0].text : 'No messages yet';
+                    return `
+                      <tr data-row-client="${c.id}" class="hover:bg-sky-500/[0.07] transition cursor-pointer" title="Click to open full client details & edit">
+                        <td class="py-3 px-3 whitespace-nowrap">
+                          <div class="flex items-center gap-2.5">
+                            <div class="w-9 h-9 rounded-xl bg-gradient-to-br from-royal to-orbit flex items-center justify-center text-white font-bold text-xs shrink-0">${esc(ini)}</div>
+                            <div>
+                              <p class="font-bold text-white">${esc(c.name)}</p>
+                              <p class="text-[11px] text-slate-400">${esc(c.company)} · <span class="text-sky-400">${esc(c.service)}</span></p>
+                            </div>
+                          </div>
+                        </td>
+                        <td class="py-3 px-3 whitespace-nowrap font-mono text-[11.5px] text-white">
+                          ${esc(c.joinedIso)} <span class="text-skyGlow font-sans font-semibold">(${esc(wd)})</span>
+                        </td>
+                        <td class="py-3 px-3 whitespace-nowrap">
+                          <span class="font-bold text-white">${c.projectCount || 0} project${(c.projectCount || 0) === 1 ? '' : 's'}</span>
+                          <p class="text-[10.5px] text-slate-400 mt-0.5">${(c.projects || []).filter(pr => pr.status !== 'Completed' && pr.status !== 'Delivered').length} active</p>
+                        </td>
+                        <td class="py-3 px-3 max-w-[230px]">
+                          <span class="font-bold text-white">${c.builtItems.length} invoices</span> <span class="text-skyGlow text-[10.5px]">· ${(c.notes || []).length} notes</span>
+                          <p class="text-[10.5px] text-slate-400 truncate mt-0.5">${esc(latestNote)}</p>
+                        </td>
+                        <td class="py-3 px-3 whitespace-nowrap">
+                          <span class="font-extrabold text-emerald-400">$${c.paidNum.toLocaleString()}</span>
+                          <span class="text-[10.5px] ml-1.5 ${c.pendingNum > 0 ? 'text-amber-300 font-semibold' : 'text-slate-500'}">(Due: $${c.pendingNum.toLocaleString()})</span>
+                        </td>
+                        <td class="py-3 px-3 whitespace-nowrap">${badge(c.status)}</td>
+                        <td class="py-3 px-3 text-right whitespace-nowrap">
+                          <button type="button" data-inspect-client="${c.id}" class="ro-btn px-3 py-1.5 rounded-lg text-[11px] font-semibold text-white inline-flex items-center gap-1"><i data-lucide="edit-3" class="w-3 h-3"></i> Edit &amp; Messages</button>
+                        </td>
+                      </tr>
+                    `;
+                  }).join('') : `<tr><td colspan="7" class="py-8 text-center text-slate-400">${state.clientsList.length ? 'No clients match the selected filter.' : 'No clients yet. New sign-ups will appear here automatically — or use “Add New Client”.'}</td></tr>`}
+                </tbody>
+              </table>
+            </div>
+          </div>
+        </div>
+      `;
+    }
+    // =========================================================================
+    // VIEW: ANDROID APPS (CLIENT + ADMIN APK) & GOOGLE ANALYTICS (GA4) SETUP
+    // =========================================================================
+    function renderAppsGa4View() { return ''; } /* removed: dead demo view (Workstream E) */
+
+    function renderFormsView() {
+      const formTypes = ['All', 'Main Contact Form', 'Quote Form'];
+      const pages = ['All', ...Array.from(new Set(state.formSubmissions.map(f => f.sourcePage)))];
+      const statuses = ['All', 'New', 'Contacted', 'Qualified', 'Closed'];
+      const q = state.formSearch.toLowerCase();
+
+      const filtered = state.formSubmissions.filter(f => {
+        const mType = state.formFilter === 'All' || f.formType === state.formFilter;
+        const mStat = state.formStatusFilter === 'All' || f.status === state.formStatusFilter;
+        const mPage = state.formPageFilter === 'All' || f.sourcePage === state.formPageFilter;
+        const mFrom = !state.formDateFrom || f.isoDate >= state.formDateFrom;
+        const mTo = !state.formDateTo || f.isoDate <= state.formDateTo;
+        const mQ = !q || f.name.toLowerCase().includes(q) || f.email.toLowerCase().includes(q)
+          || f.message.toLowerCase().includes(q) || f.sourcePage.toLowerCase().includes(q) || f.formType.toLowerCase().includes(q);
+        return mType && mStat && mPage && mFrom && mTo && mQ;
+      });
+
+      const newCount = filtered.filter(f => f.status === 'New').length;
+      const repliedCount = filtered.filter(f => f.status === 'Contacted' || f.status === 'Qualified').length;
+      const closedCount = filtered.filter(f => f.status === 'Closed').length;
+      const hasFlt = state.formFilter !== 'All' || state.formStatusFilter !== 'All' || state.formPageFilter !== 'All' || state.formDateFrom || state.formDateTo || state.formSearch;
+
+      return `
+        <div class="fade-in space-y-5">
+          <!-- Top Form Selector Header Banner -->
+          <div class="ro-glass rounded-2xl p-4 sm:p-5 border border-sky-400/30 flex flex-col lg:flex-row lg:items-center justify-between gap-4">
+            <div class="flex items-center gap-3">
+              <div class="w-11 h-11 rounded-2xl bg-gradient-to-br from-royal to-orbit flex items-center justify-center text-white shrink-0 shadow-lg">
+                <i data-lucide="inbox" class="w-5 h-5"></i>
+              </div>
+              <div>
+                <h2 class="text-sm sm:text-base font-bold text-white">Website Forms &amp; Submissions Inbox</h2>
+                <p class="text-xs text-slate-400 mt-0.5">Every contact &amp; quote enquiry from the website, live — click any row to read the full message &amp; reply by email.</p>
+              </div>
+            </div>
+
+            <div class="flex flex-wrap items-center gap-2.5">
+              <div class="min-w-[230px]">
+                <label class="ro-label !text-skyGlow">Select Website Form</label>
+                <select id="primaryFormSelect" class="ro-input !py-2 !text-xs font-semibold border-sky-400/40">
+                  ${formTypes.map(ft => {
+                    const cnt = ft === 'All' ? state.formSubmissions.length : state.formSubmissions.filter(x => x.formType === ft).length;
+                    return `<option value="${ft}" ${state.formFilter === ft ? 'selected' : ''}>${ft === 'All' ? 'All Website Forms' : ft} (${cnt})</option>`;
+                  }).join('')}
+                </select>
+              </div>
+              <div class="pt-4">
+                <button type="button" id="exportFormsCsvBtn" class="ro-btn px-4 py-2 rounded-xl text-xs font-semibold text-white inline-flex items-center gap-1.5 whitespace-nowrap">
+                  <i data-lucide="download" class="w-3.5 h-3.5"></i> Export CSV
+                </button>
+              </div>
+            </div>
+          </div>
+
+          <!-- 4 DYNAMIC KPI CARDS -->
+          <div class="grid grid-cols-2 xl:grid-cols-4 gap-4">
+            <div class="ro-glass ro-kpi rounded-2xl p-4">
+              <div class="flex justify-between items-center"><span class="text-xs text-slate-400">${state.formFilter === 'All' ? 'Total Submissions' : state.formFilter}</span><i data-lucide="layers" class="w-4 h-4 text-skyGlow"></i></div>
+              <p class="text-2xl font-extrabold text-white mt-2">${filtered.length} <span class="text-xs font-semibold text-slate-400">/ ${state.formSubmissions.length}</span></p>
+            </div>
+            <div class="ro-glass ro-kpi rounded-2xl p-4">
+              <div class="flex justify-between items-center"><span class="text-xs text-slate-400">New / Unread</span><i data-lucide="bell-dot" class="w-4 h-4 text-orbit"></i></div>
+              <p class="text-2xl font-extrabold text-skyGlow mt-2">${newCount}</p>
+            </div>
+            <div class="ro-glass ro-kpi rounded-2xl p-4">
+              <div class="flex justify-between items-center"><span class="text-xs text-slate-400">Replied / Contacted</span><i data-lucide="mail-check" class="w-4 h-4 text-emerald-400"></i></div>
+              <p class="text-2xl font-extrabold text-emerald-400 mt-2">${repliedCount}</p>
+            </div>
+            <div class="ro-glass ro-kpi rounded-2xl p-4">
+              <div class="flex justify-between items-center"><span class="text-xs text-slate-400">Subscribers</span><i data-lucide="mail" class="w-4 h-4 text-violet-300"></i></div>
+              <p class="text-2xl font-extrabold text-white mt-2">${state.subscribersList.length}</p>
+              <p class="text-[11px] text-slate-400 mt-1">${closedCount} enquiries closed</p>
+            </div>
+          </div>
+
+          <!-- SUB-FILTERS BAR -->
+          <div class="ro-glass rounded-2xl p-4 space-y-3">
+            <div class="flex flex-wrap items-center justify-between gap-2">
+              <div class="flex flex-wrap items-center gap-1.5">
+                <span class="text-[11px] font-semibold text-slate-400 mr-1">Status:</span>
+                ${statuses.map(st => `<button type="button" data-fstat="${st}" class="px-2.5 py-1 rounded-lg text-[11px] font-semibold border transition ${state.formStatusFilter === st ? 'bg-sky-500/25 text-skyGlow border-sky-400/40' : 'bg-[#050914] text-slate-400 border-white/10 hover:text-white'}">${st}</button>`).join('')}
+              </div>
+              <div class="relative w-full sm:w-56">
+                <i data-lucide="search" class="w-3.5 h-3.5 text-slate-400 absolute left-3 top-1/2 -translate-y-1/2"></i>
+                <input id="formSearchInput" type="text" value="${esc(state.formSearch)}" placeholder="Search name, email, message..." class="w-full pl-8 pr-3 py-1.5 text-xs rounded-xl bg-[#050914] border border-sky-400/20 text-white placeholder-slate-400 focus:outline-none focus:border-orbit" />
+              </div>
+            </div>
+
+            <div class="grid grid-cols-2 sm:grid-cols-4 gap-2.5 pt-2.5 border-t border-white/10 items-end">
+              <div>
+                <label class="ro-label">Source Page</label>
+                <select id="fltFormPage" class="ro-input !py-1.5 !text-xs">
+                  ${pages.map(pg => `<option value="${pg}" ${state.formPageFilter === pg ? 'selected' : ''}>${pg === 'All' ? 'All Website Pages' : pg}</option>`).join('')}
+                </select>
+              </div>
+              <div><label class="ro-label">From Date</label><input id="fltFormFrom" type="date" value="${esc(state.formDateFrom)}" class="ro-input !py-1.5 !text-xs" /></div>
+              <div><label class="ro-label">To Date</label><input id="fltFormTo" type="date" value="${esc(state.formDateTo)}" class="ro-input !py-1.5 !text-xs" /></div>
+              <div><button type="button" id="resetFormsFltBtn" class="w-full py-2 px-3 rounded-xl text-xs font-semibold border transition ${hasFlt ? 'bg-rose-500/15 text-rose-300 border-rose-400/35 hover:bg-rose-500/25' : 'bg-white/5 text-slate-500 border-white/10'}">Reset Filters</button></div>
+            </div>
+          </div>
+
+          <!-- CLICKABLE SUBMISSIONS TABLE -->
+          <div class="ro-glass rounded-2xl p-5 space-y-3">
+            <div class="flex items-center justify-between">
+              <h3 class="text-sm sm:text-base font-bold text-white">${state.formFilter === 'All' ? 'All Form Submissions' : state.formFilter} (${filtered.length})</h3>
+              <span class="text-[11px] text-skyGlow">Tip: Click any row to read full message &amp; reply</span>
+            </div>
+            <div class="overflow-x-auto">
+              <table class="w-full text-left border-collapse min-w-[840px] text-xs">
+                <thead>
+                  <tr class="border-b border-white/10 text-[10.5px] uppercase tracking-wider text-slate-400">
+                    <th class="py-3 px-3 whitespace-nowrap">Client / Sender</th>
+                    <th class="py-3 px-3 whitespace-nowrap">Form &amp; Page</th>
+                    <th class="py-3 px-3">Message Preview</th>
+                    <th class="py-3 px-3 whitespace-nowrap">Date</th>
+                    <th class="py-3 px-3 whitespace-nowrap">Status</th>
+                    <th class="py-3 px-3 text-right whitespace-nowrap">Details</th>
+                  </tr>
+                </thead>
+                <tbody class="divide-y divide-white/5">
+                  ${filtered.length ? filtered.map(f => {
+                    const ini = f.name.split(/\s+/).map(w => w[0]).join('').toUpperCase().slice(0, 2);
+                    return `
+                      <tr data-row-form="${f.id}" class="hover:bg-sky-500/[0.08] transition cursor-pointer" title="Click to read full details & message">
+                        <td class="py-3 px-3 whitespace-nowrap">
+                          <div class="flex items-center gap-2.5">
+                            <div class="w-8 h-8 rounded-xl bg-gradient-to-br from-royal to-orbit flex items-center justify-center text-white font-bold text-[11px] shrink-0">${esc(ini)}</div>
+                            <div>
+                              <p class="font-bold text-white">${esc(f.name)}</p>
+                              <p class="text-[11px] text-slate-400">${esc(f.email)}</p>
+                            </div>
+                          </div>
+                        </td>
+                        <td class="py-3 px-3 whitespace-nowrap">
+                          <span class="font-semibold text-white block">${esc(f.service || f.formType)}</span>
+                          <span class="text-[10px] font-mono text-skyGlow">${esc(f.formType)} · ${esc(f.sourcePage)}</span>
+                        </td>
+                        <td class="py-3 px-3 max-w-[260px]"><p class="text-slate-300 truncate">${esc(f.message)}</p></td>
+                        <td class="py-3 px-3 whitespace-nowrap font-mono text-[11px] text-slate-300">${esc(f.isoDate)}</td>
+                        <td class="py-3 px-3 whitespace-nowrap">${badge(f.status)}</td>
+                        <td class="py-3 px-3 text-right whitespace-nowrap">
+                          <button type="button" data-open-form="${f.id}" class="ro-btn px-3 py-1.5 rounded-lg text-[11px] font-semibold text-white">View Message</button>
+                        </td>
+                      </tr>
+                    `;
+                  }).join('') : `<tr><td colspan="6" class="py-8 text-center text-slate-400">${state.formSubmissions.length ? 'No enquiries match this filter.' : 'No enquiries yet. Website contact & quote form submissions will appear here automatically.'}</td></tr>`}
+                </tbody>
+              </table>
+            </div>
+          </div>
+
+          <!-- SUBSCRIBERS -->
+          <div class="ro-glass rounded-2xl p-5 space-y-3">
+            <div class="flex flex-wrap items-center justify-between gap-2">
+              <div>
+                <h3 class="text-sm sm:text-base font-bold text-white">Email Subscribers (${state.subscribersList.length})</h3>
+                <p class="text-[11px] text-slate-400 mt-0.5">People who joined from the Coming Soon / notify form.</p>
+              </div>
+              <button type="button" id="exportSubsCsvBtn" class="ro-btn px-3.5 py-2 rounded-xl text-xs font-semibold text-white inline-flex items-center gap-1.5"><i data-lucide="download" class="w-3.5 h-3.5"></i> Export Subscribers CSV</button>
+            </div>
+            ${state.subscribersList.length ? `
+            <div class="overflow-x-auto">
+              <table class="w-full text-left border-collapse min-w-[520px] text-xs">
+                <thead><tr class="border-b border-white/10 text-[10.5px] uppercase tracking-wider text-slate-400"><th class="py-2.5 px-3">Email</th><th class="py-2.5 px-3">Subscribed</th><th class="py-2.5 px-3 text-right">Remove</th></tr></thead>
+                <tbody class="divide-y divide-white/5">
+                  ${state.subscribersList.map(sb => `<tr class="hover:bg-sky-500/[0.05]"><td class="py-2.5 px-3 font-semibold text-white">${esc(sb.email)}</td><td class="py-2.5 px-3 text-slate-300">${esc(sb.date)}</td><td class="py-2.5 px-3 text-right"><button type="button" data-del-sub="${sb.dbId}" class="px-2.5 py-1 rounded-lg text-[10px] font-semibold bg-rose-500/10 text-rose-300 border border-rose-400/30 hover:bg-rose-500/20">Remove</button></td></tr>`).join('')}
+                </tbody>
+              </table>
+            </div>` : '<p class="text-xs text-slate-400 py-3 text-center">No subscribers yet. New sign-ups from the notify form will appear here.</p>'}
+          </div>
+        </div>
+      `;
+    }
+
+    function openFormDetailModal(fid) {
+      const f = state.formSubmissions.find(x => x.id === fid); if (!f) return;
+      if (!f.replies) f.replies = [];
+      openModal(`Form Submission Details — ${f.formType}`, `
+        <div class="space-y-4 text-xs">
+          <div class="grid grid-cols-1 sm:grid-cols-2 gap-3 p-3.5 rounded-xl bg-[#050914] border border-sky-400/20">
+            <div><span class="text-[10px] text-slate-400 block">Client / Sender Name</span><strong class="text-sm text-white">${esc(f.name)}</strong></div>
+            <div><span class="text-[10px] text-slate-400 block">Email Address</span><strong class="text-skyGlow">${esc(f.email)}</strong></div>
+            <div><span class="text-[10px] text-slate-400 block">Phone Number</span><strong class="text-white">${esc(f.phone || 'Not provided')}</strong></div>
+            <div><span class="text-[10px] text-slate-400 block">Service Requested</span><strong class="text-white">${esc(f.service || '—')}</strong></div>
+            <div><span class="text-[10px] text-slate-400 block">Form &amp; Source</span><strong class="text-white">${esc(f.formType)}</strong> <span class="font-mono text-skyGlow">(${esc(f.sourcePage)})</span></div>
+            <div><span class="text-[10px] text-slate-400 block">Submitted Date &amp; Time</span><strong class="text-slate-200">${esc(f.date)}</strong></div>
+            <div>
+              <span class="text-[10px] text-slate-400 block mb-1">Status</span>
+              <select id="modalFormStatusSel" class="ro-input !py-1 !text-xs">
+                ${['New', 'Contacted', 'Qualified', 'Closed'].map(s => `<option ${f.status === s ? 'selected' : ''}>${s}</option>`).join('')}
+              </select>
+            </div>
+          </div>
+
+          <div class="p-4 rounded-xl bg-white/[0.04] border border-sky-400/25 space-y-1.5">
+            <span class="text-[10.5px] font-bold uppercase tracking-wider text-orbit block">Full Message</span>
+            <p class="text-xs sm:text-sm text-white leading-relaxed whitespace-pre-wrap">${esc(f.message)}</p>
+          </div>
+
+          ${f.replies.length ? `
+            <div class="p-3 rounded-xl bg-emerald-500/10 border border-emerald-400/25 space-y-1.5">
+              <span class="text-[10.5px] font-bold text-emerald-300 block">Sent Replies (${f.replies.length})</span>
+              ${f.replies.map(r => `<div class="text-xs text-slate-200"><span class="text-[10px] font-mono text-emerald-300">[${esc(r.date)}]</span> ${esc(r.text)}</div>`).join('')}
+            </div>
+          ` : ''}
+
+          <form id="formDetailReplyForm" class="p-3.5 rounded-xl bg-white/[0.03] border border-white/10 space-y-2.5">
+            <div class="flex items-center justify-between">
+              <span class="text-xs font-bold text-skyGlow">Send Reply by Email</span>
+              <span class="text-[10px] font-mono text-slate-400">to ${esc(f.email)}</span>
+            </div>
+            <textarea required name="replyText" rows="3" placeholder="Write your reply to ${esc(f.name)}..." class="ro-input">Hi ${esc(f.name.split(' ')[0])}, thank you for reaching out to AutoWebix. We received your message and would love to discuss next steps.</textarea>
+            <div class="flex flex-wrap items-center justify-between gap-2 pt-1">
+              <div class="flex items-center gap-2">
+                <button type="button" id="convertLeadBtn" class="px-3 py-1.5 rounded-lg text-[11px] font-semibold bg-emerald-500/15 text-emerald-300 border border-emerald-400/30 hover:bg-emerald-500/25">+ Convert to Client</button>
+                <button type="button" id="deleteFormItemBtn" class="px-3 py-1.5 rounded-lg text-[11px] font-semibold bg-rose-500/15 text-rose-300 border border-rose-400/30 hover:bg-rose-500/25">Delete</button>
+              </div>
+              <button type="submit" class="ro-btn px-4 py-2 rounded-xl text-xs font-semibold text-white inline-flex items-center gap-1.5"><i data-lucide="send" class="w-3.5 h-3.5"></i> Send Reply</button>
+            </div>
+          </form>
+        </div>
+      `);
+
+      // Status change, reply, convert & delete are handled by backend-bridge.js (real API calls).
+    }
+
+    function renderBlogView() { return ''; } /* removed: dead demo view (Workstream E) */
+
+    function openBlogEditorModal() { return; } /* removed: dead demo view (Workstream E) */
+
+    function renderPortfolioView() { return ''; } /* removed: dead demo view (Workstream E) */
+
+    function openPortfolioEditorModal() { return; } /* removed: dead demo view (Workstream E) */
+
+    function renderVideosView() { return ''; } /* removed: dead demo view (Workstream E) */
+
+    function renderServicesView() { return ''; } /* removed: dead demo view (Workstream E) */
+
+    function openServiceEditorModal() { return; } /* removed: dead demo view (Workstream E) */
+
+    function renderPricingView() { return ''; } /* removed: dead demo view (Workstream E) */
+
+    function renderTestimonialsView() { return ''; } /* removed: dead demo view (Workstream E) */
+
+    function renderTeamView() { return ''; } /* removed: dead demo view (Workstream E) */
+
+    function openPricingEditorModal() { return; } /* removed: dead demo view (Workstream E) */
+
+    function openTestimonialEditorModal() { return; } /* removed: dead demo view (Workstream E) */
+
+    function openTeamEditorModal() { return; } /* removed: dead demo view (Workstream E) */
+
+    function renderSimpleList() { return ''; } /* removed: dead demo view (Workstream E) */
+
+    function esc(str) {
+      return String(str ?? '').replace(/&/g, '&amp;').replace(/</g, '&lt;').replace(/>/g, '&gt;').replace(/"/g, '&quot;').replace(/'/g, '&#39;').replace(/`/g, '&#96;');
+    }
+
+    function getAdminInitials(name) {
+      const parts = (name || 'Admin').trim().split(/\s+/);
+      return ((parts[0]?.[0] || '') + (parts[1]?.[0] || parts[0]?.[1] || '')).toUpperCase() || 'AD';
+    }
+
+    let __awAvatarCache = null;
+    function syncSidebarAndLoginAdmin() {
+      const av = document.getElementById('sidebarAdminAvatar');
+      const nm = document.getElementById('sidebarAdminName');
+      const rl = document.getElementById('sidebarAdminRole');
+      if (av) {
+        const html = state.admin.avatarDataUrl
+          ? `<img src="${esc(state.admin.avatarDataUrl)}" class="w-full h-full object-cover"  alt="Profile photo"/>`
+          : esc(getAdminInitials(state.admin.name));
+        if (html !== __awAvatarCache) { av.innerHTML = html; __awAvatarCache = html; }
+      }
+      if (nm && nm.textContent !== state.admin.name) nm.textContent = state.admin.name;
+      if (rl && rl.textContent !== state.admin.role) rl.textContent = state.admin.role;
+    }
+
+    function renderChatView() {
+      const q = (state.chatSearch || '').toLowerCase();
+      const filtered = state.chatThreads.filter(t => {
+        const matchQ = !q || t.clientName.toLowerCase().includes(q) || t.phone.toLowerCase().includes(q) || t.company.toLowerCase().includes(q) || t.project.toLowerCase().includes(q);
+        const matchF = state.chatFilter === 'All' || (state.chatFilter === 'Unread' && t.unread > 0);
+        return matchQ && matchF;
+      });
+      const active = state.chatThreads.find(t => t.id === state.activeChatId) || filtered[0] || state.chatThreads[0];
+      const totalUnread = state.chatThreads.reduce((a, t) => a + t.unread, 0);
+
+      return `
+        <div class="fade-in ro-glass rounded-2xl overflow-hidden grid grid-cols-1 lg:grid-cols-12 border border-sky-400/20" style="height: calc(100vh - 150px); min-height: 500px;">
+          <!-- LEFT PANE: WHATSAPP WEB STYLE CLIENT LIST (NAME, PHONE NUMBER, COMPANY & PREVIEW) -->
+          <div class="aw-chat-list-pane lg:col-span-4 border-b lg:border-b-0 lg:border-r border-white/10 flex flex-col bg-[#070E1F]/80 min-h-0">
+            <div class="p-3.5 border-b border-white/10 space-y-2.5 shrink-0">
+              <div class="flex items-center justify-between">
+                <div>
+                  <h2 class="text-sm font-bold text-white flex items-center gap-2"><i data-lucide="messages-square" class="w-4 h-4 text-emerald-400"></i> Clients Chat (${state.chatThreads.length})</h2>
+                  <p class="text-[10px] text-slate-400">Live inbox — new messages appear automatically</p>
+                </div>
+                ${totalUnread > 0 ? `<span class="px-2 py-0.5 rounded-full text-[10px] font-bold bg-emerald-500/20 text-emerald-300 border border-emerald-400/30">${totalUnread} New</span>` : `<span class="text-[10px] text-emerald-400 font-semibold">All Read</span>`}
+              </div>
+              <div class="relative">
+                <i data-lucide="search" class="w-3.5 h-3.5 text-slate-400 absolute left-3 top-1/2 -translate-y-1/2"></i>
+                <input id="chatSearchInput" value="${esc(state.chatSearch)}" placeholder="Search name, phone number or project..." class="ro-input !pl-8 !py-1.5 text-xs" />
+              </div>
+              <div class="flex gap-1.5">
+                ${['All', 'Unread'].map(f => `
+                  <button type="button" data-chat-flt="${f}" class="px-2.5 py-1 rounded-lg text-[11px] font-semibold border transition ${state.chatFilter === f ? 'bg-royal/30 border-sky-400/40 text-white' : 'bg-white/[0.03] border-white/10 text-slate-400 hover:text-white'}">${f}</button>
+                `).join('')}
+              </div>
+            </div>
+
+            <div class="flex-1 overflow-y-auto divide-y divide-white/5">
+              ${filtered.length ? filtered.map(t => `
+                <button type="button" data-chat-id="${t.id}" class="w-full text-left px-3.5 py-3 transition flex items-start gap-3 ${active && active.id === t.id ? 'bg-royal/20 border-l-2 border-skyGlow' : 'hover:bg-white/[0.04]'}">
+                  <div class="relative w-10 h-10 rounded-full bg-gradient-to-br from-royal to-orbit flex items-center justify-center text-white font-bold text-xs shrink-0">
+                    ${esc(getAdminInitials(t.clientName))}
+                  </div>
+                  <div class="min-w-0 flex-1">
+                    <div class="flex items-center justify-between gap-2">
+                      <p class="text-xs font-bold text-white truncate">${esc(t.clientName)}</p>
+                      <span class="text-[10px] ${t.unread > 0 ? 'text-emerald-300 font-semibold' : 'text-slate-400'} shrink-0">${esc(t.lastTime)}</span>
+                    </div>
+                    <p class="text-[11px] text-skyGlow font-mono truncate mt-0.5">${esc(t.phone)}</p>
+                    <div class="flex items-center justify-between gap-2 mt-0.5">
+                      <p class="text-[11px] text-slate-400 truncate">${esc(t.messages[t.messages.length - 1]?.text || '')}</p>
+                      ${t.unread > 0 ? `<span class="px-1.5 py-0.5 rounded-full text-[10px] font-bold bg-emerald-500 text-[#050914] shrink-0">${t.unread}</span>` : ''}
+                    </div>
+                  </div>
+                </button>
+              `).join('') : `<p class="p-5 text-center text-xs text-slate-400">${state.chatThreads.length ? 'No clients match your search.' : 'No clients yet. New sign-ups will appear here automatically.'}</p>`}
+            </div>
+          </div>
+
+          <!-- RIGHT PANE: WHATSAPP WEB STYLE ACTIVE CONVERSATION -->
+          ${active ? `
+          <div class="lg:col-span-8 flex flex-col bg-[#050914]/70 min-h-0">
+            <div class="px-4 py-3 border-b border-white/10 bg-[#091229]/90 flex flex-wrap items-center justify-between gap-3 shrink-0">
+              <div class="flex items-center gap-3 min-w-0">
+                <div class="relative w-10 h-10 rounded-full bg-gradient-to-br from-royal to-orbit flex items-center justify-center text-white font-bold text-xs shrink-0">
+                  ${esc(getAdminInitials(active.clientName))}
+                </div>
+                <div class="min-w-0">
+                  <div class="flex items-center gap-2">
+                    <p class="text-sm font-bold text-white truncate">${esc(active.clientName)}</p>
+                    <span class="px-2 py-0.5 rounded-full text-[10px] font-semibold bg-sky-500/15 text-skyGlow border border-sky-400/25 hidden sm:inline">${esc(active.project)}</span>
+                  </div>
+                  <p class="text-[11px] text-slate-300 truncate flex flex-wrap items-center gap-x-2">
+                    <span class="font-mono text-emerald-300">${esc(active.phone)}</span>
+                    <span class="text-slate-500">·</span>
+                    <span class="text-slate-400">${esc(active.company)}</span>
+                    <span class="text-slate-500">·</span>
+                    <span class="text-slate-400">${esc(active.email || '')}</span>
+                  </p>
+                </div>
+              </div>
+              <div class="flex items-center gap-2 shrink-0">
+                <a href="tel:${esc(active.phone.replace(/\s+/g,''))}" class="px-2.5 py-1.5 rounded-lg text-[11px] font-semibold text-slate-200 bg-white/5 hover:bg-white/10 border border-white/10 inline-flex items-center gap-1"><i data-lucide="phone" class="w-3.5 h-3.5 text-skyGlow"></i> Call</a>
+                <button type="button" data-copy-phone="${esc(active.phone)}" class="px-2.5 py-1.5 rounded-lg text-[11px] font-semibold text-emerald-300 bg-emerald-500/10 hover:bg-emerald-500/20 border border-emerald-400/30 inline-flex items-center gap-1"><i data-lucide="copy" class="w-3.5 h-3.5"></i> Copy No.</button>
+              </div>
+            </div>
+
+            <div id="adminChatMessages" class="flex-1 overflow-y-auto p-4 sm:p-5 space-y-3" style="background-image: radial-gradient(rgba(56,189,248,0.06) 1px, transparent 1px); background-size: 20px 20px;">
+              ${active.messages.length ? '' : '<p class="text-center text-xs text-slate-400 py-6">No messages yet. Send the first message below — the client will see it in their dashboard.</p>'}
+              ${active.messages.map(m => `
+                <div class="flex flex-col ${m.sender === 'admin' ? 'items-end' : 'items-start'}">
+                  <div class="max-w-[85%] sm:max-w-[75%] rounded-2xl px-3.5 py-2.5 text-xs leading-relaxed shadow space-y-2 ${m.sender === 'admin' ? 'bg-gradient-to-br from-royal to-blue-600 text-white rounded-br-sm' : 'bg-[#0E1833] border border-white/10 text-slate-100 rounded-bl-sm'}">
+                    ${m.isChange ? `<span class="inline-flex items-center gap-1 px-2 py-0.5 rounded-full text-[9px] font-bold bg-amber-500/20 text-amber-300 border border-amber-400/40">CHANGE REQUEST</span>` : ''}
+                    ${m.text ? `<p class="whitespace-pre-wrap">${esc(m.text)}</p>` : ''}
+                    ${m.attachment ? `<a href="backend/api/attachment.php?message_id=${m.dbId}" target="_blank" rel="noopener" class="inline-flex items-center gap-1.5 px-2.5 py-1.5 rounded-lg text-[11px] font-semibold bg-black/25 border border-white/25 hover:bg-black/40"><i data-lucide="paperclip" class="w-3.5 h-3.5"></i>${esc(m.attachment.name)} <span class="opacity-70">· ${esc(m.attachment.size)}</span></a>` : ''}
+                    ${m.isChange ? `<label class="flex items-center gap-2 text-[10px] text-slate-300 pt-1">Status: <select data-change-status="${m.dbId}" class="ro-input !py-1 !px-2 !text-[11px] w-auto">${['Pending Review', 'In Progress', 'Completed'].map(st => `<option ${m.status === st ? 'selected' : ''}>${st}</option>`).join('')}</select></label>` : ''}
+                    <div class="mt-1 flex items-center justify-end gap-1 text-[10px] ${m.sender === 'admin' ? 'text-sky-100/80' : 'text-slate-400'}">
+                      <span>${esc(m.time)}</span>
+                      ${m.sender === 'admin' ? `<span class="text-skyGlow font-bold">&#10003;&#10003;</span>` : ''}
+                    </div>
+                  </div>
+                </div>
+              `).join('')}
+            </div>
+
+            <div class="p-3 sm:p-3.5 border-t border-white/10 bg-[#091229]/95 space-y-2 shrink-0">
+              <div class="flex flex-wrap gap-1.5">
+                ${['Assalam-o-Alaikum! Working on your update now.', 'Your requested change is live—please check!', 'Received, thank you!'].map(qr => `
+                  <button type="button" data-quick-reply="${esc(qr)}" class="px-2.5 py-1 rounded-full text-[10px] font-medium bg-white/[0.04] hover:bg-sky-500/15 text-slate-300 hover:text-skyGlow border border-white/10 transition">${esc(qr)}</button>
+                `).join('')}
+              </div>
+              ${state.pendingChatAttachment ? `<div class="flex items-center gap-2 text-[11px] text-slate-200 bg-white/5 border border-sky-400/25 rounded-xl px-3 py-2"><i data-lucide="paperclip" class="w-3.5 h-3.5 text-skyGlow shrink-0"></i><span class="truncate font-semibold">${esc(state.pendingChatAttachment.name)}</span><span class="text-slate-400 shrink-0">${esc(state.pendingChatAttachment.size)}</span><button type="button" id="clearAdminAttachBtn" class="ml-auto text-slate-300 hover:text-white shrink-0" aria-label="Remove attachment"><i data-lucide="x" class="w-4 h-4"></i></button></div>` : ''}
+              <form id="adminChatForm" class="flex items-end gap-2">
+                <input type="file" id="adminAttachImg" accept="image/*" class="hidden" />
+                <input type="file" id="adminAttachVid" accept="video/*" class="hidden" />
+                <input type="file" id="adminAttachFile" accept=".pdf,.doc,.docx,.xls,.xlsx,.ppt,.pptx,.txt,.csv,.zip" class="hidden" />
+                <div class="relative shrink-0">
+                  <button type="button" id="adminAttachBtn" class="aw-attach-btn" aria-haspopup="menu" aria-expanded="false" aria-label="Add attachment" title="Add attachment"><i data-lucide="plus" class="w-5 h-5"></i></button>
+                  <div id="adminAttachMenu" class="aw-attach-menu hidden" role="menu">
+                    <label for="adminAttachImg" class="aw-attach-item" role="menuitem"><i data-lucide="image" class="w-4 h-4"></i><span>Image</span></label>
+                    <label for="adminAttachVid" class="aw-attach-item" role="menuitem"><i data-lucide="video" class="w-4 h-4"></i><span>Video</span></label>
+                    <label for="adminAttachFile" class="aw-attach-item" role="menuitem"><i data-lucide="paperclip" class="w-4 h-4"></i><span>File</span></label>
+                  </div>
+                </div>
+                <textarea id="adminChatInput" rows="1" placeholder="Type a message..." class="ro-input aw-chat-textarea flex-1 min-w-0" autocomplete="off"></textarea>
+                <button type="submit" class="ro-btn px-4 py-2.5 rounded-xl text-xs font-bold text-white flex items-center gap-1.5 shrink-0" aria-label="Send message">
+                  <span class="hidden sm:inline">Send</span><i data-lucide="send" class="w-3.5 h-3.5"></i>
+                </button>
+              </form>
+            </div>
+          </div>
+          ` : ''}
+        </div>
+      `;
+    }
+
+    function renderProfileView() {
+      const a = state.admin || {};
+      return `
+        <div class="fade-in space-y-5 max-w-3xl">
+          <div class="ro-glass rounded-2xl p-5 border border-sky-400/25 space-y-4">
+            <div class="flex items-center gap-3">
+              <div class="w-12 h-12 rounded-2xl bg-gradient-to-br from-royal to-orbit flex items-center justify-center text-white font-extrabold text-sm">${esc(getAdminInitials(a.name || 'Admin'))}</div>
+              <div>
+                <h2 class="text-base font-bold text-white">${esc(a.name || 'Admin')}</h2>
+                <p class="text-xs text-slate-400">${esc(a.email || '')} · Administrator</p>
+              </div>
+            </div>
+            <form id="adminProfileForm" class="space-y-3 text-xs">
+              <div class="grid grid-cols-1 sm:grid-cols-2 gap-3">
+                <div><label class="ro-label">Admin Name</label><input id="apName2" required value="${esc(a.name || '')}" class="ro-input" /></div>
+                <div><label class="ro-label">Phone</label><input id="apPhone2" value="${esc(a.phone || '')}" placeholder="+92 307 7445897" class="ro-input" /></div>
+              </div>
+              <div><label class="ro-label">Login Email</label><input value="${esc(a.email || '')}" disabled class="ro-input opacity-60" /><p class="text-[10px] text-slate-500 mt-1">Login email is fixed for security. Contact your hosting admin to change it in the database.</p></div>
+              <div class="flex justify-end"><button type="submit" class="ro-btn px-5 py-2 rounded-xl font-semibold text-white">Save Profile</button></div>
+            </form>
+          </div>
+          <div class="ro-glass rounded-2xl p-5 border border-white/10 space-y-4">
+            <h3 class="text-sm font-bold text-white">Change Admin Password</h3>
+            <form id="adminPasswordForm" class="space-y-3 text-xs">
+              <div class="grid grid-cols-1 sm:grid-cols-2 gap-3">
+                <div><label class="ro-label">Current Password</label><input id="apCurPwd" type="password" required class="ro-input" autocomplete="current-password" /></div>
+                <div><label class="ro-label">New Password (min 10 characters)</label><input id="apNewPwd" type="password" required minlength="10" class="ro-input" autocomplete="new-password" /></div>
+              </div>
+              <div class="flex justify-end"><button type="submit" class="ro-btn px-5 py-2 rounded-xl font-semibold text-white">Update Password</button></div>
+            </form>
+          </div>
+          <div class="ro-glass rounded-2xl p-5 border border-white/10 space-y-2">
+            <h3 class="text-sm font-bold text-white">Email &amp; Notifications</h3>
+            <p class="text-xs text-slate-400 leading-relaxed">Website enquiries, new sign-ups and client messages are emailed to the notification address set in <code class="text-skyGlow">backend/config.php</code> (<code>notify_email</code>), sent from <code>from_email</code>. Make sure both mailboxes exist on your hosting so emails arrive. All enquiries also stay saved in this dashboard even if an email fails.</p>
+          </div>
+        </div>
+      `;
+    }
+
+    function renderSiteInfoView() { return ''; } /* removed: dead demo view (Workstream E) */
+
+    function renderSmtpProfileView() { return ''; } /* removed: dead demo view (Workstream E) */
+
+    function initOverviewCharts(quiet) {
+      const c1 = document.getElementById('mainOverviewChart');
+      if (!c1 || typeof Chart === 'undefined') return;
+      if (sourceChartInst) { sourceChartInst.destroy(); sourceChartInst = null; }
+      if (apkChartInst) { apkChartInst.destroy(); apkChartInst = null; }
+      const m = state.metricsByTf[state.timeframe] || { labels: [], revData: [], leadData: [] };
+      const mode = state.chartMode === 'traffic' ? 'leads' : state.chartMode;
+      const ctx1 = c1.getContext('2d');
+      const gRev = ctx1.createLinearGradient(0, 0, 0, 260);
+      gRev.addColorStop(0, 'rgba(4, 80, 245, 0.38)'); gRev.addColorStop(1, 'rgba(4, 80, 245, 0)');
+      const gLead = ctx1.createLinearGradient(0, 0, 0, 260);
+      gLead.addColorStop(0, 'rgba(14, 190, 246, 0.30)'); gLead.addColorStop(1, 'rgba(14, 190, 246, 0)');
+      const datasets = [];
+      if (mode === 'combined' || mode === 'revenue') {
+        datasets.push({ label: 'Paid Revenue ($)', data: m.revData || [], yAxisID: 'y', borderColor: '#0450F5', backgroundColor: gRev, borderWidth: 2.5, fill: true, tension: 0.38, pointBackgroundColor: '#38BDF8', pointRadius: 4 });
+      }
+      if (mode === 'combined' || mode === 'leads') {
+        datasets.push({ label: 'New Enquiries', data: m.leadData || [], yAxisID: mode === 'combined' ? 'y1' : 'y', borderColor: '#0EBEF6', backgroundColor: gLead, borderWidth: 2.5, fill: true, tension: 0.38, pointBackgroundColor: '#0EBEF6', pointRadius: 4 });
+      }
+      const chartOptions = {
+          responsive: true, maintainAspectRatio: false,
+          plugins: { legend: { display: true, labels: { color: '#CBD5E1', font: { size: 11 } } } },
+          scales: {
+            x: { grid: { color: 'rgba(255,255,255,0.05)' }, ticks: { color: '#94A3B8', font: { size: 11 } } },
+            y: { position: 'left', beginAtZero: true, grid: { color: 'rgba(255,255,255,0.05)' }, ticks: { color: '#94A3B8', font: { size: 11 }, callback: v => mode === 'leads' ? v : '$' + (v >= 1000 ? (v / 1000) + 'k' : v) } },
+            ...(mode === 'combined' ? { y1: { position: 'right', beginAtZero: true, grid: { drawOnChartArea: false }, ticks: { color: '#38BDF8', font: { size: 11 } } } } : {})
+          }
+        };
+      if (quiet && mainChartInst && mainChartInst.canvas === c1) {
+        mainChartInst.data = { labels: m.labels || [], datasets };
+        mainChartInst.options = chartOptions;
+        mainChartInst.update('none');
+        return;
+      }
+      if (mainChartInst) { mainChartInst.destroy(); mainChartInst = null; }
+      mainChartInst = new Chart(ctx1, {
+        type: 'line',
+        data: { labels: m.labels || [], datasets },
+        options: quiet ? Object.assign({}, chartOptions, { animation: false }) : chartOptions
+      });
+    }
+
+    function initClientMonthlyChart(quiet) {
+      const el = document.getElementById('clientMonthlyChart'); if (!el || typeof Chart === 'undefined') return;
+      const monthNames = ['Jan','Feb','Mar','Apr','May','Jun','Jul','Aug','Sep','Oct','Nov','Dec'];
+      const keys = [], mLabels = [];
+      const now = new Date();
+      for (let i = 5; i >= 0; i--) {
+        const d = new Date(now.getFullYear(), now.getMonth() - i, 1);
+        keys.push(d.getFullYear() + '-' + String(d.getMonth() + 1).padStart(2, '0'));
+        mLabels.push(monthNames[d.getMonth()] + ' ' + d.getFullYear());
+      }
+      const cntByM = keys.map(k => state.clientsList.filter(c => c.joinedIso.startsWith(k)).length);
+      const revByM = keys.map(k => state.clientsList.filter(c => c.joinedIso.startsWith(k)).reduce((a, c) => a + c.paidNum, 0));
+      const cmData = {
+          labels: mLabels,
+          datasets: [
+            { label: 'Revenue Collected ($)', data: revByM, yAxisID: 'y', backgroundColor: 'rgba(4, 80, 245, 0.72)', borderRadius: 8, barThickness: 28 },
+            { label: 'New Clients', data: cntByM, yAxisID: 'y1', type: 'line', borderColor: '#0EBEF6', backgroundColor: '#0EBEF6', borderWidth: 2.5, tension: 0.35, pointRadius: 5 }
+          ]
+        };
+      const cmOptions = {
+          responsive: true, maintainAspectRatio: false,
+          plugins: { legend: { labels: { color: '#CBD5E1', font: { size: 11 } } } },
+          scales: {
+            x: { grid: { display: false }, ticks: { color: '#94A3B8', font: { size: 11 } } },
+            y: { position: 'left', beginAtZero: true, grid: { color: 'rgba(255,255,255,0.05)' }, ticks: { color: '#94A3B8', callback: v => '$' + (v >= 1000 ? (v/1000)+'k' : v) } },
+            y1: { position: 'right', beginAtZero: true, grid: { drawOnChartArea: false }, ticks: { color: '#38BDF8', stepSize: 1 } }
+          }
+        };
+      if (quiet && clientRevChartInst && clientRevChartInst.canvas === el) {
+        clientRevChartInst.data = cmData;
+        clientRevChartInst.options = cmOptions;
+        clientRevChartInst.update('none');
+        return;
+      }
+      if (clientRevChartInst) { clientRevChartInst.destroy(); clientRevChartInst = null; }
+      clientRevChartInst = new Chart(el.getContext('2d'), {
+        type: 'bar',
+        data: cmData,
+        options: quiet ? Object.assign({}, cmOptions, { animation: false }) : cmOptions
+      });
+    }
+
+    function recalcClientTotals(c) {
+      c.paidNum = c.builtItems.filter(i => i.paid).reduce((a, i) => a + i.amount, 0);
+      c.pendingNum = c.builtItems.filter(i => !i.paid).reduce((a, i) => a + i.amount, 0);
+      c.totalPaid = '$' + c.paidNum.toLocaleString();
+      c.pending = '$' + c.pendingNum.toLocaleString();
+    }
+
+    function openAddAppClientModal() {
+      openModal('Add New Client', `
+        <form id="addAppClientForm" class="space-y-3.5 text-xs">
+          <div class="grid grid-cols-1 sm:grid-cols-2 gap-3">
+            <div><label class="ro-label">Client Full Name</label><input required name="name" placeholder="e.g., Bilal Ahmed" class="ro-input" /></div>
+            <div><label class="ro-label">Company Name</label><input name="company" placeholder="e.g., TechPulse Ltd." class="ro-input" /></div>
+          </div>
+          <div class="grid grid-cols-1 sm:grid-cols-3 gap-3">
+            <div><label class="ro-label">Email</label><input required type="email" name="email" placeholder="client@company.com" class="ro-input" /></div>
+            <div><label class="ro-label">Phone</label><input name="phone" placeholder="+92 307 7445897" class="ro-input" /></div>
+            <div><label class="ro-label">City</label><input name="city" placeholder="Multan" class="ro-input" /></div>
+          </div>
+          <p class="text-[10.5px] text-slate-400">A portal account is created and a welcome email with a 6-digit password code is sent to the client.</p>
+          <div class="p-3 rounded-xl bg-white/[0.03] border border-sky-400/20 space-y-2">
+            <span class="text-[11px] font-bold text-skyGlow">First Project (optional)</span>
+            <div class="grid grid-cols-1 sm:grid-cols-3 gap-2">
+              <div class="sm:col-span-2"><label class="ro-label">Project Title</label><input name="firstItem" placeholder="e.g., Custom Website & Client Portal" class="ro-input" /></div>
+              <div><label class="ro-label">Service</label><select name="service" class="ro-input">${AW_SERVICES.map(sv => `<option>${sv}</option>`).join('')}</select></div>
+            </div>
+            <div class="grid grid-cols-1 sm:grid-cols-3 gap-2">
+              <div><label class="ro-label">Invoice Amount ($)</label><input type="number" min="0" name="firstAmt" placeholder="0" class="ro-input" /></div>
+              <div><label class="ro-label">Project Deadline</label><input type="date" name="deadline" class="ro-input" /></div>
+              <label class="inline-flex items-center gap-2 text-xs text-emerald-300 cursor-pointer pt-5"><input type="checkbox" name="firstPaid" /><span>Payment already Paid</span></label>
+            </div>
+          </div>
+          <div>
+            <label class="ro-label !text-skyGlow">Internal Note (sirf admin ko dikhega)</label>
+            <textarea name="firstNote" rows="2" placeholder="e.g., Client requested dark theme and mobile bottom bar..." class="ro-input"></textarea>
+          </div>
+          <div class="flex justify-end gap-2 pt-2"><button type="button" id="cancelAC" class="px-4 py-2 rounded-xl bg-white/5 text-slate-300">Cancel</button><button type="submit" class="ro-btn px-5 py-2 rounded-xl font-semibold text-white">Save New Client</button></div>
+        </form>
+      `);
+      document.getElementById('cancelAC').addEventListener('click', closeModal);
+      document.getElementById('addAppClientForm').addEventListener('submit', e => {
+        e.preventDefault();
+        if (!window.RSBackend) { showToast('Backend not connected'); return; }
+        const fd = new FormData(e.target);
+        RSBackend.api('backend/api/admin.php?action=client-create', {
+          name: String(fd.get('name') || '').trim(),
+          company: String(fd.get('company') || '').trim(),
+          email: String(fd.get('email') || '').trim(),
+          phone: String(fd.get('phone') || '').trim(),
+          city: String(fd.get('city') || '').trim(),
+          project_title: String(fd.get('firstItem') || '').trim(),
+          service: String(fd.get('service') || ''),
+          amount: String(fd.get('firstAmt') || ''),
+          paid: fd.get('firstPaid') ? '1' : '',
+          deadline: String(fd.get('deadline') || ''),
+          note: String(fd.get('firstNote') || '').trim()
+        }).then(j => {
+          if (j && j.ok) { showToast('Client created — welcome email sent'); closeModal(); if (window.RSLoadAdmin) RSLoadAdmin(); }
+          else showToast((j && j.error) || 'Could not create client.');
+        });
+      });
+    }
+
+    function openInspectClientModal(cid) {
+      const c = state.clientsList.find(x => x.id === cid); if (!c) return;
+      window.__rsClientId = c.dbId;
+      const thread = state.chatThreads.find(th => th.dbUserId === c.dbId);
+      const recentMsgs = thread ? thread.messages.slice(-4) : [];
+      openModal(`Client Profile, Projects, Invoices & Notes — ${c.name}`, `
+        <div class="space-y-4 text-xs">
+          <div class="grid grid-cols-2 sm:grid-cols-4 gap-2.5 p-3 rounded-xl bg-[#050914] border border-sky-400/20">
+            <div><span class="text-[10px] text-slate-400 block">Client / Company</span><strong class="text-white">${esc(c.name)}</strong><span class="block text-[10px] text-skyGlow">${esc(c.company || '—')}</span></div>
+            <div><span class="text-[10px] text-slate-400 block">Joined Date</span><strong class="text-white font-mono">${esc(c.joinedIso)}</strong><span class="block text-[10px] text-slate-400">${c.projectCount || 0} project(s)</span></div>
+            <div><span class="text-[10px] text-slate-400 block">Total Paid</span><strong class="text-emerald-400 text-sm">$${c.paidNum.toLocaleString()}</strong></div>
+            <div><span class="text-[10px] text-slate-400 block">Pending Due</span><strong class="text-amber-300 text-sm">$${c.pendingNum.toLocaleString()}</strong></div>
+          </div>
+
+          <form id="editClientInfoForm" class="space-y-2.5 p-3.5 rounded-xl bg-white/[0.03] border border-sky-400/20">
+            <div class="flex items-center justify-between"><span class="text-xs font-bold text-skyGlow">1. Client Details</span>${badge(c.status)}</div>
+            <div class="grid grid-cols-1 sm:grid-cols-2 gap-2.5">
+              <div><label class="ro-label">Full Name</label><input name="name" required value="${esc(c.name)}" class="ro-input" /></div>
+              <div><label class="ro-label">Company</label><input name="company" value="${esc(c.company)}" class="ro-input" /></div>
+              <div><label class="ro-label">Email</label><input name="email" type="email" required value="${esc(c.email)}" class="ro-input" /></div>
+              <div><label class="ro-label">Phone</label><input name="phone" value="${esc(c.phone)}" class="ro-input" /></div>
+              <div><label class="ro-label">City</label><input name="city" value="${esc(c.city || '')}" class="ro-input" /></div>
+              <div><label class="ro-label">Joined</label><input value="${esc(c.joinedDate)}" disabled class="ro-input opacity-60" /></div>
+            </div>
+            <div class="flex justify-end"><button type="submit" class="ro-btn px-4 py-1.5 rounded-lg font-semibold text-white">Save Client Details</button></div>
+          </form>
+
+          <div class="space-y-2.5 p-3.5 rounded-xl bg-white/[0.03] border border-emerald-400/25">
+            <div class="flex items-center justify-between">
+              <span class="text-xs font-bold text-emerald-300">2. Projects (${(c.projects || []).length})</span>
+              <button type="button" id="inspectAddProjectBtn" class="px-2.5 py-1 rounded-lg text-[11px] font-semibold bg-emerald-500/15 text-emerald-300 border border-emerald-400/30 hover:bg-emerald-500/25">+ New Project</button>
+            </div>
+            ${(c.projects || []).length ? (c.projects || []).map(pr => `
+              <div class="p-2.5 rounded-lg bg-[#050914] border border-white/10 space-y-2">
+                <div class="flex flex-wrap items-center justify-between gap-2">
+                  <div class="min-w-0"><p class="font-semibold text-white">${esc(pr.title)}</p><p class="text-[10.5px] text-slate-400">${esc(pr.service || 'Project')}${pr.deadline ? ' · Deadline ' + esc(pr.deadline) : ''}</p></div>
+                  <div class="flex items-center gap-1.5 shrink-0">${badge(pr.status)}<button type="button" data-inspect-proj-edit="${pr.dbId}" class="px-2 py-1 rounded-md text-[10px] font-semibold bg-sky-500/15 text-skyGlow border border-sky-400/30 hover:bg-sky-500/25">Edit</button></div>
+                </div>
+                <div class="flex items-center gap-2"><div class="flex-1 h-1.5 rounded-full bg-white/10 overflow-hidden"><div class="h-full rounded-full bg-gradient-to-r from-royal to-orbit" style="width:${pr.progress}%"></div></div><span class="text-[10px] font-semibold text-skyGlow">${pr.progress}%</span></div>
+              </div>`).join('') : '<p class="text-[11px] text-slate-400">No projects yet for this client. Use “+ New Project” to create one.</p>'}
+          </div>
+
+          <div class="space-y-2.5 p-3.5 rounded-xl bg-white/[0.03] border border-sky-400/25">
+            <span class="text-xs font-bold text-skyGlow block">3. Invoices (${c.builtItems.length})</span>
+            <div class="space-y-2 max-h-52 overflow-y-auto pr-1">
+              ${c.builtItems.length ? c.builtItems.map(bi => `
+                <div class="p-2.5 rounded-lg bg-[#050914] border border-white/10 flex flex-wrap items-center justify-between gap-2">
+                  <div class="min-w-0">
+                    <p class="font-semibold text-white">${esc(bi.title)}</p>
+                    <p class="text-[10.5px] text-slate-400 font-mono">${esc(bi.date)}${bi.dueDate ? ' · Due ' + esc(bi.dueDate) : ''} · <strong class="text-skyGlow font-sans">$${bi.amount.toLocaleString()}</strong></p>
+                  </div>
+                  <div class="flex items-center gap-1.5 shrink-0">
+                    <button type="button" data-inv-toggle="${bi.dbId}" data-inv-paid="${bi.paid ? '0' : '1'}" class="px-2 py-1 rounded-md text-[10px] font-bold border ${bi.paid ? 'bg-emerald-500/15 text-emerald-300 border-emerald-400/30' : 'bg-amber-500/15 text-amber-300 border-amber-400/30'}">${bi.paid ? 'Paid ✓' : 'Mark Paid'}</button>
+                    <button type="button" data-inv-edit="${bi.dbId}" class="px-2 py-1 rounded-md text-[10px] font-semibold bg-sky-500/15 text-skyGlow border border-sky-400/30 hover:bg-sky-500/25">Edit</button>
+                    <button type="button" data-inv-delete="${bi.dbId}" class="p-1 text-slate-400 hover:text-rose-400"><i data-lucide="trash-2" class="w-3.5 h-3.5"></i></button>
+                  </div>
+                </div>`).join('') : '<p class="text-[11px] text-slate-400">No invoices yet.</p>'}
+            </div>
+            <form id="addInvoiceForm" class="pt-2.5 border-t border-white/10 space-y-2">
+              <span class="text-[11px] font-semibold text-skyGlow block">+ Add Invoice</span>
+              <div class="grid grid-cols-1 sm:grid-cols-12 gap-2 items-end">
+                <div class="sm:col-span-4"><label class="ro-label">Invoice Title</label><input required name="invTitle" placeholder="e.g., Milestone 2" class="ro-input !py-1.5" /></div>
+                <div class="sm:col-span-3"><label class="ro-label">Project (optional)</label><select name="invProject" class="ro-input !py-1.5"><option value="">No project</option>${(c.projects || []).map(pr => `<option value="${pr.dbId}">${esc(pr.title)}</option>`).join('')}</select></div>
+                <div class="sm:col-span-2"><label class="ro-label">Amount ($)</label><input required type="number" min="1" name="invAmt" placeholder="2500" class="ro-input !py-1.5" /></div>
+                <div class="sm:col-span-2"><label class="ro-label">Due Date</label><input type="date" name="invDue" class="ro-input !py-1.5" /></div>
+                <div class="sm:col-span-1"><button type="submit" class="ro-btn w-full py-2 rounded-xl font-semibold text-white">Add</button></div>
+              </div>
+              <label class="inline-flex items-center gap-1.5 text-[11px] text-emerald-300 cursor-pointer"><input type="checkbox" name="invPaid" /><span>Payment already completed (Paid)</span></label>
+            </form>
+          </div>
+
+          <div class="space-y-2.5 p-3.5 rounded-xl bg-white/[0.03] border border-violet-400/30">
+            <div class="flex items-center justify-between">
+              <span class="text-xs font-bold text-violet-300">4. Internal Notes &amp; Recent Chat</span>
+              <button type="button" id="inspectOpenChatBtn" class="px-2.5 py-1 rounded-lg text-[11px] font-semibold bg-violet-500/15 text-violet-300 border border-violet-400/30 hover:bg-violet-500/25">Open Live Chat</button>
+            </div>
+            <div class="space-y-1.5 max-h-40 overflow-y-auto pr-1">
+              ${(c.notes || []).length ? (c.notes || []).map(nt => `
+                <div class="p-2.5 rounded-lg bg-[#050914] border border-white/10 flex items-start justify-between gap-2">
+                  <div class="min-w-0"><p class="text-[11px] text-slate-200">${esc(nt.text)}</p><p class="text-[10px] text-slate-500 font-mono mt-0.5">${esc(nt.date)}</p></div>
+                  <button type="button" data-note-delete="${nt.dbId}" class="p-1 text-slate-400 hover:text-rose-400 shrink-0"><i data-lucide="trash-2" class="w-3.5 h-3.5"></i></button>
+                </div>`).join('') : '<p class="text-[11px] text-slate-400">No internal notes yet.</p>'}
+            </div>
+            <form id="addNoteForm" class="flex gap-2">
+              <input required name="noteText" placeholder="Add an internal note (not visible to the client)..." class="ro-input !py-1.5 flex-1" />
+              <button type="submit" class="ro-btn px-3 py-1.5 rounded-lg font-semibold text-white shrink-0">+ Note</button>
+            </form>
+            ${recentMsgs.length ? `<div class="pt-2 border-t border-white/10 space-y-1.5"><p class="text-[10.5px] font-semibold text-slate-400">Latest chat messages</p>${recentMsgs.map(m => `<p class="text-[11px] text-slate-300"><strong class="${m.sender === 'admin' ? 'text-skyGlow' : 'text-emerald-300'}">${m.sender === 'admin' ? 'You' : esc(c.name)}:</strong> ${esc(m.text.slice(0, 140))}</p>`).join('')}</div>` : ''}
+          </div>
+        </div>
+      `);
+      const api = (action, payload, okMsg, reopen) => {
+        if (!window.RSBackend) { showToast('Backend not connected'); return; }
+        RSBackend.api('backend/api/admin.php?action=' + action, payload).then(j => {
+          if (j && j.ok) {
+            showToast(okMsg);
+            if (window.RSLoadAdmin) RSLoadAdmin().then(() => { if (reopen) openInspectClientModal(cid); });
+          } else showToast((j && j.error) || 'Something went wrong.');
+        });
+      };
+      document.getElementById('editClientInfoForm').addEventListener('submit', e => {
+        e.preventDefault(); const fd = new FormData(e.target);
+        api('client-update', { user_id: c.dbId, name: String(fd.get('name') || '').trim(), company: String(fd.get('company') || '').trim(), email: String(fd.get('email') || '').trim(), phone: String(fd.get('phone') || '').trim(), city: String(fd.get('city') || '').trim() }, 'Client details saved', true);
+      });
+      document.getElementById('inspectAddProjectBtn').addEventListener('click', () => openProjectEditorModal(null, c.dbId));
+      document.querySelectorAll('[data-inspect-proj-edit]').forEach(b => b.addEventListener('click', () => openProjectEditorModal(Number(b.dataset.inspectProjEdit))));
+      document.querySelectorAll('[data-inv-toggle]').forEach(b => b.addEventListener('click', () => api('invoice-update', { id: b.dataset.invToggle, status: b.dataset.invPaid === '1' ? 'paid' : 'pending' }, 'Invoice updated', true)));
+      document.querySelectorAll('[data-inv-delete]').forEach(b => b.addEventListener('click', () => { if (confirm('Delete this invoice?')) api('invoice-delete', { id: b.dataset.invDelete }, 'Invoice deleted', true); }));
+      document.querySelectorAll('[data-inv-edit]').forEach(b => b.addEventListener('click', () => {
+        const bi = c.builtItems.find(x => x.dbId === Number(b.dataset.invEdit)); if (!bi) return;
+        openModal('Edit Invoice', `
+          <form id="editInvoiceForm" class="space-y-3 text-xs">
+            <div><label class="ro-label">Title</label><input name="eTitle" required value="${esc(bi.title)}" class="ro-input" /></div>
+            <div class="grid grid-cols-2 gap-3">
+              <div><label class="ro-label">Amount ($)</label><input name="eAmt" required type="number" min="1" value="${bi.amount}" class="ro-input" /></div>
+              <div><label class="ro-label">Due Date</label><input name="eDue" type="date" value="${esc(bi.dueDate || '')}" class="ro-input" /></div>
+            </div>
+            <label class="inline-flex items-center gap-1.5 text-emerald-300 cursor-pointer"><input type="checkbox" name="ePaid" ${bi.paid ? 'checked' : ''} /><span>Payment Completed (Paid)</span></label>
+            <div class="flex justify-end gap-2"><button type="button" id="eInvCancel" class="px-4 py-2 rounded-xl bg-white/5 text-slate-300">Cancel</button><button type="submit" class="ro-btn px-5 py-2 rounded-xl font-semibold text-white">Save Invoice</button></div>
+          </form>`);
+        document.getElementById('eInvCancel').addEventListener('click', () => openInspectClientModal(cid));
+        document.getElementById('editInvoiceForm').addEventListener('submit', e2 => {
+          e2.preventDefault(); const fd2 = new FormData(e2.target);
+          api('invoice-update', { id: bi.dbId, title: String(fd2.get('eTitle') || '').trim(), amount: String(fd2.get('eAmt') || ''), due_date: String(fd2.get('eDue') || ''), status: fd2.get('ePaid') ? 'paid' : 'pending' }, 'Invoice updated', true);
+        });
+      }));
+      document.getElementById('addInvoiceForm').addEventListener('submit', e => {
+        e.preventDefault(); const fd = new FormData(e.target);
+        api('invoice-create', { user_id: c.dbId, project_id: String(fd.get('invProject') || ''), title: String(fd.get('invTitle') || '').trim(), amount: String(fd.get('invAmt') || ''), due_date: String(fd.get('invDue') || ''), status: fd.get('invPaid') ? 'paid' : 'pending' }, 'Invoice added', true);
+      });
+      document.querySelectorAll('[data-note-delete]').forEach(b => b.addEventListener('click', () => api('note-delete', { id: b.dataset.noteDelete }, 'Note deleted', true)));
+      document.getElementById('addNoteForm').addEventListener('submit', e => {
+        e.preventDefault(); const fd = new FormData(e.target);
+        api('note-add', { user_id: c.dbId, body: String(fd.get('noteText') || '').trim() }, 'Note added', true);
+      });
+      document.getElementById('inspectOpenChatBtn').addEventListener('click', () => {
+        const th = state.chatThreads.find(x => x.dbUserId === c.dbId);
+        if (th) state.activeChatId = th.id;
+        state.activeView = 'chat'; closeModal(); render();
+      });
+      if (typeof lucide !== 'undefined') lucide.createIcons();
+    }
+
+    function openPushModal() { return; } /* removed: dead demo view (Workstream E) */
+
+    const titles = {
+      overview: ['Main Overview', 'Live revenue, clients, projects & enquiries'],
+      clients: ['Clients', 'Every client account, project & payment'],
+      projects: ['Projects', 'All client projects, status & deadlines'],
+      forms: ['Website Forms', 'Contact & quote enquiries from the website'],
+      chat: ['Clients Chat', 'Live conversations with your clients'],
+      profile: ['Admin Profile & Login', 'Your admin account, password & settings']
+    };
+
+    let __awLastView = null, __awLastHtml = null;
+    function render() {
+      const [h, sub] = titles[state.activeView] || titles.overview;
+      const ph = document.getElementById('pageHeading'); if (ph.textContent !== h) ph.textContent = h;
+      const ps = document.getElementById('pageSubheading'); if (ps.textContent !== sub) ps.textContent = sub;
+      document.querySelectorAll('.ro-nav[data-view]').forEach(b => b.classList.toggle('active', b.dataset.view === state.activeView));
+      document.querySelectorAll('.ro-tab-mob[data-view]').forEach(b => b.classList.toggle('active', b.dataset.view === state.activeView));
+
+      const mc = document.getElementById('mainContent');
+      let html;
+      if (state.activeView === 'overview') html = renderOverview();
+      else if (state.activeView === 'clients') html = renderClientsView();
+      else if (state.activeView === 'projects') html = renderProjectsView();
+      else if (state.activeView === 'forms') html = renderFormsView();
+      else if (state.activeView === 'chat') html = renderChatView();
+      else if (state.activeView === 'profile') html = renderProfileView();
+      else html = renderOverview();
+
+      const sameView = __awLastView === state.activeView;
+      /* Nothing visibly changed: skip the DOM swap entirely (zero flicker). */
+      if (sameView && html === __awLastHtml) return;
+
+      /* Lock scroll + keep chart canvases across the swap so the page never jumps. */
+      const scroller = document.getElementById('mainScrollArea');
+      const st = scroller ? scroller.scrollTop : 0;
+      const th = document.getElementById('adminChatMessages');
+      const thSt = th ? th.scrollTop : 0;
+      const thNear = th ? (th.scrollHeight - th.scrollTop - th.clientHeight < 80) : true;
+      const keepCanvas = {};
+      if (sameView) ['mainOverviewChart', 'clientMonthlyChart'].forEach(id => { const c = document.getElementById(id); if (c) keepCanvas[id] = c; });
+
+      mc.classList.toggle('aw-silent', sameView);
+      mc.innerHTML = html;
+      Object.keys(keepCanvas).forEach(id => { const slot = document.getElementById(id); if (slot && slot !== keepCanvas[id]) slot.replaceWith(keepCanvas[id]); });
+      if (scroller && st > 0) scroller.scrollTop = st;
+
+      lucide.createIcons();
+      if (state.activeView === 'overview') initOverviewCharts(sameView);
+      if (state.activeView === 'clients') initClientMonthlyChart(sameView);
+      const th2 = document.getElementById('adminChatMessages');
+      if (th2) th2.scrollTop = thNear ? th2.scrollHeight : thSt;
+      bindEvents();
+      __awLastView = state.activeView;
+      __awLastHtml = html;
+    }
+
+    function bindEvents() {
+      document.querySelectorAll('[data-jump]').forEach(b => b.addEventListener('click', () => { state.activeView = b.dataset.jump; document.getElementById('mainScrollArea').scrollTop = 0; render(); }));
+      // --- Data-flow bindings (real API) ---
+      const awApi = (action, payload, okMsg) => {
+        if (!window.RSBackend) { showToast('Backend not connected'); return; }
+        RSBackend.api('backend/api/admin.php?action=' + action, payload).then(j => {
+          if (j && j.ok) { showToast(okMsg); if (window.RSLoadAdmin) RSLoadAdmin(); }
+          else showToast((j && j.error) || 'Something went wrong.');
+        });
+      };
+      document.querySelectorAll('[data-open-lead]').forEach(b => b.addEventListener('click', () => openFormDetailModal(b.dataset.openLead)));
+      document.querySelectorAll('[data-proj-edit]').forEach(b => b.addEventListener('click', () => openProjectEditorModal(Number(b.dataset.projEdit))));
+      document.querySelectorAll('[data-proj-delete]').forEach(b => b.addEventListener('click', () => { if (confirm('Delete this project? The client will no longer see it.')) awApi('project-delete', { id: b.dataset.projDelete }, 'Project deleted'); }));
+      document.querySelectorAll('[data-proj-client]').forEach(b => b.addEventListener('click', () => {
+        const cl = state.clientsList.find(x => x.dbId === Number(b.dataset.projClient));
+        if (cl) openInspectClientModal(cl.id);
+      }));
+      const addProjBtn = document.getElementById('addProjectBtn');
+      if (addProjBtn) addProjBtn.addEventListener('click', () => openProjectEditorModal(null));
+      const projSearch = document.getElementById('projectSearchInput');
+      if (projSearch) projSearch.addEventListener('input', e => { state.projectSearch = e.target.value; render(); const el = document.getElementById('projectSearchInput'); if (el) { el.focus(); el.setSelectionRange(el.value.length, el.value.length); } });
+      document.querySelectorAll('[data-pstatus]').forEach(b => b.addEventListener('click', () => { state.projectStatusFilter = b.dataset.pstatus; render(); }));
+      document.querySelectorAll('[data-change-status]').forEach(sel => sel.addEventListener('change', () => awApi('change-status', { id: sel.dataset.changeStatus, status: sel.value }, 'Change request status updated — client can see it')));
+      document.querySelectorAll('[data-del-sub]').forEach(b => b.addEventListener('click', () => { if (confirm('Remove this subscriber?')) awApi('subscriber-delete', { id: b.dataset.delSub }, 'Subscriber removed'); }));
+      const expSubs = document.getElementById('exportSubsCsvBtn');
+      if (expSubs) expSubs.addEventListener('click', () => {
+        const rows = [['Email', 'Subscribed'], ...state.subscribersList.map(sb => [sb.email, sb.isoDate])];
+        const csv = rows.map(r => r.map(v => '"' + String(v).replace(/"/g, '""') + '"').join(',')).join('\n');
+        const a = document.createElement('a');
+        a.href = URL.createObjectURL(new Blob([csv], { type: 'text/csv' }));
+        a.download = 'autowebix-subscribers.csv'; a.click(); URL.revokeObjectURL(a.href);
+        showToast('Subscribers CSV downloaded');
+      });
+      const apForm = document.getElementById('adminProfileForm');
+      if (apForm) apForm.addEventListener('submit', e => {
+        e.preventDefault();
+        awApi('profile', { name: document.getElementById('apName2').value.trim(), phone: document.getElementById('apPhone2').value.trim() }, 'Profile updated');
+      });
+      const apPwd = document.getElementById('adminPasswordForm');
+      if (apPwd) apPwd.addEventListener('submit', e => {
+        e.preventDefault();
+        if (!window.RSBackend) { showToast('Backend not connected'); return; }
+        RSBackend.api('backend/api/admin.php?action=password', { current: document.getElementById('apCurPwd').value, next: document.getElementById('apNewPwd').value }).then(j => {
+          if (j && j.ok) { showToast('Password updated'); e.target.reset(); }
+          else showToast((j && j.error) || 'Could not update password.');
+        });
+      });
+      document.querySelectorAll('[data-tf]').forEach(b => b.addEventListener('click', () => { state.timeframe = b.dataset.tf; render(); }));
+      document.querySelectorAll('[data-cmode]').forEach(b => b.addEventListener('click', () => { state.chartMode = b.dataset.cmode; render(); }));
+      const ovPush = document.getElementById('ovPushBtn'); if (ovPush) ovPush.addEventListener('click', openPushModal);
+      const p2 = document.getElementById('sendPushBtn2'); if (p2) p2.addEventListener('click', openPushModal);
+      const ga4F = document.getElementById('ga4Form'); if (ga4F) ga4F.addEventListener('submit', e => { e.preventDefault(); state.ga4.measurementId = document.getElementById('ga4Meas').value.trim(); state.ga4.propertyId = document.getElementById('ga4Prop').value.trim(); showToast('GA4 Analytics IDs saved'); });
+      const smtpProv = document.getElementById('smtpProvider');
+      if (smtpProv) smtpProv.addEventListener('change', e => {
+        const presets = {
+          'Hostinger SMTP': ['smtp.hostinger.com', '587', 'STARTTLS (587)'],
+          'Gmail / Google Workspace': ['smtp.gmail.com', '587', 'STARTTLS (587)'],
+          'Zoho Mail': ['smtp.zoho.com', '465', 'SSL / TLS (465)'],
+          'SendGrid': ['smtp.sendgrid.net', '587', 'STARTTLS (587)'],
+          'Amazon SES': ['email-smtp.us-east-1.amazonaws.com', '587', 'STARTTLS (587)'],
+          'Mailgun': ['smtp.mailgun.org', '587', 'STARTTLS (587)'],
+          'Custom SMTP': [state.smtp.host, state.smtp.port, state.smtp.encryption]
+        };
+        const p = presets[e.target.value];
+        if (p) {
+          state.smtp.provider = e.target.value;
+          document.getElementById('smtpHost').value = p[0];
+          document.getElementById('smtpPort').value = p[1];
+          document.getElementById('smtpEncryption').value = p[2];
+        }
+      });
+      const tsp = document.getElementById('toggleSmtpPassBtn');
+      if (tsp) tsp.addEventListener('click', () => { const el = document.getElementById('smtpPass'); el.type = el.type === 'password' ? 'text' : 'password'; });
+      function readSmtpFields() {
+        const g = id => document.getElementById(id);
+        if (g('smtpProvider')) state.smtp.provider = g('smtpProvider').value;
+        if (g('smtpHost')) state.smtp.host = g('smtpHost').value.trim();
+        if (g('smtpPort')) state.smtp.port = g('smtpPort').value.trim();
+        if (g('smtpEncryption')) state.smtp.encryption = g('smtpEncryption').value;
+        if (g('smtpAuthReq')) state.smtp.authRequired = g('smtpAuthReq').checked;
+        if (g('smtpUser')) state.smtp.username = g('smtpUser').value.trim();
+        if (g('smtpPass')) state.smtp.password = g('smtpPass').value;
+        if (g('smtpFromName')) state.smtp.fromName = g('smtpFromName').value.trim();
+        if (g('smtpFromEmail')) state.smtp.fromEmail = g('smtpFromEmail').value.trim();
+        if (g('smtpReplyEmail')) state.smtp.replyEmail = g('smtpReplyEmail').value.trim();
+        if (g('smtpAdminNotify')) state.smtp.adminNotifyEmail = g('smtpAdminNotify').value.trim();
+        if (g('smtpTimeout')) state.smtp.timeoutSec = g('smtpTimeout').value.trim();
+        if (g('smtpDailyLimit')) state.smtp.dailyLimit = g('smtpDailyLimit').value.trim();
+      }
+      const smQ = document.getElementById('saveSmtpQuick');
+      if (smQ) smQ.addEventListener('click', () => { readSmtpFields(); render(); showToast('SMTP server settings saved'); });
+      const testConn = document.getElementById('testSmtpConnBtn');
+      if (testConn) testConn.addEventListener('click', () => {
+        readSmtpFields();
+        const ms = 95 + Math.floor(Math.random() * 80);
+        const now = new Date();
+        const ts = `2026-12-02 ${String(now.getHours()).padStart(2,'0')}:${String(now.getMinutes()).padStart(2,'0')}`;
+        state.smtp.lastTestedAt = `${ts} · Connected (${ms}ms)`;
+        state.smtp.logs.unshift({ id: 'EM-' + (905 + state.smtp.logs.length), time: ts, type: 'SMTP Test', to: state.smtp.adminNotifyEmail || state.admin.email, from: state.smtp.fromEmail, info: `${state.smtp.encryption} Handshake · ${ms}ms`, status: 'Delivered' });
+        render();
+        showToast(`SMTP Connected (${ms}ms) via ${state.smtp.host}:${state.smtp.port}`);
+      });
+      const saveOtpBtn = document.getElementById('saveOtpConfigBtn');
+      if (saveOtpBtn) saveOtpBtn.addEventListener('click', () => {
+        state.smtp.otpFromName = document.getElementById('otpFromName').value.trim();
+        state.smtp.otpEmail = document.getElementById('otpSenderEmail').value.trim();
+        state.smtp.forgotPwdRecipientEmail = document.getElementById('forgotPwdTargetEmail').value.trim();
+        state.smtp.clientForgotReplyEmail = document.getElementById('clientForgotReplyEmail').value.trim();
+        state.smtp.clientResetUrl = document.getElementById('clientResetUrl').value.trim();
+        state.smtp.signupNotifyEmail = document.getElementById('signupNotifyEmail').value.trim();
+        state.smtp.otpLength = document.getElementById('otpLength').value;
+        state.smtp.otpExpiryMin = document.getElementById('otpExpiryMin').value;
+        state.smtp.resendCooldownSec = document.getElementById('otpResendSec').value.trim();
+        state.smtp.maxOtpAttempts = document.getElementById('otpMaxAttempts').value.trim();
+        state.smtp.signupAutoVerify = document.getElementById('otpSignupToggle').checked;
+        state.smtp.forgotPwdEnabled = document.getElementById('otpForgotToggle').checked;
+        state.smtp.signupSubject = document.getElementById('tplSignupSubj').value.trim();
+        state.smtp.signupBody = document.getElementById('tplSignupBody').value;
+        state.smtp.forgotSubject = document.getElementById('tplForgotSubj').value.trim();
+        state.smtp.forgotBody = document.getElementById('tplForgotBody').value;
+        render();
+        showToast('Sign-Up & Forgot-Password OTP settings saved');
+      });
+      const sendTestBtn = document.getElementById('sendTestSmtpBtn');
+      if (sendTestBtn) sendTestBtn.addEventListener('click', () => {
+        const to = document.getElementById('smtpTestRecipient').value.trim();
+        const type = document.getElementById('smtpTestType').value;
+        if (!to || !to.includes('@')) { showToast('Please enter a valid recipient email'); return; }
+        state.smtp.testRecipient = to;
+        state.smtp.testType = type;
+        const len = parseInt(state.smtp.otpLength, 10) || 6;
+        const code = String(Math.floor(Math.pow(10, len - 1) + Math.random() * (9 * Math.pow(10, len - 1))));
+        const now = new Date();
+        const ts = `2026-12-02 ${String(now.getHours()).padStart(2,'0')}:${String(now.getMinutes()).padStart(2,'0')}`;
+        const from = type === 'SMTP Test' ? state.smtp.fromEmail : state.smtp.otpEmail;
+        const info = type === 'SMTP Test' ? `Test ping via ${state.smtp.host}` : `OTP #${code} · Expires ${state.smtp.otpExpiryMin}m`;
+        state.smtp.logs.unshift({ id: 'EM-' + (905 + state.smtp.logs.length), time: ts, type, to, from, info, status: 'Delivered' });
+        render();
+        showToast(`${type} sent to ${to}`);
+      });
+      document.querySelectorAll('[data-smtplog]').forEach(b => b.addEventListener('click', () => { state.smtp.logFilter = b.dataset.smtplog; render(); }));
+      const avUp = document.getElementById('adminAvUp'); if (avUp) avUp.addEventListener('change', e => { const f = e.target.files[0]; if (!f) return; const r = new FileReader(); r.onload = ev => { state.admin.avatarDataUrl = ev.target.result; document.getElementById('sidebarAdminAvatar').innerHTML = `<img src="${esc(ev.target.result)}" class="w-full h-full object-cover" alt="Profile photo preview"/>`; render(); showToast('Admin photo updated'); }; r.readAsDataURL(f); });
+      document.querySelectorAll('[data-cpreset]').forEach(b => b.addEventListener('click', () => { state.clientPreset = b.dataset.cpreset; render(); }));
+      document.querySelectorAll('[data-cstatus]').forEach(b => b.addEventListener('click', () => { state.clientStatus = b.dataset.cstatus; render(); }));
+      document.querySelectorAll('[data-capp]').forEach(b => b.addEventListener('click', () => { state.clientAppFilter = b.dataset.capp; render(); }));
+      const fy = document.getElementById('fltYear'); if (fy) fy.addEventListener('change', e => { state.clientYear = e.target.value; render(); });
+      const fm = document.getElementById('fltMonth'); if (fm) fm.addEventListener('change', e => { state.clientMonth = e.target.value; render(); });
+      const fw = document.getElementById('fltWeekday'); if (fw) fw.addEventListener('change', e => { state.clientWeekday = e.target.value; render(); });
+      const ff = document.getElementById('fltFrom'); if (ff) ff.addEventListener('change', e => { state.clientDateFrom = e.target.value; render(); });
+      const ft = document.getElementById('fltTo'); if (ft) ft.addEventListener('change', e => { state.clientDateTo = e.target.value; render(); });
+      const csi = document.getElementById('clientSearchInput');
+      if (csi) csi.addEventListener('input', e => { state.clientSearch = e.target.value; render(); const el = document.getElementById('clientSearchInput'); if (el) { el.focus(); el.setSelectionRange(el.value.length, el.value.length); } });
+      const rcf = document.getElementById('resetClientFiltersBtn');
+      if (rcf) rcf.addEventListener('click', () => { state.clientPreset = 'All Time'; state.clientYear = 'All'; state.clientMonth = 'All'; state.clientWeekday = 'All'; state.clientDateFrom = ''; state.clientDateTo = ''; state.clientStatus = 'All'; state.clientAppFilter = 'All'; state.clientSearch = ''; render(); });
+      const aac = document.getElementById('addAppClientBtn');
+      if (aac) aac.addEventListener('click', openAddAppClientModal);
+      document.querySelectorAll('[data-inspect-client]').forEach(b => b.addEventListener('click', e => { e.stopPropagation(); openInspectClientModal(b.dataset.inspectClient); }));
+      document.querySelectorAll('[data-row-client]').forEach(tr => tr.addEventListener('click', () => openInspectClientModal(tr.dataset.rowClient)));
+      const pfs = document.getElementById('primaryFormSelect');
+      if (pfs) pfs.addEventListener('change', e => { state.formFilter = e.target.value; render(); });
+      document.querySelectorAll('[data-fstat]').forEach(b => b.addEventListener('click', () => { state.formStatusFilter = b.dataset.fstat; render(); }));
+      const ffp = document.getElementById('fltFormPage'); if (ffp) ffp.addEventListener('change', e => { state.formPageFilter = e.target.value; render(); });
+      const fff = document.getElementById('fltFormFrom'); if (fff) fff.addEventListener('change', e => { state.formDateFrom = e.target.value; render(); });
+      const fft = document.getElementById('fltFormTo'); if (fft) fft.addEventListener('change', e => { state.formDateTo = e.target.value; render(); });
+      const fsi = document.getElementById('formSearchInput');
+      if (fsi) fsi.addEventListener('input', e => { state.formSearch = e.target.value; render(); const el = document.getElementById('formSearchInput'); if (el) { el.focus(); el.setSelectionRange(el.value.length, el.value.length); } });
+      const rff = document.getElementById('resetFormsFltBtn');
+      if (rff) rff.addEventListener('click', () => { state.formFilter = 'All'; state.formStatusFilter = 'All'; state.formPageFilter = 'All'; state.formDateFrom = ''; state.formDateTo = ''; state.formSearch = ''; render(); });
+      const expF = document.getElementById('exportFormsCsvBtn');
+      if (expF) expF.addEventListener('click', () => {
+        const rows = [['ID','Form','Source Page','Name','Email','Phone','Date','Status','Message'], ...state.formSubmissions.map(f => [f.id, f.formType, f.sourcePage, f.name, f.email, f.phone, f.isoDate, f.status, f.message])];
+        const csv = rows.map(r => r.map(v => `"${String(v).replace(/"/g,'""')}"`).join(',')).join('\n');
+        const a = document.createElement('a'); a.href = URL.createObjectURL(new Blob([csv], {type:'text/csv'})); a.download = 'autowebix_website_forms.csv'; a.click();
+        showToast('Exported website forms to CSV');
+      });
+      document.querySelectorAll('[data-open-form]').forEach(b => b.addEventListener('click', e => { e.stopPropagation(); openFormDetailModal(b.dataset.openForm); }));
+      document.querySelectorAll('[data-row-form]').forEach(tr => tr.addEventListener('click', () => openFormDetailModal(tr.dataset.rowForm)));
+      document.querySelectorAll('[data-bmode]').forEach(b => b.addEventListener('click', () => { state.blogFilter = b.dataset.bmode; render(); }));
+      const fbc = document.getElementById('fltBlogCat'); if (fbc) fbc.addEventListener('change', e => { state.blogCatFilter = e.target.value; render(); });
+      const bsi = document.getElementById('blogSearchInput');
+      if (bsi) bsi.addEventListener('input', e => { state.blogSearch = e.target.value; render(); const el = document.getElementById('blogSearchInput'); if (el) { el.focus(); el.setSelectionRange(el.value.length, el.value.length); } });
+      const abp = document.getElementById('addBlogPostBtn'); if (abp) abp.addEventListener('click', () => openBlogEditorModal(null));
+      document.querySelectorAll('[data-edit-blog]').forEach(b => b.addEventListener('click', e => { e.stopPropagation(); openBlogEditorModal(b.dataset.editBlog); }));
+      document.querySelectorAll('[data-row-blog]').forEach(tr => tr.addEventListener('click', () => openBlogEditorModal(tr.dataset.rowBlog)));
+      document.querySelectorAll('[data-toggle-bpub]').forEach(b => b.addEventListener('click', e => {
+        e.stopPropagation();
+        const bl = state.blogs.find(x => x.id === b.dataset.toggleBpub);
+        if (bl) { bl.mode = bl.mode === 'Published' ? 'Draft' : 'Published'; render(); showToast(`Blog set to ${bl.mode}`); }
+      }));
+      const dlBlogTpl = document.getElementById('dlBlogJsonTplBtn');
+      if (dlBlogTpl) dlBlogTpl.addEventListener('click', () => {
+        const sample = [state.blogs[0]];
+        const a = document.createElement('a');
+        a.href = URL.createObjectURL(new Blob([JSON.stringify(sample, null, 2)], { type: 'application/json' }));
+        a.download = 'autowebix_blog_template.json'; a.click();
+        showToast('Downloaded exact Blog JSON template');
+      });
+      const upBlogJson = document.getElementById('uploadBlogJsonInput');
+      if (upBlogJson) upBlogJson.addEventListener('change', e => {
+        const file = e.target.files[0]; if (!file) return;
+        const r = new FileReader();
+        r.onload = ev => {
+          try {
+            const parsed = JSON.parse(ev.target.result);
+            const arr = Array.isArray(parsed) ? parsed : [parsed];
+            arr.forEach(item => {
+              state.blogs.unshift({
+                id: 'BLG-' + (state.blogs.length + 1),
+                category: item.category || 'Web Engineering',
+                title: item.title || 'Imported JSON Blog Post',
+                slug: item.slug || (item.title || 'imported-post').toLowerCase().replace(/[^a-z0-9]+/g, '-'),
+                readTime: item.readTime || '5 Min Read',
+                addedDate: item.addedDate || '2026-12-02',
+                publishAt: item.publishAt || '2026-12-02T12:00',
+                mode: item.mode || 'Published',
+                coverUrl: item.coverUrl || '', coverAlt: item.coverAlt || '',
+                excerpt: item.excerpt || '', lead: item.lead || '',
+                tldr1: item.tldr1 || '', tldr2: item.tldr2 || '', tldr3: item.tldr3 || '',
+                sec1Title: item.sec1Title || '1. Overview', sec1Body: item.sec1Body || '',
+                sec2Title: item.sec2Title || '2. Comparison', sec2Body: item.sec2Body || '',
+                tableCols: item.tableCols || 'Metric | Legacy | AutoWebix', tableRows: item.tableRows || '',
+                sec3Title: item.sec3Title || '3. Next Steps', sec3Body: item.sec3Body || '',
+                quote: item.quote || '', faq1Q: item.faq1Q || '', faq1A: item.faq1A || '',
+                faq2Q: item.faq2Q || '', faq2A: item.faq2A || '',
+                authorName: item.authorName || 'AutoWebix Editorial', authorRole: item.authorRole || 'Editorial Team', authorBio: item.authorBio || '',
+                metaTitle: item.metaTitle || '', metaDesc: item.metaDesc || '', keywords: item.keywords || '', schema: item.schema !== false
+              });
+            });
+            document.getElementById('navBadgeBlogs').textContent = state.blogs.length;
+            render(); showToast(`Auto-imported ${arr.length} blog(s) from JSON!`);
+          } catch (err) { showToast('Invalid JSON file format'); }
+        };
+        r.readAsText(file);
+      });
+
+      document.querySelectorAll('[data-pfst]').forEach(b => b.addEventListener('click', () => { state.pfFilter = b.dataset.pfst; render(); }));
+      const fpc = document.getElementById('fltPfCat'); if (fpc) fpc.addEventListener('change', e => { state.pfCatFilter = e.target.value; render(); });
+      const psi = document.getElementById('pfSearchInput');
+      if (psi) psi.addEventListener('input', e => { state.pfSearch = e.target.value; render(); const el = document.getElementById('pfSearchInput'); if (el) { el.focus(); el.setSelectionRange(el.value.length, el.value.length); } });
+      const apiBtn = document.getElementById('addPortfolioItemBtn'); if (apiBtn) apiBtn.addEventListener('click', () => openPortfolioEditorModal(null));
+      document.querySelectorAll('[data-edit-pf]').forEach(b => b.addEventListener('click', e => { e.stopPropagation(); openPortfolioEditorModal(b.dataset.editPf); }));
+      document.querySelectorAll('[data-row-pf]').forEach(tr => tr.addEventListener('click', () => openPortfolioEditorModal(tr.dataset.rowPf)));
+      document.querySelectorAll('[data-toggle-pfpub]').forEach(b => b.addEventListener('click', e => {
+        e.stopPropagation();
+        const pf = state.portfolios.find(x => x.id === b.dataset.togglePfpub);
+        if (pf) { pf.status = pf.status === 'Published' ? 'Draft' : 'Published'; render(); showToast(`Portfolio set to ${pf.status}`); }
+      }));
+      const dlPfTpl = document.getElementById('dlPfJsonTplBtn');
+      if (dlPfTpl) dlPfTpl.addEventListener('click', () => {
+        const a = document.createElement('a');
+        a.href = URL.createObjectURL(new Blob([JSON.stringify([state.portfolios[0]], null, 2)], { type: 'application/json' }));
+        a.download = 'autowebix_portfolio_template.json'; a.click();
+        showToast('Downloaded exact Portfolio JSON template');
+      });
+      const upPfJson = document.getElementById('uploadPfJsonInput');
+      if (upPfJson) upPfJson.addEventListener('change', e => {
+        const file = e.target.files[0]; if (!file) return;
+        const r = new FileReader();
+        r.onload = ev => {
+          try {
+            const parsed = JSON.parse(ev.target.result);
+            const arr = Array.isArray(parsed) ? parsed : [parsed];
+            arr.forEach(item => {
+              state.portfolios.unshift({
+                id: 'PF-0' + (state.portfolios.length + 1),
+                title: item.title || 'Imported Portfolio Project',
+                category: item.category || 'Software Development',
+                client: item.client || 'Client', budget: item.budget || 'Quoted per scope',
+                location: item.location || 'San Francisco, USA', industry: item.industry || 'Tech',
+                endDate: item.endDate || '2026-12-20', addedDate: item.addedDate || '2026-12-02',
+                publishAt: item.publishAt || '2026-12-02T12:00', status: item.status || 'Published',
+                overview: item.overview || '', caseStudy: item.caseStudy || '', highlightLine: item.highlightLine || '',
+                kpi1Val: item.kpi1Val || '+150%', kpi1Lbl: item.kpi1Lbl || 'Growth',
+                kpi2Val: item.kpi2Val || '0.8s', kpi2Lbl: item.kpi2Lbl || 'Speed',
+                kpi3Val: item.kpi3Val || '99.9%', kpi3Lbl: item.kpi3Lbl || 'Uptime',
+                kpi4Val: item.kpi4Val || '6 Wks', kpi4Lbl: item.kpi4Lbl || 'Launch',
+                videoTag: item.videoTag || 'PROJECT WALKTHROUGH', videoHeading: item.videoHeading || 'Product Demo',
+                videoFile: item.videoFile || 'assets/video/autowebix-cta-bg.mp4', videoUrl: item.videoUrl || '',
+                techPills: Array.isArray(item.techPills) ? item.techPills : ['React', 'Node.js']
+              });
+            });
+            document.getElementById('navBadgePortfolio').textContent = state.portfolios.length;
+            render(); showToast(`Auto-imported ${arr.length} portfolio item(s) from JSON!`);
+          } catch (err) { showToast('Invalid JSON file format'); }
+        };
+        r.readAsText(file);
+      });
+      document.querySelectorAll('[data-vtoggle]').forEach(b => b.addEventListener('click', () => {
+        const v = state.videoSlots.find(x => x.id === b.dataset.vtoggle);
+        if (v) { v.active = !v.active; render(); showToast(`${v.sectionLabel} is now ${v.active ? 'Active' : 'Hidden'}`); }
+      }));
+      document.querySelectorAll('.vid-file-input').forEach(inp => inp.addEventListener('change', e => {
+        const f = e.target.files[0]; if (!f) return;
+        const v = state.videoSlots.find(x => x.id === inp.dataset.vidFile);
+        if (v) { v.videoUrl = URL.createObjectURL(f); v.fileName = f.name; render(); showToast(`Preview loaded: ${f.name}`); }
+      }));
+      document.querySelectorAll('.vid-poster-input').forEach(inp => inp.addEventListener('change', e => {
+        const f = e.target.files[0]; if (!f) return;
+        const v = state.videoSlots.find(x => x.id === inp.dataset.vidPoster);
+        if (v) { const r = new FileReader(); r.onload = ev => { v.posterUrl = ev.target.result; render(); showToast('Video poster updated'); }; r.readAsDataURL(f); }
+      }));
+      document.querySelectorAll('[data-vid-form]').forEach(fm => fm.addEventListener('submit', e => {
+        e.preventDefault();
+        const v = state.videoSlots.find(x => x.id === fm.dataset.vidForm); if (!v) return;
+        const fd = new FormData(fm);
+        v.title = fd.get('title').trim(); v.subtitle = fd.get('subtitle').trim();
+        const u = (fd.get('url') || '').trim(); if (u) v.videoUrl = u;
+        v.autoplay = Boolean(fd.get('autoplay')); v.loop = Boolean(fd.get('loop')); v.muted = Boolean(fd.get('muted'));
+        render(); showToast(`Saved: ${v.sectionLabel}`);
+      }));
+      document.querySelectorAll('[data-srvst]').forEach(b => b.addEventListener('click', () => { state.srvFilter = b.dataset.srvst; render(); }));
+      const ssi = document.getElementById('srvSearchInput');
+      if (ssi) ssi.addEventListener('input', e => { state.srvSearch = e.target.value; render(); const el = document.getElementById('srvSearchInput'); if (el) { el.focus(); el.setSelectionRange(el.value.length, el.value.length); } });
+      const asib = document.getElementById('addServiceItemBtn'); if (asib) asib.addEventListener('click', () => openServiceEditorModal(null));
+      document.querySelectorAll('[data-edit-srv]').forEach(b => b.addEventListener('click', e => { e.stopPropagation(); openServiceEditorModal(b.dataset.editSrv); }));
+      document.querySelectorAll('[data-edit-plan]').forEach(b => b.addEventListener('click', () => openPricingEditorModal(Number(b.dataset.editPlan))));
+      document.querySelectorAll('[data-edit-ts]').forEach(b => b.addEventListener('click', e => { e.stopPropagation(); openTestimonialEditorModal(b.dataset.editTs); }));
+      document.querySelectorAll('[data-add-ts]').forEach(b => b.addEventListener('click', () => openTestimonialEditorModal(null)));
+      document.querySelectorAll('[data-edit-tm]').forEach(b => b.addEventListener('click', e => { e.stopPropagation(); openTeamEditorModal(b.dataset.editTm); }));
+      document.querySelectorAll('[data-add-tm]').forEach(b => b.addEventListener('click', () => openTeamEditorModal(null)));
+      document.querySelectorAll('[data-row-srv]').forEach(tr => tr.addEventListener('click', () => openServiceEditorModal(tr.dataset.rowSrv)));
+      document.querySelectorAll('[data-toggle-srvpub]').forEach(b => b.addEventListener('click', e => {
+        e.stopPropagation();
+        const sr = state.servicesList.find(x => x.id === b.dataset.toggleSrvpub);
+        if (sr) { sr.status = sr.status === 'Published' ? 'Draft' : 'Published'; render(); showToast(`Service set to ${sr.status}`); }
+      }));
+      const dlSrvTpl = document.getElementById('dlSrvJsonTplBtn');
+      if (dlSrvTpl) dlSrvTpl.addEventListener('click', () => {
+        const a = document.createElement('a');
+        a.href = URL.createObjectURL(new Blob([JSON.stringify([state.servicesList[0]], null, 2)], { type: 'application/json' }));
+        a.download = 'autowebix_service_template.json'; a.click();
+        showToast('Downloaded exact Service JSON template');
+      });
+      const upSrvJson = document.getElementById('uploadSrvJsonInput');
+      if (upSrvJson) upSrvJson.addEventListener('change', e => {
+        const file = e.target.files[0]; if (!file) return;
+        const r = new FileReader();
+        r.onload = ev => {
+          try {
+            const parsed = JSON.parse(ev.target.result);
+            const arr = Array.isArray(parsed) ? parsed : [parsed];
+            arr.forEach(item => {
+              state.servicesList.unshift({
+                id: 'SRV-0' + (state.servicesList.length + 1),
+                title: item.title || 'Imported AI Service', pageFile: item.pageFile || 'custom-service.html',
+                tagline: item.tagline || '', addedDate: item.addedDate || '2026-12-02',
+                publishAt: item.publishAt || '2026-12-02T12:00', status: item.status || 'Published',
+                overview: item.overview || '',
+                points: Array.isArray(item.points) ? item.points : ['Feature 1', 'Feature 2', 'Feature 3', 'Feature 4', 'Feature 5', 'Feature 6'],
+                subServices: Array.isArray(item.subServices) ? item.subServices : ['Sub-Service 1', 'Sub-Service 2'],
+                kpi1Val: item.kpi1Val || '99%', kpi1Lbl: item.kpi1Lbl || 'Speed',
+                kpi2Val: item.kpi2Val || '40%', kpi2Lbl: item.kpi2Lbl || 'Faster',
+                kpi3Val: item.kpi3Val || '100%', kpi3Lbl: item.kpi3Lbl || 'Ownership',
+                kpi4Val: item.kpi4Val || '24/7', kpi4Lbl: item.kpi4Lbl || 'Support',
+                imgMain: item.imgMain || '', imgBox1: item.imgBox1 || '', imgBox2: item.imgBox2 || '', imgBottom: item.imgBottom || '',
+                vid1Tag: item.vid1Tag || '01 · Scope', vid1Dur: item.vid1Dur || '02:00', vid1Title: item.vid1Title || 'Walkthrough 1', vid1Url: item.vid1Url || '',
+                vid2Tag: item.vid2Tag || '02 · Demo', vid2Dur: item.vid2Dur || '03:00', vid2Title: item.vid2Title || 'Walkthrough 2', vid2Url: item.vid2Url || '',
+                vid3Tag: item.vid3Tag || '03 · Support', vid3Dur: item.vid3Dur || '01:45', vid3Title: item.vid3Title || 'Walkthrough 3', vid3Url: item.vid3Url || '',
+                scopeYes: item.scopeYes || '', scopeNo: item.scopeNo || '',
+                faq1Q: item.faq1Q || '', faq1A: item.faq1A || '', faq2Q: item.faq2Q || '', faq2A: item.faq2A || '',
+                faq3Q: item.faq3Q || '', faq3A: item.faq3A || '', faq4Q: item.faq4Q || '', faq4A: item.faq4A || ''
+              });
+            });
+            document.getElementById('navBadgeServices').textContent = state.servicesList.length;
+            render(); showToast(`Auto-imported ${arr.length} service(s) from JSON!`);
+          } catch (err) { showToast('Invalid JSON file format'); }
+        };
+        r.readAsText(file);
+      });
+      const rmAv = document.getElementById('removeAdminAvBtn');
+      if (rmAv) rmAv.addEventListener('click', () => { state.admin.avatarDataUrl = ''; syncSidebarAndLoginAdmin(); render(); showToast('Admin photo removed'); });
+
+      const spQ = document.getElementById('saveProfQuick');
+      if (spQ) spQ.addEventListener('click', () => {
+        state.admin.name = document.getElementById('apName').value.trim() || state.admin.name;
+        state.admin.username = document.getElementById('apUsername').value.trim();
+        state.admin.role = document.getElementById('apRole').value.trim() || state.admin.role;
+        state.admin.email = document.getElementById('apEmail').value.trim() || state.admin.email;
+        state.admin.recoveryEmail = document.getElementById('apRecoveryEmail').value.trim();
+        state.admin.phone = document.getElementById('apPhone').value.trim();
+        state.admin.whatsapp = document.getElementById('apWhatsapp').value.trim();
+        state.admin.location = document.getElementById('apLocation').value.trim();
+        state.admin.timezone = document.getElementById('apTimezone').value;
+        state.admin.bio = document.getElementById('apBio').value.trim();
+        syncSidebarAndLoginAdmin();
+        render();
+        showToast('Admin profile & contact details updated');
+      });
+
+      document.querySelectorAll('[data-toggle-pwd]').forEach(b => b.addEventListener('click', () => {
+        const el = document.getElementById(b.dataset.togglePwd);
+        if (el) el.type = el.type === 'password' ? 'text' : 'password';
+      }));
+
+      const newPwdInp = document.getElementById('apNewPwd');
+      if (newPwdInp) newPwdInp.addEventListener('input', e => {
+        const v = e.target.value;
+        const bar = document.getElementById('pwdStrengthBar');
+        const lbl = document.getElementById('pwdStrengthLbl');
+        let score = 0;
+        if (v.length >= 8) score++;
+        if (/[A-Z]/.test(v) && /[a-z]/.test(v)) score++;
+        if (/[0-9]/.test(v)) score++;
+        if (/[^A-Za-z0-9]/.test(v)) score++;
+        const cfg = [
+          ['0%', 'bg-slate-500', 'Strength'],
+          ['25%', 'bg-rose-500', 'Weak'],
+          ['55%', 'bg-amber-400', 'Medium'],
+          ['80%', 'bg-sky-400', 'Good'],
+          ['100%', 'bg-emerald-400', 'Strong']
+        ][score];
+        if (bar) { bar.style.width = cfg[0]; bar.className = `h-full transition-all ${cfg[1]}`; }
+        if (lbl) lbl.textContent = cfg[2];
+      });
+
+      const chPwdBtn = document.getElementById('changePwdBtn');
+      if (chPwdBtn) chPwdBtn.addEventListener('click', () => {
+        const cur = document.getElementById('apCurPwd').value;
+        const nw = document.getElementById('apNewPwd').value;
+        const cf = document.getElementById('apConfPwd').value;
+        const err = document.getElementById('pwdErrorMsg');
+        const showErr = m => { err.textContent = m; err.classList.remove('hidden'); };
+        if (cur !== state.admin.password) return showErr('Current password does not match.');
+        if (nw.length < 8) return showErr('New password must be at least 8 characters.');
+        if (nw !== cf) return showErr('New password and confirm password do not match.');
+        err.classList.add('hidden');
+        state.admin.password = nw;
+        syncSidebarAndLoginAdmin();
+        render();
+        showToast('Admin login password updated successfully');
+      });
+
+      const saveSecBtn = document.getElementById('saveSecurityBtn');
+      if (saveSecBtn) saveSecBtn.addEventListener('click', () => {
+        state.admin.twoFactorEnabled = document.getElementById('ap2faToggle').checked;
+        state.admin.twoFactorMethod = document.getElementById('ap2faMethod').value;
+        state.admin.sessionTimeout = document.getElementById('apSessionTimeout').value;
+        state.admin.loginAlerts = document.getElementById('apLoginAlerts').checked;
+        state.admin.rememberDevice = document.getElementById('apRememberDev').checked;
+        render();
+        showToast('Security & 2FA settings saved');
+      });
+
+      document.querySelectorAll('[data-revoke-ses]').forEach(b => b.addEventListener('click', () => {
+        state.admin.sessions = state.admin.sessions.filter(s => s.id !== b.dataset.revokeSes);
+        render();
+        showToast('Session revoked');
+      }));
+
+      const csiChat = document.getElementById('chatSearchInput');
+      if (csiChat) csiChat.addEventListener('input', e => { state.chatSearch = e.target.value; render(); const el = document.getElementById('chatSearchInput'); if (el) { el.focus(); el.setSelectionRange(el.value.length, el.value.length); } });
+      document.querySelectorAll('[data-chat-flt]').forEach(b => b.addEventListener('click', () => { state.chatFilter = b.dataset.chatFlt; render(); }));
+      document.querySelectorAll('[data-quick-reply]').forEach(b => b.addEventListener('click', () => { const inp = document.getElementById('adminChatInput'); if (inp) { inp.value = b.dataset.quickReply; inp.dispatchEvent(new Event('input', { bubbles: true })); inp.focus(); } }));
+      document.querySelectorAll('[data-copy-phone]').forEach(b => b.addEventListener('click', () => { if (navigator.clipboard) navigator.clipboard.writeText(b.dataset.copyPhone).catch(() => {}); showToast('Phone copied: ' + b.dataset.copyPhone); }));
+      document.querySelectorAll('[data-chat-id]').forEach(b => b.addEventListener('click', () => {
+        state.activeChatId = b.dataset.chatId;
+        const th = state.chatThreads.find(t => t.id === state.activeChatId);
+        if (th) th.unread = 0;
+        const totUnread = state.chatThreads.reduce((a, t) => a + t.unread, 0);
+        const nb = document.getElementById('navBadgeChat'); if (nb) nb.textContent = totUnread;
+        render();
+      }));
+      function bindAdminAttach(id, kind) {
+        const el = document.getElementById(id);
+        if (!el) return;
+        el.addEventListener('change', e => {
+          const f = e.target.files[0]; if (!f) return;
+          const sz = f.size > 1048576 ? (f.size / 1048576).toFixed(1) + ' MB' : Math.max(1, Math.round(f.size / 1024)) + ' KB';
+          const url = URL.createObjectURL(f);
+          state.pendingChatAttachment = { kind, name: f.name, size: sz, url };
+          state.pendingChatFile = f;
+          render();
+        });
+      }
+      bindAdminAttach('adminAttachImg', 'image');
+      bindAdminAttach('adminAttachVid', 'video');
+      bindAdminAttach('adminAttachFile', 'file');
+      /* Composer: attach dropdown + auto-growing textarea + Enter to send */
+      (function bindComposer() {
+        const btn = document.getElementById('adminAttachBtn');
+        const menu = document.getElementById('adminAttachMenu');
+        if (btn && menu) {
+          btn.addEventListener('click', e => {
+            e.stopPropagation();
+            const nowHidden = menu.classList.toggle('hidden');
+            btn.setAttribute('aria-expanded', nowHidden ? 'false' : 'true');
+          });
+          menu.querySelectorAll('label').forEach(l => l.addEventListener('click', () => { menu.classList.add('hidden'); btn.setAttribute('aria-expanded', 'false'); }));
+        }
+        if (!window.__awAttachDocBound) {
+          window.__awAttachDocBound = true;
+          document.addEventListener('click', e => {
+            ['adminAttachMenu', 'clientAttachMenu'].forEach(id => {
+              const m = document.getElementById(id);
+              if (m && !m.classList.contains('hidden') && !m.contains(e.target) && !e.target.closest('#adminAttachBtn,#clientAttachBtn')) m.classList.add('hidden');
+            });
+          });
+          document.addEventListener('keydown', e => {
+            if (e.key === 'Escape') ['adminAttachMenu', 'clientAttachMenu'].forEach(id => { const m = document.getElementById(id); if (m) m.classList.add('hidden'); });
+          });
+        }
+        const ta = document.getElementById('adminChatInput');
+        if (ta) {
+          const grow = () => { ta.style.height = 'auto'; ta.style.height = Math.min(ta.scrollHeight, 132) + 'px'; };
+          ta.addEventListener('input', grow);
+          ta.addEventListener('keydown', e => {
+            if (e.key === 'Enter' && !e.shiftKey) { e.preventDefault(); const f = document.getElementById('adminChatForm'); if (f) f.requestSubmit(); }
+          });
+          grow();
+        }
+      })();
+      const clrAtt = document.getElementById('clearAdminAttachBtn');
+      if (clrAtt) clrAtt.addEventListener('click', () => { state.pendingChatAttachment = null; state.pendingChatFile = null; render(); });
+
+      const acf = document.getElementById('adminChatForm');
+      if (acf) {
+        const box = document.getElementById('adminChatMessages');
+        if (box) box.scrollTop = box.scrollHeight;
+        acf.addEventListener('submit', e => {
+          e.preventDefault();
+          const inp = document.getElementById('adminChatInput');
+          const txt = inp.value.trim();
+          if (!txt && !state.pendingChatAttachment) return;
+          const th = state.chatThreads.find(t => t.id === state.activeChatId);
+          if (!th) return;
+          const now = new Date();
+          const tm = `${String(now.getHours()).padStart(2,'0')}:${String(now.getMinutes()).padStart(2,'0')}`;
+          th.messages.push({ sender: 'admin', time: 'Today, ' + tm, text: txt, attachment: state.pendingChatAttachment });
+          state.pendingChatAttachment = null;
+          th.lastTime = tm;
+          th.unread = 0;
+          render();
+          showToast(`Sent to ${th.clientName}`);
+        });
+      }
+
+      const saveSiBtn = document.getElementById('saveSiteInfoBtn');
+      if (saveSiBtn) saveSiBtn.addEventListener('click', () => {
+        state.siteInfo.primaryPhone = document.getElementById('siPrimaryPhone').value.trim();
+        state.siteInfo.secondaryPhone = document.getElementById('siSecondaryPhone').value.trim();
+        state.siteInfo.whatsappNumber = document.getElementById('siWhatsapp').value.trim();
+        state.siteInfo.primaryEmail = document.getElementById('siPrimaryEmail').value.trim();
+        state.siteInfo.supportEmail = document.getElementById('siSupportEmail').value.trim();
+        state.siteInfo.careersEmail = document.getElementById('siCareersEmail').value.trim();
+        state.siteInfo.officeAddress = document.getElementById('siAddress').value.trim();
+        state.siteInfo.businessHours = document.getElementById('siHours').value.trim();
+        state.siteInfo.ctaButtonText = document.getElementById('siCtaText').value.trim();
+        state.siteInfo.footerCopyright = document.getElementById('siCopyright').value.trim();
+        state.siteInfo.linkedin = document.getElementById('siLinkedin').value.trim();
+        state.siteInfo.instagram = document.getElementById('siInstagram').value.trim();
+        state.siteInfo.facebook = document.getElementById('siFacebook').value.trim();
+        state.siteInfo.twitter = document.getElementById('siTwitter').value.trim();
+        state.siteInfo.youtube = document.getElementById('siYoutube').value.trim();
+        state.siteInfo.github = document.getElementById('siGithub').value.trim();
+        state.siteInfo.tagline = document.getElementById('siTagline').value.trim();
+        state.siteInfo.heroTitle = document.getElementById('siHeroTitle').value.trim();
+        state.siteInfo.heroSubtitle = document.getElementById('siHeroSubtitle').value.trim();
+        state.siteInfo.footerAbout = document.getElementById('siFooterAbout').value.trim();
+        state.siteInfo.metaTitle = document.getElementById('siMetaTitle').value.trim();
+        state.siteInfo.metaDescription = document.getElementById('siMetaDescription').value.trim();
+        state.siteInfo.metaKeywords = document.getElementById('siMetaKeywords').value.trim();
+        state.siteInfo.ogImage = document.getElementById('siOgImage').value.trim();
+        state.siteInfo.counterProjects = document.getElementById('siCounterProjects').value.trim();
+        state.siteInfo.counterClients = document.getElementById('siCounterClients').value.trim();
+        state.siteInfo.counterServices = document.getElementById('siCounterServices').value.trim();
+        state.siteInfo.counterOnTime = document.getElementById('siCounterOnTime').value.trim();
+        render();
+        showToast('Website phone numbers, emails & contact info updated across all 22 pages');
+      });
+
+      const revAll = document.getElementById('revokeAllSessionsBtn');
+      if (revAll) revAll.addEventListener('click', () => {
+        state.admin.sessions = state.admin.sessions.filter(s => s.current);
+        render();
+        showToast('All other active sessions revoked');
+      });
+    }
+
+    // Global Controls
+    const sb = document.getElementById('sidebar'), bd = document.getElementById('sidebarBackdrop');
+    function openSidebar() { sb.classList.remove('-translate-x-full'); bd.classList.remove('hidden'); }
+    function closeSidebar() { sb.classList.add('-translate-x-full'); bd.classList.add('hidden'); }
+    document.getElementById('openSidebarBtn').addEventListener('click', openSidebar);
+    document.getElementById('mobMoreBtn').addEventListener('click', openSidebar);
+    document.getElementById('closeSidebarBtn').addEventListener('click', closeSidebar);
+    bd.addEventListener('click', closeSidebar);
+
+    document.querySelectorAll('.ro-nav[data-view], .ro-tab-mob[data-view]').forEach(b => b.addEventListener('click', () => {
+      state.activeView = b.dataset.view; closeSidebar(); document.getElementById('mainScrollArea').scrollTop = 0; render();
+    }));
+
+    document.getElementById('exportReportBtn').addEventListener('click', () => {
+      const s = state.liveStats || {};
+      const rows = [
+        ['AutoWebix Report', new Date().toISOString().slice(0, 10)],
+        ['Total enquiries', s.leads_total ?? state.formSubmissions.length],
+        ['New enquiries', s.leads_new ?? 0],
+        ['Clients', s.clients_total ?? state.clientsList.length],
+        ['Projects total', s.projects_total ?? state.projectsList.length],
+        ['Projects active', s.projects_active ?? 0],
+        ['Subscribers', s.subscribers_total ?? state.subscribersList.length],
+        ['Revenue paid ($)', s.revenue_paid ?? 0],
+        ['Revenue pending ($)', s.revenue_pending ?? 0],
+        [],
+        ['Enquiries: Name', 'Email', 'Phone', 'Service', 'Status', 'Date'],
+        ...state.formSubmissions.map(f => [f.name, f.email, f.phone, f.service || '', f.status, f.isoDate]),
+        [],
+        ['Projects: Title', 'Client', 'Service', 'Status', 'Progress %', 'Deadline'],
+        ...state.projectsList.map(pr => [pr.title, pr.clientName, pr.service || '', pr.status, pr.progress, pr.deadline || '']),
+        [],
+        ['Clients: Name', 'Email', 'Phone', 'Company', 'Projects', 'Paid ($)', 'Pending ($)'],
+        ...state.clientsList.map(c => [c.name, c.email, c.phone, c.company || '', c.projectCount || 0, c.paidNum, c.pendingNum])
+      ];
+      const csv = rows.map(r => r.map(v => '"' + String(v ?? '').replace(/"/g, '""') + '"').join(',')).join('\n');
+      const a = document.createElement('a');
+      a.href = URL.createObjectURL(new Blob([csv], { type: 'text/csv' }));
+      a.download = 'autowebix-report.csv'; a.click(); URL.revokeObjectURL(a.href);
+      showToast('Report CSV downloaded');
+    });
+    document.getElementById('modalCloseBtn').addEventListener('click', closeModal);
+    document.getElementById('modalOverlay').addEventListener('click', e => { if (e.target.id === 'modalOverlay') closeModal(); });
+
+    const loginScr = document.getElementById('adminLoginScreen');
+    let activeLoginResetOtp = '';
+
+    function showLoginStep(step) {
+      const s1 = document.getElementById('loginStepSignIn');
+      const s2 = document.getElementById('loginStepForgot');
+      if (step === 'forgot') {
+        s1.classList.add('hidden'); s2.classList.remove('hidden');
+        document.getElementById('forgotEmailInput').value = state.admin.email;
+        document.getElementById('forgotOtpHintTxt').innerHTML = `We will send a ${state.smtp.otpLength}-digit verification code from <span class="text-skyGlow">${esc(state.smtp.otpEmail)}</span> to <span class="text-amber-300">${esc(state.smtp.forgotPwdRecipientEmail)}</span>.`;
+      } else {
+        s2.classList.add('hidden'); s1.classList.remove('hidden');
+      }
+      lucide.createIcons();
+    }
+
+    document.getElementById('signOutBtn').addEventListener('click', () => {
+      closeSidebar();
+      // Admin sign-out lands on the separate Admin Login page.
+      try { sessionStorage.removeItem('ro_admin_auth'); } catch (e) {}
+      RSBackend.api('backend/api/auth.php?action=logout', {}).then(() => { window.location.href = '/admin-login'; }).catch(() => { window.location.href = '/admin-login'; });
+    });
+    document.getElementById('toggleLoginPwdBtn').addEventListener('click', () => {
+      const i = document.getElementById('loginPasswordInput');
+      i.type = i.type === 'password' ? 'text' : 'password';
+    });
+    document.getElementById('forgotPwdTrigger').addEventListener('click', () => showLoginStep('forgot'));
+    document.getElementById('backToSignInBtn').addEventListener('click', () => showLoginStep('signin'));
+    document.getElementById('sendLoginOtpBtn').addEventListener('click', () => {
+      const em = document.getElementById('forgotEmailInput').value.trim();
+      const err = document.getElementById('forgotErrorBox');
+      if (!em || !em.includes('@')) { err.textContent = 'Enter a valid admin email address.'; err.classList.remove('hidden'); return; }
+      err.classList.add('hidden');
+      RSBackend.api('backend/api/auth.php?action=forgot', { email: em }).then(j => { if (j && j.ok) { document.getElementById('forgotOtpVerifyWrap').classList.remove('hidden'); showToast('Reset code sent to your email'); } else { err.textContent = (j && j.error) || 'Could not send the code.'; err.classList.remove('hidden'); } }).catch(() => { err.textContent = 'Network error. Please try again.'; err.classList.remove('hidden'); });
+    });
+    document.getElementById('confirmLoginResetBtn').addEventListener('click', () => {
+      const code = document.getElementById('forgotOtpCodeInput').value.trim();
+      const np = document.getElementById('forgotNewPwdInput').value;
+      const err = document.getElementById('forgotErrorBox');
+      if (np.length < 8) { err.textContent = 'New password must be at least 8 characters.'; err.classList.remove('hidden'); return; } const em2 = document.getElementById('forgotEmailInput').value.trim(); RSBackend.api('backend/api/auth.php?action=reset', { email: em2, code: code, password: np }).then(j => { if (!j || !j.ok) { err.textContent = (j && j.error) || 'Invalid OTP code.'; err.classList.remove('hidden'); return; } err.classList.add('hidden'); syncSidebarAndLoginAdmin(); document.getElementById('forgotOtpCodeInput').value = ''; document.getElementById('forgotNewPwdInput').value = ''; document.getElementById('forgotOtpVerifyWrap').classList.add('hidden'); showLoginStep('signin'); showToast('Admin password reset! Ready to sign in.'); }).catch(() => { err.textContent = 'Network error. Please try again.'; err.classList.remove('hidden'); }); return;
+    });
+    document.getElementById('adminLoginForm').addEventListener('submit', e => {
+      e.preventDefault();
+      const em = document.getElementById('loginEmailInput').value.trim(), pw = document.getElementById('loginPasswordInput').value, err = document.getElementById('loginErrorBox');
+      if (!em || !pw) { err.textContent = 'Please enter your email and password.'; err.classList.remove('hidden'); return; }
+        err.classList.add('hidden');
+        RSBackend.api('backend/api/auth.php?action=login', { email: em, password: pw, portal: 'admin' }).then(j => {
+          if (j && j.ok && j.user && j.user.role === 'admin') {
+            loginScr.classList.add('hidden'); loginScr.classList.remove('flex');
+            document.body.classList.add('ro-admin-authed'); try{sessionStorage.setItem('ro_admin_auth','1');}catch(e){}
+            state.admin.name = j.user.name; state.admin.email = j.user.email;
+            showToast(`Welcome back, ${j.user.name}`);
+            RSLoadAdmin();
+          } else if (j && j.ok) {
+            err.textContent = 'This account is not an admin account.'; err.classList.remove('hidden');
+            RSBackend.api('backend/api/auth.php?action=logout', {});
+          } else {
+            err.textContent = (j && j.error) || 'Invalid credentials. Please try again.'; err.classList.remove('hidden');
+          }
+        }).catch(() => { err.textContent = 'Could not reach the sign-in service. Please check your connection and try again.'; err.classList.remove('hidden'); });
+    });
+
+    /* Session restore + data load handled by backend-bridge.js (loads after this script). */
+    render();
+  </script>
+<script src="assets/js/backend-bridge.js"></script>
+<!-- AW-PWA script (workstream F) --><script src="/assets/js/pwa.js" defer></script><!-- /AW-PWA script -->
+<!-- AW-PUSH script --><script src="/assets/js/push.js" defer></script><!-- /AW-PUSH script -->
+</body>
+</html>

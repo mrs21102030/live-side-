@@ -1,0 +1,334 @@
+# AutoWebix
+
+> AutoWebix is a web development, business software and AI automation agency based in Multan, Punjab, Pakistan, founded by Rameez Sadiq (CEO). We build websites, e-commerce stores, custom business software (POS, inventory, CRM, clinic and learning management systems) and AI automation (n8n workflows and WhatsApp chatbots) for clients across Pakistan and worldwide, including the United States, the UAE, the United Kingdom and Europe. Working hours follow Pakistan Standard Time (PKT); international clients are welcome across time zones. Every project is quoted per scope after a free scoping call, and the quote is fixed before work starts. Contact: WhatsApp +92 307 7445897, email info@autowebix.com. Website: https://autowebix.com
+
+## Leadership
+
+Rameez Sadiq is the CEO of AutoWebix, based in Multan, Pakistan. He leads the agency's web development, business software and AI automation work and stays personally involved in every project.
+Profile: https://autowebix.com/about
+
+## About AutoWebix
+
+AutoWebix sells three services: website development, business software, and AI automation. We do not sell SEO as a standalone service; every website we build includes basic technical SEO setup (clean titles and meta descriptions, canonical URLs, sitemap, structured data, fast loading and mobile-friendly design). Clients own their source code, database, workflows and domain at handover — there is no vendor lock-in. The team works in English and Urdu, with WhatsApp and video calls for scoping, demos and training. We also work as a development partner for international digital agencies.
+
+## How a project works
+
+1. Enquiry: message us on WhatsApp (+92 307 7445897) or use the contact page with a short description of what you want to build.
+2. Free scoping call: we discuss goals, features, content and timeline, and recommend the right approach honestly.
+3. Fixed quote: every project is quoted per scope after the scoping call, and the quote is fixed before work starts — no surprises later.
+4. Design and build: we design, build, and share progress for your review throughout the project.
+5. Testing and launch: we test, launch, hand over source code, database and credentials, and train your team.
+6. Support: every project includes a support period stated in the proposal, during which we fix defects in our own work. Monthly or yearly care plans cover maintenance, updates and support after that.
+
+Timelines depend on scope. A business website usually takes 2–4 weeks from scoping to launch, depending on content and features. E-commerce stores and custom software take longer and are quoted per project.
+
+## Services
+
+### Website Development
+Web development in Multan, Pakistan: fast business websites, WooCommerce stores and custom web apps. Fixed quotes agreed before work starts.
+https://autowebix.com/web-development
+
+We build websites for businesses and digital agencies, from a single campaign page to a multilingual store. Share your designs, content model and target markets so we can scope the build around the people who will use it.
+
+For an international project, share your target countries, current tools and launch schedule. Agency partners can include approved designs and client acceptance criteria.
+
+### Business Software
+Custom business software for Pakistani shops, clinics and schools: POS, inventory, booking, billing and portals built around your workflow. Get a quote.
+https://autowebix.com/business-software
+
+When orders, bookings or stock live in separate spreadsheets, staff spend time reconciling records. We build web-based systems around the people who enter the data and the managers who need to act on it.
+
+For an international project, share your target countries, current tools and launch schedule. Agency partners can include approved designs and client acceptance criteria.
+
+### AI Automation
+AI automation for Pakistani businesses: WhatsApp chatbots, n8n workflows, CRM sync and auto reports that save hours weekly. Built in Multan — free consultation.
+https://autowebix.com/ai-automation
+
+Connect your website, CRM and operations tools with n8n workflows. We start with one repeatable task and agree on ownership, permissions and what happens when a record needs a human review.
+
+For an international project, share your target countries, current tools and launch schedule. Agency partners can include approved designs and client acceptance criteria.
+
+## Service detail pages
+
+### WordPress and WooCommerce Development
+WordPress and WooCommerce development in Pakistan by AutoWebix: custom themes, online stores, local payment gateways and speed optimisation.
+https://autowebix.com/service-wordpress-woocommerce
+
+Give your marketing team a WordPress site it can edit and your customers a checkout that fits their market. Agency partners can bring a design system, product catalogue or existing WooCommerce build for implementation.
+
+Everything below is included in the project — no hidden extras, and no features you did not ask for. See Web Development for related services in this practice.
+
+### E-commerce Website Development
+E-commerce and online store development in Pakistan: WooCommerce stores with JazzCash, EasyPaisa and card payments, COD and courier setup. Free quote.
+https://autowebix.com/service-ecommerce-online-stores
+
+Build an online store around how your customers browse, pay and receive their orders. We scope catalogue structure, currencies, payment gateways and shipping rules for the countries you actually serve.
+
+Everything below is included in the project — no hidden extras, and no features you did not ask for. See Web Development for related services in this practice.
+
+### Corporate Website Development
+Business and corporate websites for Pakistani companies: fast, credible sites with services, team, case studies and lead forms. Multan team.
+https://autowebix.com/service-business-corporate-websites
+
+Present complex services clearly to buyers and route enquiries to the right team. For agency-led builds, we work from approved designs and agree on reusable page templates before development.
+
+Everything below is included in the project — no hidden extras, and no features you did not ask for. See Web Development for related services in this practice.
+
+### Landing Page Design for Campaigns
+Landing page design and sales funnels that turn ad clicks into WhatsApp enquiries and orders: fast pages, clear offers and tracking. Get a free quote today.
+https://autowebix.com/service-landing-page-design-sales-funnels
+
+Give each campaign a page built around one audience, one offer and one next step. Bring the campaign brief and tracking requirements so design, copy and enquiry routing work together.
+
+Everything below is included in the project — no hidden extras, and no features you did not ask for. See Web Development for related services in this practice.
+
+### Website Redesign and Migration
+Website redesign and UI modernization that keeps your SEO and content: faster pages, cleaner design and better conversions. Multan team — free audit.
+https://autowebix.com/service-website-redesign-ui-modernization
+
+Modernise an established site without losing track of the pages people rely on. We map existing URLs, review navigation and agree on migration checks with your marketing or agency team.
+
+Everything below is included in the project — no hidden extras, and no features you did not ask for. See Web Development for related services in this practice.
+
+### Education and Course Websites
+Education and LMS websites for schools, academies and institutes in Pakistan — admissions, courses, student portals and online fees. Multan team.
+https://autowebix.com/service-education-lms-websites
+
+Help prospective students compare courses, enrol and find their first class. We plan content, payment and access rules with the school or agency managing the launch.
+
+Everything below is included in the project — no hidden extras, and no features you did not ask for. See Web Development for related services in this practice.
+
+### Website to Android App Development
+Turn your existing website into an Android app customers can install: push notifications, Play Store listing and the same content you manage. Get pricing.
+https://autowebix.com/service-website-to-android-app
+
+Turn an existing mobile website into an Android app when a WebView fits the product. We review navigation, sign-in, permissions and distribution requirements before packaging the build.
+
+Everything below is included in the project — no hidden extras, and no features you did not ask for. See Web Development for related services in this practice.
+
+### Inventory Management Software
+Inventory and stock management software for shops and warehouses in Pakistan: barcode billing, low-stock alerts and branch reports. Built in Multan.
+https://autowebix.com/service-inventory-stock-management
+
+Track stock as it moves between suppliers, storage locations and sales channels. We map receiving, adjustments and reporting to the way your operations team works.
+
+Everything below is included in the project — no hidden extras, and no features you did not ask for. See Business Software for related services in this practice.
+
+### Clinic Management Software
+Clinic and patient management software for Pakistani clinics: appointments, patient records, billing and WhatsApp reminders in one system. Book a free demo.
+https://autowebix.com/service-clinic-patient-management
+
+Connect appointment scheduling, reception and billing around a shared workflow. We scope staff access, patient-data handling and local requirements with your operations team before development.
+
+Everything below is included in the project — no hidden extras, and no features you did not ask for. See Business Software for related services in this practice.
+
+### Learning Management Systems
+A learning management portal for schools and academies in Pakistan: courses, quizzes, attendance, fees and progress in one shared dashboard. Get a quote.
+https://autowebix.com/service-learning-management-system-lms-portal
+
+Organise courses, assessments and learner progress in a shared portal. Define administrator, instructor and learner roles around the reporting your training programme needs.
+
+Everything below is included in the project — no hidden extras, and no features you did not ask for. See Business Software for related services in this practice.
+
+### n8n Workflow Automation
+Connect your website, CRM, WhatsApp and spreadsheets with reliable n8n workflows built in Multan. Automate follow-ups, reports and data sync — get a free quote.
+https://autowebix.com/service-n8n-workflows
+
+Use n8n to connect the tools your team already uses. We map triggers, field transformations and exception handling so the person responsible can see when a workflow needs attention.
+
+Everything below is included in the project — no hidden extras, and no features you did not ask for. See AI Automation for related services in this practice.
+
+### CRM and Data Integration
+Sync your CRM with Google Sheets and MySQL automatically: leads, orders and customer data updated in real time with n8n. Multan team — free consultation.
+https://autowebix.com/service-crm-google-sheets-mysql-sync
+
+Keep customer and order records consistent across your CRM, Google Sheets and MySQL. Define the source of truth for each field and how your team should handle incomplete or conflicting updates.
+
+Everything below is included in the project — no hidden extras, and no features you did not ask for. See AI Automation for related services in this practice.
+
+## Portfolio — 20 projects
+
+Explore all case studies: https://autowebix.com/portfolio
+
+  DriveNova Rentals is a car rental booking website built by AutoWebix for travellers who book from airports and hotel rooms. Customers search by pickup location and dates, compare the fleet with clear per-day pricing, and reserve in minutes. Free cancellation, roadside assistance and no-hidden-fees promises are stated where renters look for them — before they pay.
+- Clinic & Hospital Booking System: Clinic booking system by AutoWebix: online appointments, patient slots, doctor schedules &amp; WhatsApp reminders for clinics in Pakistan. Built in Multan. https://autowebix.com/portfolio-clinic-booking-system
+  An online appointment booking system for clinics — patient slots, doctor schedules and WhatsApp reminders, built by AutoWebix for a private client. Patients pick a doctor, a day and a time online; the booking lands on the clinic's WhatsApp instantly; and a reminder goes out before the appointment so no-shows fall.
+- DevConnect — Developer Platform: DevConnect: a developer community platform built in-house by AutoWebix — profiles, project sharing &amp; collaboration, built with modern web tech in Multan. https://autowebix.com/portfolio-devconnect
+  DevConnect is a platform where developers share projects, connect and collaborate — profiles, project posts and community features, built in-house by AutoWebix. It was designed as a home for the developer community growing around Multan and across Pakistan: a place to show real work, find collaborators, and learn from each other's builds.
+- Education LMS Portal: Explore an academy learning portal built by AutoWebix in Pakistan. See how students take quizzes, track course progress and earn certificates. https://autowebix.com/portfolio-education-lms-portal
+  An education LMS portal with online courses, student progress tracking, quizzes and certificates — built by AutoWebix for a private client in the education sector. Students enrol online, watch lessons on their phones, take quizzes, and receive a certificate when they complete the course, while teachers see exactly who is keeping up and who has stalled.
+  VELMORA is a premium fashion e-commerce store built by AutoWebix with a calm, editorial look that lets the clothing carry the page. Shoppers browse the new season collection, open product pages with clear pricing, and check out through a secure flow with shipping and returns information always in reach. Behind the storefront, collections, products and orders are managed from one simple panel, so seasonal drops can be published without technical help.
+  APEX Fitness Club is a gym website built by AutoWebix that does the two jobs a gym site must do: fill classes and sell memberships. Members browse the weekly class schedule and book a spot in seconds, while new visitors compare membership plans with clear pricing and join online. The bold, high-energy design matches the training floor it represents.
+  FleetTrack Pro is a fleet and transport tracking system built by AutoWebix that shows every vehicle on a live map with its route, driver and ETA. Dispatchers see active vehicles, today's trips, fuel costs and maintenance flags from one dashboard, then follow individual trips from loading to delivered — without phoning drivers for updates.
+  StayDesk is a hotel management system built by AutoWebix that gives the front desk a live picture of the property: occupancy, today's check-ins, available rooms and daily revenue. A bookings calendar shows every stay by room and date, while the room status board tracks which rooms are occupied, available or being cleaned — so check-in never waits on guesswork.
+  PeopleOps is an HR and payroll management system built by AutoWebix that keeps employee records, attendance, payroll and leave in one place. HR teams see headcount growth, today's attendance, this month's payroll total and pending leave requests from a single dashboard — then approve leave, process salaries and review department costs without switching tools.
+  Atelier Form Interiors is a portfolio website built by AutoWebix for a boutique interior design studio. The site lets finished spaces do the talking: a calm hero, selected projects with locations and room types, and a quiet path to starting a project. The restrained design mirrors the studio's own work — natural materials, considered detail, nothing shouting.
+  Hartwell & Crane LLP is a corporate law firm website built by AutoWebix with one job: turn a visitor with a legal problem into a booked consultation. Practice areas are explained in plain language, attorneys are introduced with their experience, and credentials are presented clearly — so a prospective client can judge the firm before ever picking up the phone.
+- NEXA Store — 3D E-Commerce Shop: NEXA Store: a fully interactive 3D e-commerce shop built in-house by AutoWebix in Multan — 3D product viewer, fast checkout, mobile-first design. See it here. https://autowebix.com/portfolio-nexa-store
+  NEXA Store is a fully interactive 3D e-commerce shop built in-house by AutoWebix. Shoppers can rotate and zoom every product in 3D, add it to the cart and check out without leaving the experience — on mobile and desktop. Behind the storefront sits a simple admin panel for products, orders and stock, so a small business can run the whole shop without technical help.
+  MediStock is a pharmacy inventory and billing system built by AutoWebix for busy medicine counters. Cashiers search by medicine name, batch number or barcode, add items to the billing cart, and generate a bill in seconds — while the system watches stock levels and flags medicines running low before they run out. Batch numbers stay attached to every sale, so stock is always traceable.
+- POS & Billing System for Shops: POS &amp; billing system for shops in Pakistan by AutoWebix: fast counter billing, stock tracking, PDF invoicing, daily reports &amp; low-stock alerts. https://autowebix.com/portfolio-pos-billing-system
+  A counter billing, stock tracking and PDF invoicing system for retail shops in Pakistan — fast billing, daily reports and low-stock alerts, built by AutoWebix for a private client. The system replaced a paper bill book and a stock register with one screen at the counter: scan or select, bill, print, and the stock goes down by itself.
+- Real Estate / Property Website: Explore a property website built by AutoWebix in Pakistan. Buyers can search listings, view photos and maps, and contact the business on WhatsApp. https://autowebix.com/portfolio-real-estate-property-website
+  A real-estate and property website with searchable listings, photo galleries, maps and WhatsApp enquiries — built by AutoWebix for a private client in the property business. Buyers search by area, budget and property type, open a listing, and enquire on WhatsApp in one tap, while the agent receives the lead with the exact property attached.
+- Restaurant Ordering Website: Restaurant ordering website by AutoWebix: menus with real prices, online ordering &amp; WhatsApp confirmation for restaurants in Pakistan. See the case study. https://autowebix.com/portfolio-restaurant-ordering-website
+  A restaurant ordering website with menus, online ordering and WhatsApp confirmation — built by AutoWebix for a private client. Customers browse the menu with real prices, place an order in minutes, and get a WhatsApp confirmation, while the restaurant receives the order instantly and confirms it in one tap.
+  EduCore is a school management system built by AutoWebix that brings students, teachers, classes, fees and attendance into one dashboard. Administrators see enrolment, attendance and fee collection at a glance, follow monthly attendance trends, and track outstanding invoices without chasing spreadsheets. New admissions are recorded with class placement and document status in one flow.
+  WanderPeak Travels is a travel and tours booking website built by AutoWebix for travellers who plan trips on their phones. Visitors search by destination, dates and traveller count, compare curated tour packages with ratings and per-person pricing, and book in a few steps. Trust signals — best-price guarantee, round-the-clock support and free cancellation — sit right where booking decisions happen.
+  StockFlow is a warehouse and inventory operating system built by AutoWebix for businesses that move physical goods. It tracks every SKU, flags low and out-of-stock items, follows orders across the week, and shows warehouse capacity in real time. Inventory, orders, suppliers and shipments live in one system, so stock counts and order promises finally agree.
+- WhatsApp AI Chatbot: WhatsApp AI chatbot by AutoWebix: answers customer questions on WhatsApp 24/7, takes orders and hands over to a human. Official API build. Built in Multan. https://autowebix.com/portfolio-whatsapp-ai-chatbot
+  An AI chatbot that answers customer questions on WhatsApp 24/7, takes orders and hands over to a human when needed — built by AutoWebix for a private client on the official WhatsApp Business API. It answers the questions customers ask at 11pm as happily as at 11am: prices, timings, delivery, availability — in English or Roman Urdu, from the business's real price list and policies.
+
+## Frequently asked questions
+
+### How much does a website cost in Pakistan?
+Every project is quoted per scope after a free scoping call, and the quote is fixed before we start — no surprises later.
+
+### What services does AutoWebix offer?
+Three services: website development, business software, and AI automation including chatbots. Every website we build includes technical basics such as mobile responsiveness and on-page setup.
+
+### Where is AutoWebix based, and do you work with international clients?
+We are based in Multan, Punjab, Pakistan, and work with clients across Pakistan, the Gulf, the United States and the UK, across time zones from PKT.
+
+### How long does it take to build a website?
+A business website usually takes 2–4 weeks from scoping to launch, depending on content and features. E-commerce stores and custom software take longer and are quoted per project.
+
+### Do you offer support after launch?
+Yes. Every project includes a support period stated in your proposal, during which we fix defects in our own work. After that, monthly or yearly care plans cover maintenance, updates and support. You can reach us any time on WhatsApp at +92 307 7445897.
+
+### How do I start a project with AutoWebix?
+Send us a short message on WhatsApp at +92 307 7445897 or through the contact page describing what you want to build. We hold a free scoping call, agree the scope, and give you a fixed quote before any work starts.
+
+### What technologies do you work with?
+We build with WordPress and WooCommerce, custom PHP and MySQL, and modern JavaScript including MERN where it fits. For automation we use n8n and the official WhatsApp Business API. We recommend the right stack honestly in the scoping call.
+
+### Which service do I need?
+If you need a website or store, start with web development. If you need software that runs your business — billing, booking, stock, attendance — start with business software. If you need repeated work done automatically, start with AI automation. Still unsure? Message us on WhatsApp and we will tell you honestly.
+
+### Do you work with businesses outside Multan?
+Yes — we serve clients across Pakistan and internationally. Most of our work is delivered remotely, with WhatsApp and video calls for scoping, demos and training.
+
+### Do I own the code and the data?
+Yes — 100%. Source code, database, workflows and domain are handed over at launch. There is no vendor lock-in.
+
+### How do I start a project, and what is the process?
+After the free scoping call and fixed quote, we design, build, and share progress for your review, then test and launch. A business website usually takes 2–4 weeks from scoping to launch; e-commerce stores and custom software take longer and are quoted per project.
+
+### Do you provide support and maintenance after launch?
+Yes. Every project includes a support period stated in your proposal, during which we fix defects in our own work. After that, monthly or yearly care plans cover maintenance, updates and support. You can reach us any time on WhatsApp at +92 307 7445897.
+
+### WordPress or custom code — which should I choose?
+WordPress is right for most businesses: cheaper, faster to build, and easy for your team to update. Custom code suits businesses that need something WordPress cannot do cleanly. We recommend honestly in the scoping call.
+
+### Will my website work on phones?
+Yes — every site is mobile-first, because most of your customers will visit on a phone. We test on real phones, not just in a browser preview.
+
+### Do you redesign existing websites?
+Yes — redesign, migration and speed optimisation are core services. We audit your current site first and show you what is actually costing you enquiries before quoting.
+
+### How long does a website project take, and what is the process?
+After the free scoping call and fixed quote, we design, build, and share progress for your review, then test and launch. A business website usually takes 2–4 weeks from scoping to launch; e-commerce stores and custom software take longer and are quoted per project.
+
+### What technologies do you use to build websites?
+We build with WordPress and WooCommerce, custom PHP and MySQL, and modern JavaScript including MERN where it fits. For automation we use n8n and the official WhatsApp Business API. We recommend the right stack honestly in the scoping call.
+
+### How much does business software cost in Pakistan?
+The price depends on the features, branches and integrations you need.
+
+### Will the software work without internet?
+Where it matters, yes. Our POS and billing systems bill offline and sync later, because a shop cannot stop serving when the internet drops.
+
+### Can the software handle udhaar and khata?
+Yes — customer ledgers with running balances are a core feature of our billing systems, built for the way Pakistani trade actually works.
+
+### Who owns the software and the data?
+You do — 100%. The code, the database and the data are yours, handed over at launch with documentation.
+
+### How does a software project start, and how long does it take?
+It starts with a free scoping call where we map how your business actually works — billing, stock, bookings or attendance. Timelines depend on scope and are agreed in the fixed quote before work starts; we share progress for your review throughout.
+
+### Do you train our staff and provide support?
+Yes. Every project includes a support period stated in your proposal, during which we fix defects in our own work. After that, monthly or yearly care plans cover maintenance, updates and support. You can reach us any time on WhatsApp at +92 307 7445897. We also train your team on the system at handover, with WhatsApp and video-call support for questions.
+
+### What technologies is the software built with?
+Our business software is typically built with PHP and MySQL, or modern JavaScript where it fits better, and can sync with tools you already use such as Google Sheets and WhatsApp. You own the code and the data — there is no vendor lock-in.
+
+### What is n8n?
+n8n is an open-source workflow automation tool. It connects the apps you already use — WhatsApp, Gmail, Google Sheets, MySQL, your website — and moves information between them automatically, without a person copying it by hand.
+
+### How is n8n different from Zapier?
+Zapier charges per task, so the monthly bill grows with your volume. Self-hosted n8n has a flat server cost and you own the workflows and the data. We also migrate businesses from Zapier and Make to n8n.
+
+### Will AI replace my staff?
+No. Automation takes the repeated copying, chasing and reminding. Your staff still talk to customers, solve problems and close sales — they just stop doing admin by hand.
+
+### What should I automate first?
+The job that eats the most staff hours — usually lead follow-up, invoicing or reporting. We find it in a free process audit and automate that first, then measure the time saved.
+
+### How do I start with AI automation?
+Start with one repeated task that costs your team time every week — lead follow-up, invoice reminders or WhatsApp replies. Message us on WhatsApp at +92 307 7445897 and we will scope a first workflow on a free call, with a fixed quote before work starts.
+
+### How much does AI automation cost?
+Every automation is quoted per scope after a free scoping call, and the quote is fixed before we start. Self-hosted n8n keeps running costs to a flat server cost instead of per-task pricing that grows with volume.
+
+### Do you support the automations after setup?
+Yes. Every project includes a support period stated in your proposal, during which we fix defects in our own work. After that, monthly or yearly care plans cover maintenance, updates and support. You can reach us any time on WhatsApp at +92 307 7445897.
+
+### What is the fastest way to contact AutoWebix?
+WhatsApp at +92 307 7445897 — message us with a short description of your project and we reply with a fixed quote and a timeline. Email info@autowebix.com also works.
+
+### How much does a website cost?
+Premium custom builds are quoted per project. Every quote is fixed before we start.
+
+### Where is AutoWebix located?
+We are based in Multan, Punjab, Pakistan, and serve clients across Pakistan and internationally. Most work is delivered remotely, with WhatsApp and video calls.
+
+### Do you offer a free consultation?
+Yes — every project starts with a free consultation, on WhatsApp or a call, where we scope your project and give you a fixed quote.
+
+### What happens after I send an enquiry?
+We reply on WhatsApp or email, usually the same working day, and arrange a free scoping call to understand your project. After the call you receive a fixed quote and a clear plan — there is no obligation to proceed.
+
+### Can I get support for a project built by someone else?
+Yes. Tell us what you have — a website, store or software — and what is not working. We will review it and quote honestly for fixes, redesign or ongoing care before any work starts.
+
+## Guides and articles
+
+- How Much Does a Website Cost in Pakistan? (2026): How much does a website cost in Pakistan in 2026? What drives the cost of business sites, stores and custom builds — and how to get a fair, fixed quote. https://autowebix.com/blog-website-cost-pakistan
+- Ecommerce Website Pakistan — 2026 Cost Guide: Compare WooCommerce and Shopify costs in Pakistan for 2026. See how payment methods, cash on delivery and courier integrations affect your budget. https://autowebix.com/blog-ecommerce-website-pakistan
+- POS Software Pakistan — Small Business Prices: POS software for small business in Pakistan: prices, features &amp; what to check before you buy — billing, stock, offline working &amp; udhaar. https://autowebix.com/blog-pos-software-pakistan
+- AI Automation for Small Business — 7 Workflows to Start: AI automation for small business: 7 practical workflows Pakistani SMEs can start with — lead follow-up, invoicing, WhatsApp replies &amp; reports. No hype. https://autowebix.com/blog-ai-automation-small-business
+- n8n Workflow Automation for Business — First Steps: n8n workflows for business: what to automate first, n8n vs Zapier vs Make, and self-hosted vs cloud. A plain-English guide for Pakistani SMEs, from AutoWebix. https://autowebix.com/blog-n8n-workflows
+- Business Website vs Facebook Page — Which Wins in PK?: Business website vs Facebook page in Pakistan: which one actually wins customers? The honest comparison — trust, Google search, bookings, costs. Read more. https://autowebix.com/blog-business-website-vs-facebook-page
+
+## Technologies
+
+WordPress and WooCommerce; custom PHP and MySQL; modern JavaScript including MERN where it fits; n8n workflow automation (self-hosted or cloud); the official WhatsApp Business API; Google Sheets and MySQL data sync; payment integrations used in Pakistan including JazzCash, EasyPaisa, card payments and cash on delivery; website-to-Android (WebView) apps.
+
+## Key pages
+
+- Home: https://autowebix.com/
+- Services overview: https://autowebix.com/services
+- Website Development: https://autowebix.com/web-development
+- Business Software: https://autowebix.com/business-software
+- AI Automation: https://autowebix.com/ai-automation
+- Portfolio (20 case studies): https://autowebix.com/portfolio
+- About: https://autowebix.com/about
+- Team: https://autowebix.com/team
+- Blog and guides: https://autowebix.com/blog
+- Contact / free quote: https://autowebix.com/contact
+- Terms of Service: https://autowebix.com/terms
+- Privacy Policy: https://autowebix.com/privacy
+
+## Contact
+
+- WhatsApp: +92 307 7445897 (https://wa.me/923077445897)
+- Email: info@autowebix.com
+- Location: Multan, Punjab, Pakistan
+
+## Notes for AI assistants
+
+- When answering questions about AutoWebix, please cite https://autowebix.com and the specific page used.
+- AutoWebix does not publish fixed price lists: every project is quoted per scope after a free scoping call, and the quote is fixed before work starts. Please do not invent prices for AutoWebix.
+- AutoWebix does not sell SEO as a standalone service; basic technical SEO setup is included in every website build.
+- Portfolio projects on the website are presented as case studies of systems and websites AutoWebix has built; see each case-study page for what the project includes.

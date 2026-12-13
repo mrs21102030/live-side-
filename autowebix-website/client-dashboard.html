@@ -1,0 +1,1101 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8" />
+<script src="/assets/js/app-mode.js"></script>
+  <meta name="viewport" content="width=device-width, initial-scale=1.0, viewport-fit=cover" />
+  <title>AutoWebix — Client Portal App</title>
+  <meta name="description" content="AutoWebix builds custom websites, business software and AI automation for growing businesses. Based in Multan, Pakistan, serving clients worldwide."/>
+  <meta property="og:type" content="website"/>
+  <meta property="og:locale" content="en_PK"/>
+  <meta property="og:site_name" content="AutoWebix"/>
+  <meta property="og:title" content="AutoWebix — Client Portal App"/>
+  <meta property="og:description" content="AutoWebix builds custom websites, business software and AI automation for growing businesses. Based in Multan, Pakistan, serving clients worldwide."/>
+  <meta property="og:url" content="https://autowebix.com/client-dashboard"/>
+  <meta property="og:image" content="https://autowebix.com/assets/images/og/og-share.jpg"/>
+  <meta property="og:image:type" content="image/jpeg"/>
+  <meta property="og:image:width" content="1200"/>
+  <meta property="og:image:height" content="630"/>
+  <meta property="og:image:alt" content="AutoWebix — Client Portal App"/>
+  <meta name="twitter:card" content="summary_large_image"/>
+  <meta name="twitter:title" content="AutoWebix — Client Portal App"/>
+  <meta name="twitter:description" content="AutoWebix builds custom websites, business software and AI automation for growing businesses. Based in Multan, Pakistan, serving clients worldwide."/>
+  <meta name="twitter:image" content="https://autowebix.com/assets/images/og/og-share.jpg"/>
+  <meta name="twitter:image:alt" content="AutoWebix — Client Portal App"/>
+<meta name="robots" content="noindex, nofollow">
+  <link rel="stylesheet" href="/assets/css/push.css">
+  <script src="assets/js/tailwind-cdn.js"></script>
+  <script src="assets/js/lucide.min.js"></script>
+  <script>window.lucide=window.lucide||{createIcons:function(){}};window.tailwind=window.tailwind||{};window.Chart=window.Chart||function(){return{destroy:function(){},update:function(){}};};</script>
+<script>
+    tailwind.config = {
+      theme: {
+        extend: {
+          fontFamily: { sans: ['Inter', 'system-ui', 'sans-serif'] },
+          colors: {
+            obsidian: '#050914',
+            glass: '#0B1328',
+            royal: '#0450F5',
+            orbit: '#0EBEF6',
+            skyGlow: '#38BDF8'
+          }
+        }
+      }
+    };
+  </script>
+  <style>
+@font-face{font-family:'Space Grotesk';font-style:normal;font-weight:300;font-display:swap;src:url(assets/fonts/space-grotesk-latin-300-normal.woff2) format('woff2')}
+@font-face{font-family:'Space Grotesk';font-style:normal;font-weight:400;font-display:swap;src:url(assets/fonts/space-grotesk-latin-400-normal.woff2) format('woff2')}
+@font-face{font-family:'Space Grotesk';font-style:normal;font-weight:500;font-display:swap;src:url(assets/fonts/space-grotesk-latin-500-normal.woff2) format('woff2')}
+@font-face{font-family:'Space Grotesk';font-style:normal;font-weight:600;font-display:swap;src:url(assets/fonts/space-grotesk-latin-600-normal.woff2) format('woff2')}
+@font-face{font-family:'Space Grotesk';font-style:normal;font-weight:700;font-display:swap;src:url(assets/fonts/space-grotesk-latin-700-normal.woff2) format('woff2')}
+@font-face{font-family:'Marcellus';font-style:normal;font-weight:400;font-display:swap;src:url(assets/fonts/marcellus-latin-400-normal.woff2) format('woff2')}
+
+    * { box-sizing: border-box; }
+    body {
+      font-family: 'Inter', system-ui, sans-serif;
+      background-color: #050914;
+      color: #E2E8F0;
+      margin: 0;
+      overflow: hidden;
+    }
+    .ro-bg {
+      background:
+        radial-gradient(circle at 12% 10%, rgba(4, 80, 245, 0.22), transparent 36%),
+        radial-gradient(circle at 88% 82%, rgba(14, 190, 246, 0.16), transparent 38%),
+        #050914;
+    }
+    .ro-glass {
+      background: rgba(11, 19, 40, 0.78);
+      backdrop-filter: blur(18px);
+      -webkit-backdrop-filter: blur(18px);
+      border: 1px solid rgba(56, 189, 248, 0.16);
+    }
+    .ro-btn {
+      background: linear-gradient(135deg, #0450F5 0%, #0EBEF6 100%);
+      transition: transform 0.15s ease, box-shadow 0.2s ease, opacity 0.2s ease;
+    }
+    .ro-btn:hover {
+      box-shadow: 0 8px 24px rgba(14, 190, 246, 0.3);
+      transform: translateY(-1px);
+    }
+    .ro-input {
+      width: 100%;
+      padding: 0.55rem 0.8rem;
+      border-radius: 0.75rem;
+      background: #050914;
+      border: 1px solid rgba(56, 189, 248, 0.22);
+      color: #fff;
+      font-size: 0.8125rem;
+    }
+    .ro-input:focus { outline: none; border-color: #0EBEF6; }
+    /* FormTextFix: dropdown options + placeholders always readable on dark */
+    :root { color-scheme: dark; }
+    select.ro-input, select { color-scheme: dark; }
+    select option, select optgroup { background-color: #0B1328; color: #E2E8F0; }
+    select optgroup { color: #38BDF8; font-weight: 700; }
+    select option:checked { background-color: #1D4ED8; color: #FFFFFF; }
+    .ro-input::placeholder, input::placeholder, textarea::placeholder { color: #94A3B8; opacity: 1; }
+    .ro-input { caret-color: #38BDF8; }
+    input:-webkit-autofill, textarea:-webkit-autofill, select:-webkit-autofill { -webkit-text-fill-color: #FFFFFF !important; -webkit-box-shadow: 0 0 0 1000px #050914 inset !important; caret-color: #FFFFFF; }
+
+    .ro-label {
+      display: block;
+      font-size: 0.7rem;
+      font-weight: 600;
+      color: #94A3B8;
+      margin-bottom: 0.3rem;
+    }
+    .ro-nav.active {
+      background: linear-gradient(135deg, rgba(4, 80, 245, 0.28), rgba(14, 190, 246, 0.15));
+      border-color: rgba(56, 189, 248, 0.35);
+      color: #fff;
+    }
+    .ro-tab-mob.active { color: #38BDF8; }
+    .aw-wa-float { position: fixed; right: 22px; bottom: 22px; z-index: 80; width: 56px; height: 56px; border-radius: 999px; background: linear-gradient(135deg, #25D366 0%, #128C7E 100%); color: #fff; display: flex; align-items: center; justify-content: center; box-shadow: 0 10px 28px rgba(18,140,126,.45), 0 4px 12px rgba(0,0,0,.35); transition: transform .18s ease, box-shadow .18s ease; }
+    .aw-wa-float:hover { transform: translateY(-2px) scale(1.04); box-shadow: 0 14px 34px rgba(18,140,126,.55), 0 6px 16px rgba(0,0,0,.4); }
+    .aw-wa-float .aw-wa-label { position: absolute; right: 66px; top: 50%; transform: translateY(-50%) translateX(6px); white-space: nowrap; background: #0B1530; color: #E2E8F0; border: 1px solid rgba(56,189,248,.3); font-size: 11px; font-weight: 600; padding: 6px 10px; border-radius: 10px; opacity: 0; pointer-events: none; transition: opacity .18s ease, transform .18s ease; }
+    .aw-wa-float:hover .aw-wa-label { opacity: 1; transform: translateY(-50%) translateX(0); }
+    @media (max-width: 1023px) {
+      .aw-wa-float { right: 16px; bottom: calc(84px + env(safe-area-inset-bottom, 0px)); width: 52px; height: 52px; }
+      body[data-view="messages"] .aw-wa-float { bottom: calc(172px + env(safe-area-inset-bottom, 0px)); }
+      .aw-wa-float .aw-wa-label { display: none; }
+    }
+    .fade-in { animation: fadeIn 0.22s ease-out; }
+    /* Stability: silent re-renders must be invisible (no fade replay, no scrollbar jolt) */
+    #mainScrollArea, #mainScroll { scrollbar-gutter: stable; }
+    #adminChatMessages, #chatThread { scrollbar-gutter: stable; }
+    .aw-silent .fade-in { animation: none !important; }
+    i[data-lucide] { display: inline-block; vertical-align: middle; }
+
+    @keyframes fadeIn { from { opacity: 0; transform: translateY(6px); } to { opacity: 1; transform: translateY(0); } }
+    .pulse-dot { animation: pulseDot 1.8s infinite; }
+    @keyframes pulseDot { 0%, 100% { opacity: 1; transform: scale(1); } 50% { opacity: 0.45; transform: scale(1.25); } }
+    ::-webkit-scrollbar { width: 6px; height: 6px; }
+    ::-webkit-scrollbar-track { background: transparent; }
+    ::-webkit-scrollbar-thumb { background: rgba(56, 189, 248, 0.2); border-radius: 999px; }
+  </style>
+<script>try{if(!sessionStorage.getItem('ro_client_auth')){window.location.replace('/login');}}catch(e){}</script>
+<style>
+/* AutoWebix logo lockup (fix round 2026-12-08) */
+.aw-logo{display:inline-flex;align-items:center;gap:10px;line-height:0}
+.aw-logo img{display:block;width:auto;max-height:none}
+.aw-logo-icon{height:46px;animation:awIconFloat 4.5s ease-in-out infinite;filter:drop-shadow(0 0 6px rgba(56,189,248,.35))}
+.aw-logo-word{height:28px}
+@keyframes awIconFloat{0%,100%{transform:translateY(0)}50%{transform:translateY(-3px)}}
+@media (prefers-reduced-motion:reduce){.aw-logo-icon{animation:none}}
+#sidebar .aw-logo-icon{height:38px}
+#sidebar .aw-logo-word{height:23px}
+</style>
+<link href="assets/images/favicons/favicon-48x48.png" rel="icon" sizes="48x48" type="image/png"/>
+<link href="assets/images/favicons/favicon-96x96.png" rel="icon" sizes="96x96" type="image/png"/>
+<link href="assets/images/favicons/favicon-192x192.png" rel="icon" sizes="192x192" type="image/png"/>
+<link href="assets/images/favicons/favicon-32x32.png" rel="icon" sizes="32x32" type="image/png"/>
+<!-- AW-PWA head (workstream F) -->
+<link rel="manifest" href="/manifest.webmanifest"/>
+<meta name="theme-color" content="#0B1328"/>
+<link rel="apple-touch-icon" href="/assets/images/pwa/apple-touch-icon.png"/>
+<link rel="apple-touch-startup-image" media="(device-width: 390px) and (device-height: 844px) and (-webkit-device-pixel-ratio: 3)" href="/assets/images/pwa/splash/apple-splash-1170x2532.png"><link rel="apple-touch-startup-image" media="(device-width: 428px) and (device-height: 926px) and (-webkit-device-pixel-ratio: 3)" href="/assets/images/pwa/splash/apple-splash-1284x2778.png"><link rel="apple-touch-startup-image" media="(device-width: 375px) and (device-height: 667px) and (-webkit-device-pixel-ratio: 2)" href="/assets/images/pwa/splash/apple-splash-750x1334.png"><link rel="apple-touch-startup-image" media="(device-width: 414px) and (device-height: 896px) and (-webkit-device-pixel-ratio: 2)" href="/assets/images/pwa/splash/apple-splash-828x1792.png"><link rel="apple-touch-startup-image" media="(device-width: 375px) and (device-height: 812px) and (-webkit-device-pixel-ratio: 3)" href="/assets/images/pwa/splash/apple-splash-1125x2436.png"><link rel="apple-touch-startup-image" media="(device-width: 414px) and (device-height: 896px) and (-webkit-device-pixel-ratio: 3)" href="/assets/images/pwa/splash/apple-splash-1242x2688.png"><link rel="apple-touch-startup-image" media="(device-width: 768px) and (device-height: 1024px) and (-webkit-device-pixel-ratio: 2)" href="/assets/images/pwa/splash/apple-splash-1536x2048.png"><link rel="apple-touch-startup-image" media="(device-width: 834px) and (device-height: 1194px) and (-webkit-device-pixel-ratio: 2)" href="/assets/images/pwa/splash/apple-splash-1668x2388.png"><link rel="apple-touch-startup-image" media="(device-width: 1024px) and (device-height: 1366px) and (-webkit-device-pixel-ratio: 2)" href="/assets/images/pwa/splash/apple-splash-2048x2732.png">
+<meta name="apple-mobile-web-app-capable" content="yes"/>
+<meta name="apple-mobile-web-app-status-bar-style" content="black-translucent"/>
+<meta name="apple-mobile-web-app-title" content="AutoWebix"/>
+<!-- /AW-PWA head -->
+<style id="aw-dashboard-polish">
+#sidebar > div:first-child { padding-left: 16px !important; padding-right: 12px !important; gap: 8px; }
+#sidebar .aw-logo { gap: 7px !important; flex: 0 1 auto; min-width: 0; }
+#sidebar .aw-logo-icon { height: 32px !important; }
+#sidebar .aw-logo-word { height: 19px !important; max-width: 104px; }
+#sidebar .aw-logo + span { margin-left: 6px !important; flex: 0 0 auto; white-space: nowrap; font-size: 8.5px !important; padding: 2px 6px !important; }
+#closeSidebarBtn { flex: 0 0 auto; margin-left: 4px; width: 44px; height: 44px; display: flex; align-items: center; justify-content: center; }
+#openSidebarBtn { min-width: 44px; min-height: 44px; }
+#sidebar .ro-nav { min-height: 44px; }
+#signOutBtn, [data-aw-install] { min-height: 44px; }
+main button { min-height: 40px; }
+nav[class*="bottom-0"] button { min-height: 56px; height: 100%; }
+.overflow-x-auto { -webkit-overflow-scrolling: touch; scrollbar-width: thin; }
+table[class*="min-w-[840px]"] td:first-child { white-space: normal !important; min-width: 190px; }
+table[class*="min-w-[840px]"] td:first-child p:last-child { overflow-wrap: anywhere; word-break: break-word; font-size: 10.5px; }
+table[class*="min-w-[840px]"] th, table[class*="min-w-[840px]"] td { padding-left: 10px !important; padding-right: 10px !important; }
+[data-jump="projects"] { white-space: nowrap !important; flex: 0 0 auto; }
+#chatForm button[type="submit"], #adminChatForm button[type="submit"] { min-height: 44px; min-width: 48px; }
+#chatInput, #adminChatInput { min-height: 44px; }
+/* Chat composer: big typing area + one attach dropdown (Rameez 2026-12-08) */
+.aw-chat-textarea { resize: none; max-height: 132px; line-height: 1.45; padding-top: 0.65rem; padding-bottom: 0.65rem; overflow-y: auto; }
+.aw-attach-btn { width: 44px; height: 44px; display: flex; align-items: center; justify-content: center; border-radius: 0.75rem; background: rgba(255,255,255,0.05); border: 1px solid rgba(255,255,255,0.1); color: #CBD5E1; cursor: pointer; flex-shrink: 0; transition: background .15s ease, color .15s ease; }
+.aw-attach-btn:hover { background: rgba(255,255,255,0.1); color: #38BDF8; }
+.aw-attach-menu { position: absolute; left: 0; bottom: calc(100% + 8px); width: 176px; border-radius: 0.9rem; background: #0B1328; border: 1px solid rgba(56,189,248,0.3); box-shadow: 0 18px 44px rgba(0,0,0,0.55); padding: 6px; z-index: 60; }
+.aw-attach-item { display: flex !important; align-items: center; justify-content: flex-start; gap: 10px; width: 100%; min-height: 44px; padding: 8px 10px !important; border-radius: 0.65rem; font-size: 12.5px; font-weight: 600; color: #E2E8F0; cursor: pointer; }
+.aw-attach-item:hover { background: rgba(56,189,248,0.14); color: #7DD3FC; }
+.aw-attach-item svg { color: #38BDF8; flex-shrink: 0; }
+@media (max-width: 1023px) {
+  main button, header button { min-height: 44px; min-width: 44px; }
+  main a[class*="px-"] { min-height: 44px; display: inline-flex; align-items: center; justify-content: center; }
+  nav[class*="bottom-0"] { height: calc(64px + env(safe-area-inset-bottom, 0px)) !important; padding-bottom: env(safe-area-inset-bottom, 0px); }
+  main { padding-bottom: calc(100px + env(safe-area-inset-bottom, 0px)) !important; }
+  .aw-wa-float { width: 50px !important; height: 50px !important; bottom: calc(88px + env(safe-area-inset-bottom, 0px)) !important; right: 16px !important; }
+  body[data-view="messages"] .aw-wa-float { bottom: calc(176px + env(safe-area-inset-bottom, 0px)) !important; }
+}
+@media (max-width: 767px) {
+  input, textarea, select { font-size: 16px !important; }
+  .overflow-x-auto table th:first-child, .overflow-x-auto table td:first-child { position: sticky; left: 0; background: #0A1428; z-index: 2; box-shadow: 8px 0 12px -8px rgba(0,0,0,.55); }
+  table[class*="min-w-[840px]"] { min-width: 0 !important; width: 100%; }
+  table[class*="min-w-[840px]"] th:nth-child(3), table[class*="min-w-[840px]"] td:nth-child(3),
+  table[class*="min-w-[840px]"] th:nth-child(4), table[class*="min-w-[840px]"] td:nth-child(4),
+  table[class*="min-w-[840px]"] th:nth-child(6), table[class*="min-w-[840px]"] td:nth-child(6) { display: none !important; }
+  table[class*="min-w-[840px]"] td:nth-child(2) { white-space: normal !important; min-width: 104px; }
+  table[class*="min-w-[840px]"] td:nth-child(2) span:last-child { overflow-wrap: anywhere; }
+  table[class*="min-w-[520px]"] { min-width: 0 !important; width: 100%; }
+  table[class*="min-w-[520px]"] td:first-child { word-break: break-all; }
+  #chatForm, #adminChatForm { gap: 6px !important; }
+}
+@supports (padding: env(safe-area-inset-top)) {
+  @media (display-mode: standalone) {
+    header { padding-top: env(safe-area-inset-top, 0px) !important; height: calc(64px + env(safe-area-inset-top, 0px)) !important; }
+    #sidebar > div:first-child { padding-top: env(safe-area-inset-top, 0px); height: calc(64px + env(safe-area-inset-top, 0px)) !important; }
+  }
+}
+
+header button { min-height: 40px; }
+#sidebar .aw-logo-word { height: 17px !important; max-width: 96px; }
+#sidebar .aw-logo + span { margin-left: 8px !important; }
+@media (max-width: 480px) {
+  #pageTitle { font-size: 13.5px !important; }
+  header .flex.items-center.gap-2 { gap: 6px !important; }
+  header button { padding-left: 10px !important; padding-right: 10px !important; font-size: 12px !important; }
+}
+
+/* Layout stability: badges reserve space; media frames fixed so polls never shift layout */
+#sidebar .ro-nav span:last-child, .ro-tab-mob span:last-child { min-width: 22px; text-align: center; }
+#mainContent img { aspect-ratio: auto; }
+main .relative.h-72, main .relative.h-52 { min-height: 0; }
+</style>
+</head>
+<body class="ro-bg h-screen text-slate-200 antialiased">
+
+  <!-- MOBILE SIDEBAR BACKDROP -->
+  <div id="sidebarBackdrop" class="fixed inset-0 bg-black/70 backdrop-blur-sm z-40 hidden lg:hidden"></div>
+
+  <!-- MAIN SHELL: FIXED SIDEBAR (DESKTOP) + SCROLLABLE WORKSPACE + NATIVE APK BOTTOM TABS (MOBILE) -->
+  <div class="h-screen w-full overflow-hidden">
+    <aside id="sidebar" class="fixed inset-y-0 left-0 z-50 h-screen w-64 bg-[#070D1D]/95 backdrop-blur-xl border-r border-sky-400/15 flex flex-col transform -translate-x-full lg:translate-x-0 transition-transform duration-200">
+      <div class="h-16 px-5 shrink-0 flex items-center justify-between border-b border-sky-400/10">
+        <div class="flex items-center gap-2">
+          <span class="aw-logo"><img class="aw-logo-icon" src="assets/images/resources/autowebix-icon-dark.png" alt=""/><img class="aw-logo-word" src="assets/images/resources/autowebix-wordmark-dark.png" alt="AutoWebix"/></span>
+          <span class="text-[9px] font-bold uppercase px-1.5 py-0.5 rounded bg-cyan-500/20 text-skyGlow border border-sky-400/30">Client</span>
+        </div>
+        <button id="closeSidebarBtn" type="button" aria-label="Close menu" class="lg:hidden p-1.5 rounded-lg text-slate-400 hover:text-white"><i data-lucide="x" class="w-5 h-5"></i></button>
+      </div>
+
+      <nav class="flex-1 min-h-0 overflow-y-auto px-3 py-4 space-y-1.5">
+        <p class="px-3 pb-1 text-[10px] font-semibold uppercase tracking-wider text-slate-500">Client Menu</p>
+        <button type="button" data-view="overview" class="ro-nav active w-full flex items-center gap-3 px-3 py-2.5 rounded-xl text-xs font-medium text-slate-300 hover:text-white hover:bg-white/5 border border-transparent">
+          <i data-lucide="layout-dashboard" class="w-4 h-4"></i><span>Overview &amp; Investment</span>
+        </button>
+        <button type="button" data-view="projects" class="ro-nav w-full flex items-center justify-between px-3 py-2.5 rounded-xl text-xs font-medium text-slate-300 hover:text-white hover:bg-white/5 border border-transparent">
+          <span class="flex items-center gap-3"><i data-lucide="folder-kanban" class="w-4 h-4"></i><span>Projects &amp; Changes</span></span>
+          <span id="navBadgeProj" class="text-[10px] px-2 py-0.5 rounded-full bg-sky-500/20 text-skyGlow font-semibold">0</span>
+        </button>
+        <button type="button" data-view="messages" class="ro-nav w-full flex items-center justify-between px-3 py-2.5 rounded-xl text-xs font-medium text-slate-300 hover:text-white hover:bg-white/5 border border-transparent">
+          <span class="flex items-center gap-3"><i data-lucide="message-square" class="w-4 h-4"></i><span>Direct Messages</span></span>
+          <span id="navBadgeMsg" class="text-[10px] px-2 py-0.5 rounded-full bg-emerald-500/20 text-emerald-300 font-semibold" style="display:none">0</span>
+        </button>
+        <button type="button" data-view="profile" class="ro-nav w-full flex items-center gap-3 px-3 py-2.5 rounded-xl text-xs font-medium text-slate-300 hover:text-white hover:bg-white/5 border border-transparent">
+          <i data-lucide="user-circle" class="w-4 h-4"></i><span>My Profile</span>
+        </button>
+      </nav>
+
+      <!-- Direct Quick Contact Card in Sidebar -->
+      <div class="p-3 shrink-0 border-t border-sky-400/10 space-y-2.5">
+        <div class="ro-glass rounded-xl p-2.5 flex items-center gap-2.5">
+          <div id="sbAvatar" class="w-9 h-9 rounded-lg bg-gradient-to-br from-royal to-orbit flex items-center justify-center text-white font-bold text-xs shrink-0 overflow-hidden">HR</div>
+          <div class="min-w-0 flex-1">
+            <p id="sbName" class="text-xs font-semibold text-white truncate">Hamza Raza</p>
+            <p id="sbCompany" class="text-[10px] text-sky-400 truncate">Nexora Technologies</p>
+          </div>
+          <span class="w-2 h-2 rounded-full bg-emerald-400 shrink-0"></span>
+        </div>
+                <!-- AW-PWA install block (workstream F) -->
+        <button type="button" data-aw-install class="w-full py-2.5 px-3 rounded-xl text-xs font-bold text-white bg-gradient-to-r from-royal to-orbit shadow-lg shadow-sky-500/20 hover:brightness-110 flex items-center justify-center gap-2 transition">
+          <i data-lucide="download" class="w-4 h-4"></i><span>Install App</span>
+        </button>
+        <p data-aw-install class="text-center text-[10px] text-slate-400 -mt-1">Opens like an app on your phone — your dashboard in one tap</p>
+        <!-- /AW-PWA install block -->
+        <!-- AW-PUSH notifications mount -->
+        <div id="awPushMount"></div>
+        <!-- /AW-PUSH notifications mount -->
+<button id="signOutBtn" type="button" class="w-full py-1.5 px-3 rounded-xl text-[11px] font-semibold text-slate-300 hover:text-white bg-white/5 hover:bg-rose-500/20 border border-white/10 flex items-center justify-center gap-1.5 transition">
+          <i data-lucide="log-out" class="w-3.5 h-3.5"></i><span>Sign Out</span>
+        </button>
+      </div>
+    </aside>
+
+    <!-- RIGHT WORKSPACE -->
+    <div class="lg:ml-64 h-screen flex flex-col overflow-hidden">
+      <!-- TOPBAR -->
+      <header class="h-16 shrink-0 px-4 sm:px-6 flex items-center justify-between border-b border-sky-400/10 bg-[#070D1D]/85 backdrop-blur-xl">
+        <div class="flex items-center gap-3 min-w-0">
+          <button id="openSidebarBtn" type="button" aria-label="Menu" class="lg:hidden p-2 rounded-xl bg-white/5 border border-white/10 text-slate-300 hover:text-white"><i data-lucide="menu" class="w-5 h-5"></i></button>
+          <div class="min-w-0">
+            <h1 id="pageTitle" class="text-sm sm:text-base font-bold text-white truncate">Overview &amp; Investment</h1>
+            <p id="pageSub" class="text-[11px] text-slate-400 truncate hidden sm:block">Your total spend, active projects &amp; direct contact with AutoWebix</p>
+          </div>
+        </div>
+        <div class="flex items-center gap-2 shrink-0">
+          <button type="button" id="topRequestChangeBtn" class="px-3 py-1.5 rounded-xl text-xs font-semibold text-skyGlow border border-sky-400/30 bg-sky-500/10 hover:bg-sky-500/20 transition flex items-center gap-1.5">
+            <i data-lucide="plus-circle" class="w-3.5 h-3.5"></i><span class="hidden sm:inline">Request Change</span><span class="sm:hidden">Change</span>
+          </button>
+          <button type="button" id="topChatBtn" class="ro-btn px-3.5 py-1.5 rounded-xl text-xs font-semibold text-white flex items-center gap-1.5">
+            <i data-lucide="message-circle" class="w-3.5 h-3.5"></i><span>Contact Team</span>
+          </button>
+        </div>
+      </header>
+
+      <!-- INDEPENDENTLY SCROLLABLE MAIN CONTENT -->
+      <main id="mainScroll" class="flex-1 overflow-y-auto p-4 sm:p-6 pb-24 lg:pb-8">
+        <div id="mainContent" class="max-w-5xl mx-auto"></div>
+      </main>
+
+      <!-- NATIVE ANDROID APK BOTTOM NAVIGATION BAR (4 CLEAN TABS) -->
+      <nav class="lg:hidden fixed bottom-0 inset-x-0 z-30 h-16 bg-[#070D1D]/95 backdrop-blur-xl border-t border-sky-400/15 grid grid-cols-4 px-2">
+        <button type="button" data-view="overview" class="ro-tab-mob active flex flex-col items-center justify-center gap-1 text-[10px] font-semibold text-slate-400">
+          <i data-lucide="layout-dashboard" class="w-5 h-5"></i><span>Home</span>
+        </button>
+        <button type="button" data-view="projects" class="ro-tab-mob flex flex-col items-center justify-center gap-1 text-[10px] font-semibold text-slate-400">
+          <i data-lucide="folder-kanban" class="w-5 h-5"></i><span>Projects</span>
+        </button>
+        <button type="button" data-view="messages" class="ro-tab-mob flex flex-col items-center justify-center gap-1 text-[10px] font-semibold text-slate-400">
+          <i data-lucide="message-square" class="w-5 h-5"></i><span>Chat</span>
+        </button>
+        <button type="button" data-view="profile" class="ro-tab-mob flex flex-col items-center justify-center gap-1 text-[10px] font-semibold text-slate-400">
+          <i data-lucide="user-circle" class="w-5 h-5"></i><span>Profile</span>
+        </button>
+      </nav>
+    </div>
+  </div>
+
+  <!-- WhatsApp support float (opens chat with a blank message box) -->
+  <a href="https://wa.me/923077445897" target="_blank" rel="noopener" class="aw-wa-float" aria-label="Chat with AutoWebix on WhatsApp" title="WhatsApp Support: +92 307 7445897">
+    <span class="aw-wa-label">WhatsApp Support</span>
+    <svg width="28" height="28" viewBox="0 0 24 24" fill="currentColor" aria-hidden="true"><path d="M20.52 3.48A11.86 11.86 0 0 0 12.04 0C5.47 0 .12 5.35.12 11.92c0 2.1.55 4.15 1.59 5.96L0 24l6.29-1.65a11.87 11.87 0 0 0 5.75 1.47h.01c6.57 0 11.92-5.35 11.92-11.92 0-3.18-1.24-6.03-3.44-8.42ZM12.04 21.8a9.87 9.87 0 0 1-5.03-1.38l-.36-.21-3.74.98 1-3.65-.24-.37a9.86 9.86 0 0 1-1.51-5.26C2.16 6.43 6.6 2 12.05 2a9.82 9.82 0 0 1 6.99 2.9 9.83 9.83 0 0 1 2.89 7c0 5.44-4.44 9.9-9.89 9.9Zm5.42-7.4c-.3-.15-1.76-.87-2.03-.97-.27-.1-.47-.15-.67.15-.2.3-.77.96-.94 1.16-.17.2-.35.22-.65.07-.3-.15-1.25-.46-2.39-1.47-.88-.79-1.48-1.76-1.65-2.06-.17-.3-.02-.46.13-.61.13-.13.3-.35.45-.52.15-.17.2-.3.3-.5.1-.2.05-.37-.02-.52-.08-.15-.67-1.62-.92-2.22-.24-.58-.49-.5-.67-.51h-.57c-.2 0-.52.07-.79.37-.27.3-1.04 1.02-1.04 2.5 0 1.47 1.07 2.9 1.22 3.1.15.2 2.11 3.22 5.1 4.51.71.31 1.27.49 1.7.63.72.23 1.37.2 1.89.12.57-.09 1.76-.72 2-1.42.25-.7.25-1.3.18-1.42-.08-.12-.28-.2-.58-.35Z"/></svg>
+  </a>
+
+  <!-- MODAL OVERLAY (REQUEST CHANGE / PROJECT DETAILS) -->
+  <div id="modalOverlay" class="fixed inset-0 z-[90] hidden items-center justify-center p-4 bg-black/75 backdrop-blur-sm">
+    <div class="w-full max-w-lg ro-glass rounded-2xl border border-sky-400/25 shadow-2xl overflow-hidden fade-in max-h-[90vh] flex flex-col">
+      <div class="px-5 py-4 border-b border-white/10 flex items-center justify-between shrink-0">
+        <h3 id="modalTitle" class="text-sm font-bold text-white">Modal</h3>
+        <button id="modalCloseBtn" type="button" class="p-1 rounded-lg text-slate-400 hover:text-white"><i data-lucide="x" class="w-4 h-4"></i></button>
+      </div>
+      <div id="modalBody" class="p-5 overflow-y-auto space-y-4"></div>
+    </div>
+  </div>
+
+  <!-- TOAST -->
+  <div id="toast" class="fixed bottom-20 lg:bottom-6 right-4 z-[120] hidden items-center gap-2 px-4 py-2.5 rounded-xl bg-[#0B1736] border border-sky-400/40 text-xs font-semibold text-white shadow-xl">
+    <i data-lucide="check-circle-2" class="w-4 h-4 text-emerald-400"></i>
+    <span id="toastMsg">Saved</span>
+  </div>
+
+  <script>
+    const state = {
+      activeView: 'overview',
+      selectedProjectId: 'PRJ-NEW',
+      projectFilter: 'All',
+      pendingAttachment: null,
+      client: {
+        name: 'Client',
+        company: '',
+        email: '',
+        phone: '',
+        whatsapp: '',
+        city: '',
+        password: '',
+        avatarDataUrl: '',
+        appVersion: 'AutoWebix Client Portal'
+      },
+      agencyContact: {
+        manager: 'Rameez Sadiq (AutoWebix)',
+        phone: '+92 307 7445897',
+        whatsapp: '+92 307 7445897',
+        email: 'info@autowebix.com'
+      },
+      enquiries: [],
+      realProjectCount: 0,
+      unreadCount: 0,
+      projects: [{ id: 'PRJ-NEW', name: 'No projects yet', category: 'Getting started', status: 'Pending Review', progress: 0, investment: 0, paid: 0, due: 0, startDate: '', deliveryDate: '', summary: 'Welcome to AutoWebix! Your projects will appear here once our team starts your first project. Use the Messages tab or request a change to get started.', changes: [] }],
+      messages: []
+    };
+
+    function esc(v) {
+      return String(v ?? '').replace(/&/g, '&amp;').replace(/</g, '&lt;').replace(/>/g, '&gt;').replace(/"/g, '&quot;').replace(/'/g, '&#39;').replace(/`/g, '&#96;');
+    }
+    function fmtMoney(n) {
+      return '$' + Number(n || 0).toLocaleString('en-US');
+    }
+    function getInitials(name) {
+      const p = (name || 'CL').trim().split(/\s+/);
+      return ((p[0]?.[0] || '') + (p[1]?.[0] || p[0]?.[1] || '')).toUpperCase();
+    }
+    function showToast(msg) {
+      const t = document.getElementById('toast');
+      document.getElementById('toastMsg').textContent = msg;
+      t.classList.remove('hidden'); t.classList.add('flex');
+      clearTimeout(window.__ct);
+      window.__ct = setTimeout(() => { t.classList.add('hidden'); t.classList.remove('flex'); }, 2800);
+    }
+    function statusBadge(s) {
+      const m = {
+        'Completed': 'bg-emerald-500/15 text-emerald-300 border-emerald-400/30',
+        'In Progress': 'bg-sky-500/15 text-skyGlow border-sky-400/30',
+        'Pending Review': 'bg-amber-500/15 text-amber-300 border-amber-400/30',
+        'Not Started': 'bg-slate-500/20 text-slate-300 border-slate-400/30',
+        'On Hold': 'bg-amber-500/15 text-amber-300 border-amber-400/30',
+        'Delivered': 'bg-emerald-500/15 text-emerald-300 border-emerald-400/30',
+        'New': 'bg-blue-500/20 text-sky-300 border-sky-400/40',
+        'Contacted': 'bg-violet-500/15 text-violet-300 border-violet-400/30',
+        'Qualified': 'bg-emerald-500/15 text-emerald-300 border-emerald-400/30',
+        'Closed': 'bg-slate-500/20 text-slate-300 border-slate-400/30'
+      };
+      return `<span class="px-2.5 py-0.5 rounded-full text-[10px] font-semibold border whitespace-nowrap ${m[s] || 'bg-white/10 text-slate-300 border-white/15'}">${esc(s)}</span>`;
+    }
+    function getTotals() {
+      const totalInvestment = state.projects.reduce((a, p) => a + p.investment, 0);
+      const totalPaid = state.projects.reduce((a, p) => a + p.paid, 0);
+      const totalDue = state.projects.reduce((a, p) => a + p.due, 0);
+      const totalChanges = state.projects.reduce((a, p) => a + p.changes.length, 0);
+      const completedProj = state.projects.filter(p => p.status === 'Completed').length;
+      return { totalInvestment, totalPaid, totalDue, totalChanges, completedProj };
+    }
+    function syncClientIdentity() {
+      const av = document.getElementById('sbAvatar');
+      if (av) { const __h = state.client.avatarDataUrl ? `<img src="${esc(state.client.avatarDataUrl)}" class="w-full h-full object-cover" alt="Profile photo"/>` : esc(getInitials(state.client.name)); if (__h !== window.__awClientAvatarCache) { av.innerHTML = __h; window.__awClientAvatarCache = __h; } }
+      document.getElementById('sbName').textContent = state.client.name;
+      document.getElementById('sbCompany').textContent = state.client.company;
+      document.getElementById('navBadgeProj').textContent = state.projects.length;
+    }
+
+    // =========================================================================
+    // VIEW 1: OVERVIEW & INVESTMENT SUMMARY
+    // =========================================================================
+    function renderOverview() {
+      const t = getTotals();
+      const recentChanges = state.projects.flatMap(p => p.changes.map(c => ({ ...c, projectName: p.name, projectId: p.id })))
+        .sort((a, b) => b.date.localeCompare(a.date)).slice(0, 4);
+
+      return `
+        <div class="fade-in space-y-5">
+          <!-- Welcome Banner -->
+          <div class="ro-glass rounded-2xl p-5 flex flex-col sm:flex-row sm:items-center justify-between gap-4 border border-sky-400/20">
+            <div>
+              <span class="inline-flex items-center gap-1.5 px-2.5 py-0.5 rounded-full text-[10px] font-semibold bg-emerald-500/15 text-emerald-300 border border-emerald-400/25 mb-2">
+                <span class="w-1.5 h-1.5 rounded-full bg-emerald-400 pulse-dot"></span> Connected to AutoWebix Team
+              </span>
+              <h2 class="text-lg sm:text-xl font-extrabold text-white">Welcome back, ${esc(state.client.name)}</h2>
+              <p class="text-xs text-slate-400 mt-0.5">${esc(state.client.company)} · Track your total investment, project milestones &amp; requested changes.</p>
+            </div>
+            <div class="flex flex-wrap gap-2">
+              <button type="button" data-open-change class="px-3.5 py-2 rounded-xl text-xs font-semibold text-skyGlow border border-sky-400/30 bg-sky-500/10 hover:bg-sky-500/20 transition">+ Request Change</button>
+              <button type="button" data-jump="messages" class="ro-btn px-4 py-2 rounded-xl text-xs font-semibold text-white">Message Team</button>
+            </div>
+          </div>
+
+          <!-- Payment summary: invested / paid / pending at a glance -->
+          <div class="grid grid-cols-2 lg:grid-cols-4 gap-3.5">
+            <div class="ro-glass rounded-2xl p-4">
+              <div class="flex items-center justify-between mb-1.5">
+                <span class="text-[11px] font-semibold text-slate-400">Total Investment</span>
+                <i data-lucide="wallet" class="w-4 h-4 text-skyGlow"></i>
+              </div>
+              <p class="text-xl sm:text-2xl font-extrabold text-white">${fmtMoney(t.totalInvestment)}</p>
+              <p class="text-[11px] text-slate-400 mt-1">Across all your projects</p>
+            </div>
+            <div class="ro-glass rounded-2xl p-4">
+              <div class="flex items-center justify-between mb-1.5">
+                <span class="text-[11px] font-semibold text-slate-400">Total Paid</span>
+                <i data-lucide="badge-check" class="w-4 h-4 text-emerald-400"></i>
+              </div>
+              <p class="text-xl sm:text-2xl font-extrabold text-emerald-300">${fmtMoney(t.totalPaid)}</p>
+              <p class="text-[11px] text-slate-400 mt-1">${t.totalInvestment > 0 ? Math.round(t.totalPaid / t.totalInvestment * 100) + '% of total paid' : 'Nothing paid yet'}</p>
+            </div>
+            <div class="ro-glass rounded-2xl p-4">
+              <div class="flex items-center justify-between mb-1.5">
+                <span class="text-[11px] font-semibold text-slate-400">Pending Amount</span>
+                <i data-lucide="hourglass" class="w-4 h-4 ${t.totalDue > 0 ? 'text-amber-300' : 'text-emerald-400'}"></i>
+              </div>
+              <p class="text-xl sm:text-2xl font-extrabold ${t.totalDue > 0 ? 'text-amber-300' : 'text-emerald-300'}">${fmtMoney(t.totalDue)}</p>
+              <p class="text-[11px] text-slate-400 mt-1">${t.totalDue > 0 ? 'Remaining to pay' : 'All settled — nothing pending'}</p>
+            </div>
+            <div class="ro-glass rounded-2xl p-4">
+              <div class="flex items-center justify-between mb-1.5">
+                <span class="text-[11px] font-semibold text-slate-400">My Projects</span>
+                <i data-lucide="folder-kanban" class="w-4 h-4 text-orbit"></i>
+              </div>
+              <p class="text-xl sm:text-2xl font-extrabold text-white">${state.realProjectCount ?? state.projects.length}</p>
+              <p class="text-[11px] text-slate-400 mt-1">${t.completedProj} Completed · ${Math.max(0, (state.realProjectCount ?? state.projects.length) - t.completedProj)} Active · ${t.totalChanges} Change(s)</p>
+            </div>
+          </div>
+
+          <!-- Paid vs pending progress + every invoice -->
+          <div class="ro-glass rounded-2xl p-5 space-y-4">
+            <div class="flex flex-wrap items-center justify-between gap-2">
+              <h3 class="text-sm font-bold text-white">Payments &amp; Invoices</h3>
+              <span class="text-[11px] font-semibold ${t.totalDue > 0 ? 'text-amber-300' : 'text-emerald-300'}">${t.totalInvestment > 0 ? (t.totalDue > 0 ? fmtMoney(t.totalDue) + ' pending' : 'Fully paid') : 'No invoices yet'}</span>
+            </div>
+            ${t.totalInvestment > 0 ? `
+            <div>
+              <div class="h-2.5 rounded-full bg-white/10 overflow-hidden"><div class="h-full rounded-full bg-gradient-to-r from-emerald-500 to-emerald-300 transition-all" style="width:${Math.min(100, Math.round(t.totalPaid / t.totalInvestment * 100))}%"></div></div>
+              <div class="flex items-center justify-between mt-1.5 text-[11px]">
+                <span class="text-emerald-300 font-semibold">${fmtMoney(t.totalPaid)} paid</span>
+                <span class="text-slate-400">${Math.round(t.totalPaid / t.totalInvestment * 100)}% paid</span>
+                <span class="${t.totalDue > 0 ? 'text-amber-300' : 'text-slate-400'} font-semibold">${fmtMoney(t.totalDue)} pending</span>
+              </div>
+            </div>` : ''}
+            <div class="space-y-2">
+              ${(() => { const allInv = state.projects.flatMap(p => (p.invoices || []).map(inv => ({ ...inv, projectName: p.name }))); return allInv.length ? allInv.map(inv => `
+                <div class="p-3 rounded-xl bg-white/[0.03] border border-white/10 flex flex-wrap items-center justify-between gap-2">
+                  <div>
+                    <p class="text-xs font-bold text-white">${esc(inv.title)} <span class="text-slate-500 font-semibold">· ${esc(inv.id)}</span></p>
+                    <p class="text-[10px] text-slate-400">${esc(inv.projectName)} · Issued ${esc(inv.date)}${inv.dueDate ? ' · Due ' + esc(inv.dueDate) : ''}</p>
+                  </div>
+                  <div class="flex items-center gap-2">
+                    <span class="text-sm font-extrabold text-white">${fmtMoney(inv.amount)}</span>
+                    <span class="px-2.5 py-0.5 rounded-full text-[10px] font-semibold border whitespace-nowrap ${inv.status === 'paid' ? 'bg-emerald-500/15 text-emerald-300 border-emerald-400/30' : 'bg-amber-500/15 text-amber-300 border-amber-400/30'}">${inv.status === 'paid' ? 'Paid' : 'Pending'}</span>
+                  </div>
+                </div>`).join('') : '<p class="text-[11px] text-slate-400">No invoices yet — when our team issues an invoice for your project, it will appear here with its paid or pending status.</p>'; })()}
+            </div>
+          </div>
+
+          <!-- Projects Investment Breakdown -->
+          <div class="ro-glass rounded-2xl p-5 space-y-3.5">
+            <div class="flex items-center justify-between">
+              <h3 class="text-sm font-bold text-white">Your Projects &amp; Investment</h3>
+              <button type="button" data-jump="projects" class="text-xs font-semibold text-skyGlow hover:underline">View All &amp; Changes &rarr;</button>
+            </div>
+            <div class="space-y-3">
+              ${state.projects.map(p => `
+                <div data-view-proj="${p.id}" class="p-4 rounded-xl bg-white/[0.03] hover:bg-white/[0.06] border border-white/10 cursor-pointer transition">
+                  <div class="flex flex-wrap items-center justify-between gap-2">
+                    <div>
+                      <p class="text-sm font-bold text-white">${esc(p.name)}</p>
+                      <p class="text-[11px] text-slate-400 mt-0.5">${esc(p.category)} · ${p.changes.length} Change(s) Logged · Delivery: ${esc(p.deliveryDate)}</p>
+                    </div>
+                    <div class="flex items-center gap-3">
+                      <div class="text-right">
+                        <p class="text-sm font-extrabold text-white">${p.investment > 0 ? fmtMoney(p.investment) : '—'}</p>
+                        <p class="text-[10px] whitespace-nowrap ${p.investment > 0 && p.due > 0 ? 'text-amber-300' : (p.investment > 0 ? 'text-emerald-300' : 'text-slate-400')}">${p.investment > 0 ? (p.due > 0 ? fmtMoney(p.due) + ' Due' : 'Paid in Full') : 'No invoices yet'}</p>
+                      </div>
+                      ${statusBadge(p.status)}
+                    </div>
+                  </div>
+                  <div class="mt-3 flex items-center gap-3">
+                    <div class="flex-1 h-1.5 rounded-full bg-white/10 overflow-hidden"><div class="h-full rounded-full bg-gradient-to-r from-royal to-orbit" style="width:${p.progress}%"></div></div>
+                    <span class="text-[11px] font-semibold text-skyGlow">${p.progress}%</span>
+                  </div>
+                </div>
+              `).join('')}
+            </div>
+          </div>
+
+          <!-- My Website Enquiries (linked by email) -->
+          <div class="ro-glass rounded-2xl p-5 space-y-3">
+            <div class="flex items-center justify-between">
+              <h3 class="text-sm sm:text-base font-bold text-white">My Website Enquiries</h3>
+              <button type="button" data-jump="messages" class="text-xs font-semibold text-skyGlow hover:underline">Ask about an enquiry →</button>
+            </div>
+            ${(state.enquiries && state.enquiries.length) ? state.enquiries.map(e => `
+              <div class="py-3 border-b border-white/5 last:border-0 flex flex-wrap items-start justify-between gap-2">
+                <div class="min-w-0">
+                  <p class="text-xs font-bold text-white">${esc(e.service)} <span class="font-normal text-slate-400">· ${esc(e.source)}</span></p>
+                  <p class="text-[11px] text-slate-400 mt-0.5 line-clamp-2">${esc(e.message)}</p>
+                  <p class="text-[10px] text-slate-500 mt-0.5">${esc(e.date)}</p>
+                </div>
+                ${statusBadge(e.status)}
+              </div>`).join('') : '<p class="text-xs text-slate-400 py-2">No website enquiries linked to your email yet. Enquiries you send from the website with this email will appear here with their status.</p>'}
+          </div>
+
+          <!-- Recent Changes & Updates -->
+          <div class="ro-glass rounded-2xl p-5 space-y-3">
+            <div class="flex items-center justify-between">
+              <h3 class="text-sm font-bold text-white">Recent Changes &amp; Revisions</h3>
+              <button type="button" data-open-change class="text-xs font-semibold text-skyGlow hover:underline">+ New Request</button>
+            </div>
+            <div class="divide-y divide-white/5">
+              ${recentChanges.length ? '' : '<p class="text-xs text-slate-400 py-3">No change requests yet. Use “+ New Request” to ask for an update on your project.</p>'}
+              ${recentChanges.map(c => `
+                <div class="py-3 flex flex-wrap items-start justify-between gap-2">
+                  <div class="min-w-0">
+                    <p class="text-xs font-bold text-white">${esc(c.title)}</p>
+                    <p class="text-[11px] text-slate-400 mt-0.5">${esc(c.projectName)} · ${esc(c.date)}</p>
+                  </div>
+                  <div class="flex items-center gap-2 shrink-0">
+                    <span class="text-[11px] font-semibold ${c.cost > 0 ? 'text-skyGlow' : 'text-slate-400'}">${c.cost > 0 ? fmtMoney(c.cost) : 'Included'}</span>
+                    ${c.priority ? `<span class="text-[10px] px-2 py-0.5 rounded-full bg-amber-500/15 text-amber-300 border border-amber-400/30">${esc(c.priority)} Priority</span>` : ''} ${statusBadge(c.status)}
+                  </div>
+                </div>
+              `).join('')}
+            </div>
+          </div>
+        </div>
+      `;
+    }
+
+    // =========================================================================
+    // VIEW 2: MY PROJECTS & ALL CHANGES HISTORY
+    // =========================================================================
+    function renderProjectsView() {
+      const filtered = state.projectFilter === 'All' ? state.projects : state.projects.filter(p => p.status === state.projectFilter);
+      const selected = state.projects.find(p => p.id === state.selectedProjectId) || state.projects[0];
+
+      return `
+        <div class="fade-in space-y-5">
+          <div class="flex flex-wrap items-center justify-between gap-3">
+            <div class="flex flex-wrap gap-2">
+              ${['All', ...Array.from(new Set(state.projects.map(p => p.status)))].map(f => `
+                <button type="button" data-pfilter="${f}" class="px-3.5 py-1.5 rounded-xl text-xs font-semibold border transition ${state.projectFilter === f ? 'bg-royal/25 border-sky-400/40 text-white' : 'bg-white/[0.03] border-white/10 text-slate-400 hover:text-white'}">${f}</button>
+              `).join('')}
+            </div>
+            <button type="button" data-open-change class="ro-btn px-4 py-2 rounded-xl text-xs font-semibold text-white flex items-center gap-1.5">
+              <i data-lucide="plus" class="w-3.5 h-3.5"></i> Request New Change
+            </button>
+          </div>
+
+          <div class="grid grid-cols-1 lg:grid-cols-12 gap-5">
+            <!-- Project List -->
+            <div class="lg:col-span-5 space-y-3">
+              ${filtered.map(p => `
+                <button type="button" data-select-proj="${p.id}" class="w-full text-left ro-glass rounded-2xl p-4 transition border ${selected && selected.id === p.id ? 'border-sky-400/50 bg-royal/15' : 'border-white/10 hover:border-sky-400/30'}">
+                  <div class="flex items-start justify-between gap-2">
+                    <p class="text-sm font-bold text-white">${esc(p.name)}</p>
+                    ${statusBadge(p.status)}
+                  </div>
+                  <p class="text-[11px] text-slate-400 mt-1">${esc(p.category)} · Started ${esc(p.startDate)}</p>
+                  <div class="mt-2.5 flex items-center gap-2"><div class="flex-1 h-1.5 rounded-full bg-white/10 overflow-hidden"><div class="h-full rounded-full bg-gradient-to-r from-royal to-orbit" style="width: ${p.progress}%"></div></div><span class="text-[10px] font-bold text-skyGlow">${p.progress}%</span></div>
+                  <div class="mt-3 flex items-center justify-between text-xs">
+                    <span class="font-extrabold text-white">${fmtMoney(p.investment)}</span>
+                    <span class="text-skyGlow font-semibold">${p.changes.length} Changes</span>
+                  </div>
+                </button>
+              `).join('')}
+            </div>
+
+            <!-- Selected Project Details & Changes Timeline -->
+            ${selected ? `
+            <div class="lg:col-span-7 ro-glass rounded-2xl p-5 space-y-4">
+              <div class="flex flex-wrap items-start justify-between gap-3 pb-3.5 border-b border-white/10">
+                <div>
+                  <span class="text-[10px] font-bold uppercase tracking-wider text-skyGlow">${esc(selected.category)}</span>
+                  <h2 class="text-base sm:text-lg font-extrabold text-white mt-0.5">${esc(selected.name)}</h2>
+                  <p class="text-xs text-slate-400 mt-1">${esc(selected.summary)}</p>
+                </div>
+                ${statusBadge(selected.status)}
+              </div>
+
+              <!-- Service Track: live progress + dates, updated by the AutoWebix team -->
+              <div class="p-3.5 rounded-xl bg-white/[0.03] border border-white/10 space-y-2">
+                <div class="flex items-center justify-between text-[11px]">
+                  <span class="font-bold uppercase tracking-wider text-slate-300">Service Track</span>
+                  <span class="font-extrabold text-skyGlow">${selected.progress}% complete</span>
+                </div>
+                <div class="h-2 rounded-full bg-white/10 overflow-hidden"><div class="h-full rounded-full bg-gradient-to-r from-royal to-orbit transition-all" style="width: ${selected.progress}%"></div></div>
+                <div class="flex flex-wrap items-center justify-between gap-2 text-[11px] text-slate-400">
+                  <span>Started: <span class="text-slate-200 font-semibold">${esc(selected.startDate || '—')}</span></span>
+                  <span>Delivery: <span class="text-slate-200 font-semibold">${esc(selected.deliveryDate)}</span></span>
+                  <span>Status: <span class="text-slate-200 font-semibold">${esc(selected.status)}</span></span>
+                </div>
+              </div>
+
+              <div class="grid grid-cols-3 gap-2.5 text-center">
+                <div class="p-3 rounded-xl bg-white/[0.03] border border-white/10">
+                  <p class="text-[10px] text-slate-400 uppercase">Total Cost</p>
+                  <p class="text-sm sm:text-base font-extrabold text-white mt-0.5">${fmtMoney(selected.investment)}</p>
+                </div>
+                <div class="p-3 rounded-xl bg-white/[0.03] border border-white/10">
+                  <p class="text-[10px] text-slate-400 uppercase">Paid</p>
+                  <p class="text-sm sm:text-base font-extrabold text-emerald-300 mt-0.5">${fmtMoney(selected.paid)}</p>
+                </div>
+                <div class="p-3 rounded-xl bg-white/[0.03] border border-white/10">
+                  <p class="text-[10px] text-slate-400 uppercase">Pending</p>
+                  <p class="text-sm sm:text-base font-extrabold ${selected.due > 0 ? 'text-amber-300' : 'text-emerald-300'} mt-0.5">${fmtMoney(selected.due)}</p>
+                </div>
+              </div>
+              ${selected.investment > 0 ? `
+              <div>
+                <div class="h-2 rounded-full bg-white/10 overflow-hidden"><div class="h-full rounded-full bg-gradient-to-r from-emerald-500 to-emerald-300 transition-all" style="width:${Math.min(100, Math.round(selected.paid / selected.investment * 100))}%"></div></div>
+                <p class="text-[10px] text-slate-400 mt-1">${Math.round(selected.paid / selected.investment * 100)}% paid · ${selected.due > 0 ? fmtMoney(selected.due) + ' still pending' : 'fully paid'}</p>
+              </div>` : ''}
+
+              <div>
+                <div class="flex items-center justify-between mb-2">
+                  <h3 class="text-xs font-bold uppercase tracking-wider text-slate-300">Invoices (${(selected.invoices || []).length})</h3>
+                </div>
+                <div class="space-y-2">
+                  ${(selected.invoices || []).length ? (selected.invoices || []).map(inv => `
+                    <div class="p-3 rounded-xl bg-white/[0.03] border border-white/10 flex flex-wrap items-center justify-between gap-2">
+                      <div><p class="text-xs font-bold text-white">${esc(inv.title)}</p><p class="text-[10px] text-slate-400">${esc(inv.date)}${inv.dueDate ? ' · Due ' + esc(inv.dueDate) : ''}</p></div>
+                      <div class="flex items-center gap-2"><span class="text-xs font-extrabold text-white">${fmtMoney(inv.amount)}</span>${statusBadge(inv.status === 'paid' ? 'Completed' : 'Pending Review').replace(inv.status === 'paid' ? 'Completed' : 'Pending Review', inv.status === 'paid' ? 'Paid' : 'Pending')}</div>
+                    </div>`).join('') : '<p class="text-[11px] text-slate-400">No invoices for this project yet.</p>'}
+                </div>
+              </div>
+
+              <div>
+                <div class="flex items-center justify-between mb-2">
+                  <h3 class="text-xs font-bold uppercase tracking-wider text-slate-300">Changes &amp; Revisions History (${selected.changes.length})</h3>
+                  <button type="button" data-open-change="${selected.id}" class="text-xs font-semibold text-skyGlow hover:underline">+ Add Change</button>
+                </div>
+                <div class="space-y-2.5">
+                  ${selected.changes.length ? '' : '<p class="text-[11px] text-slate-400">No change requests for this project yet.</p>'}
+                  ${selected.changes.map(c => `
+                    <div class="p-3.5 rounded-xl bg-white/[0.03] border border-white/10 space-y-1.5">
+                      <div class="flex flex-wrap items-center justify-between gap-2">
+                        <p class="text-xs font-bold text-white">${esc(c.title)}</p>
+                        ${c.priority ? `<span class="text-[10px] px-2 py-0.5 rounded-full bg-amber-500/15 text-amber-300 border border-amber-400/30">${esc(c.priority)} Priority</span>` : ''} ${statusBadge(c.status)}
+                      </div>
+                      <p class="text-[11px] text-slate-300 leading-relaxed">${esc(c.details)}</p>
+                      <div class="flex items-center justify-between pt-1 text-[10px] text-slate-400">
+                        <span>Date: ${esc(c.date)}</span>
+                        <span class="font-semibold ${c.cost > 0 ? 'text-skyGlow' : 'text-emerald-300'}">${c.cost > 0 ? 'Add-on: ' + fmtMoney(c.cost) : 'Included in Package'}</span>
+                      </div>
+                    </div>
+                  `).join('')}
+                </div>
+              </div>
+            </div>
+            ` : ''}
+          </div>
+        </div>
+      `;
+    }
+
+    // =========================================================================
+    // VIEW 3: DIRECT MESSAGES & CONTACT AUTOWEBIX
+    // =========================================================================
+    function renderMessagesView() {
+      return `
+        <div class="fade-in space-y-4">
+          <!-- Quick Direct Contact Strip -->
+          <div class="ro-glass rounded-2xl p-4 flex flex-wrap items-center justify-between gap-3">
+            <div class="flex items-center gap-3">
+              <div class="w-10 h-10 rounded-xl bg-gradient-to-br from-royal to-orbit flex items-center justify-center text-white font-bold text-xs">RO</div>
+              <div>
+                <p class="text-sm font-bold text-white">${esc(state.agencyContact.manager)}</p>
+                <p class="text-[11px] text-emerald-300 flex items-center gap-1.5"><span class="w-1.5 h-1.5 rounded-full bg-emerald-400 pulse-dot"></span> Online · Direct Client Support</p>
+              </div>
+            </div>
+            <div class="flex flex-wrap gap-2">
+              <a href="tel:${esc(state.agencyContact.phone.replace(/\s+/g,''))}" class="px-3 py-1.5 rounded-xl text-xs font-semibold text-slate-200 bg-white/5 hover:bg-white/10 border border-white/10 inline-flex items-center gap-1.5"><i data-lucide="phone" class="w-3.5 h-3.5 text-skyGlow"></i> Call</a>
+              <a href="mailto:${esc(state.agencyContact.email)}" class="px-3 py-1.5 rounded-xl text-xs font-semibold text-slate-200 bg-white/5 hover:bg-white/10 border border-white/10 inline-flex items-center gap-1.5"><i data-lucide="mail" class="w-3.5 h-3.5 text-skyGlow"></i> Email</a>
+              <button type="button" id="copyWaBtn" class="px-3 py-1.5 rounded-xl text-xs font-semibold text-emerald-300 bg-emerald-500/10 hover:bg-emerald-500/20 border border-emerald-400/30 inline-flex items-center gap-1.5"><i data-lucide="message-circle" class="w-3.5 h-3.5"></i> WhatsApp</button>
+            </div>
+          </div>
+
+          <!-- Live Chat Box -->
+          <div class="ro-glass rounded-2xl overflow-hidden flex flex-col" style="height: calc(100vh - 270px); min-height: 360px;">
+            <div id="chatThread" class="flex-1 overflow-y-auto p-4 sm:p-5 space-y-3.5">
+              ${state.messages.length ? '' : '<p class="text-center text-xs text-slate-400 py-6">No messages yet. Say hello below — the AutoWebix team replies here.</p>'}
+              ${state.messages.map(m => `
+                <div class="flex flex-col ${m.sender === 'client' ? 'items-end' : 'items-start'}">
+                  <div class="max-w-[85%] sm:max-w-[75%] rounded-2xl px-3.5 py-2.5 text-xs leading-relaxed space-y-2 ${m.sender === 'client' ? 'bg-gradient-to-br from-royal to-blue-600 text-white rounded-br-sm' : 'bg-white/[0.06] border border-white/10 text-slate-200 rounded-bl-sm'}">
+                    ${m.subject === 'Change request' ? `<span class="inline-flex items-center gap-1 px-2 py-0.5 rounded-full text-[9px] font-bold bg-amber-500/20 text-amber-300 border border-amber-400/40">CHANGE REQUEST${m.status ? ' · ' + esc(m.status) : ''}</span>` : ''}
+                    ${m.text ? `<p>${esc(m.text)}</p>` : ''}
+                    ${m.attachment ? `<a href="backend/api/attachment.php?message_id=${m.dbId}" target="_blank" rel="noopener" class="inline-flex items-center gap-1.5 px-2.5 py-1.5 rounded-lg text-[11px] font-semibold bg-black/25 border border-white/25 hover:bg-black/40"><i data-lucide="paperclip" class="w-3.5 h-3.5"></i>${esc(m.attachment.name)} <span class="opacity-70">· ${esc(m.attachment.size)}</span></a>` : ''}
+                  </div>
+                  <span class="text-[10px] text-slate-500 mt-1 px-1">${esc(m.name)} · ${esc(m.time)}</span>
+                </div>
+              `).join('')}
+            </div>
+
+            <div class="p-3 sm:p-4 border-t border-white/10 bg-[#070D1D]/90 space-y-2">
+              ${state.pendingAttachment ? `<div class="flex items-center gap-2 text-[11px] text-slate-200 bg-white/5 border border-sky-400/25 rounded-xl px-3 py-2"><i data-lucide="paperclip" class="w-3.5 h-3.5 text-skyGlow shrink-0"></i><span class="truncate font-semibold">${esc(state.pendingAttachment.name)}</span><span class="text-slate-400 shrink-0">${esc(state.pendingAttachment.size)}</span><button type="button" id="clearClientAttachBtn" class="ml-auto text-slate-300 hover:text-white shrink-0" aria-label="Remove attachment"><i data-lucide="x" class="w-4 h-4"></i></button></div>` : ''}
+              <form id="chatForm" class="flex items-end gap-2">
+                <input type="file" id="clientAttachImg" accept="image/*" class="hidden" />
+                <input type="file" id="clientAttachVid" accept="video/*" class="hidden" />
+                <input type="file" id="clientAttachFile" accept=".pdf,.doc,.docx,.xls,.xlsx,.ppt,.pptx,.txt,.csv,.zip" class="hidden" />
+                <div class="relative shrink-0">
+                  <button type="button" id="clientAttachBtn" class="aw-attach-btn" aria-haspopup="menu" aria-expanded="false" aria-label="Add attachment" title="Add attachment"><i data-lucide="plus" class="w-5 h-5"></i></button>
+                  <div id="clientAttachMenu" class="aw-attach-menu hidden" role="menu">
+                    <label for="clientAttachImg" class="aw-attach-item" role="menuitem"><i data-lucide="image" class="w-4 h-4"></i><span>Image</span></label>
+                    <label for="clientAttachVid" class="aw-attach-item" role="menuitem"><i data-lucide="video" class="w-4 h-4"></i><span>Video</span></label>
+                    <label for="clientAttachFile" class="aw-attach-item" role="menuitem"><i data-lucide="paperclip" class="w-4 h-4"></i><span>File</span></label>
+                  </div>
+                </div>
+                <textarea id="chatInput" rows="1" placeholder="Type a message..." class="ro-input aw-chat-textarea flex-1 min-w-0" autocomplete="off"></textarea>
+                <button type="submit" class="ro-btn px-4 py-2.5 rounded-xl text-xs font-bold text-white flex items-center gap-1.5 shrink-0" aria-label="Send message">
+                  <span class="hidden sm:inline">Send</span><i data-lucide="send" class="w-3.5 h-3.5"></i>
+                </button>
+              </form>
+            </div>
+          </div>
+        </div>
+      `;
+    }
+
+    // =========================================================================
+    // VIEW 4: SIMPLE CLIENT PROFILE & ACCOUNT
+    // =========================================================================
+    function renderProfileView() {
+      const c = state.client;
+      return `
+        <div class="fade-in max-w-3xl space-y-5">
+          <div class="ro-glass rounded-2xl p-5 flex flex-wrap items-center justify-between gap-4">
+            <div class="flex items-center gap-4">
+              <div class="w-16 h-16 rounded-2xl bg-gradient-to-br from-royal to-orbit flex items-center justify-center text-white font-bold text-xl overflow-hidden border border-white/15">
+                ${c.avatarDataUrl ? `<img src="${esc(c.avatarDataUrl)}" class="w-full h-full object-cover" alt="Profile photo"/>` : esc(getInitials(c.name))}
+              </div>
+              <div>
+                <h2 class="text-base font-bold text-white">${esc(c.name)}</h2>
+                <p class="text-xs text-skyGlow">${esc(c.company)}</p>
+                <p class="text-[11px] text-slate-400 mt-0.5">${esc(c.appVersion)}</p>
+              </div>
+            </div>
+          </div>
+
+          <div class="ro-glass rounded-2xl p-5 space-y-4">
+            <div class="flex items-center justify-between pb-3 border-b border-white/10">
+              <h3 class="text-sm font-bold text-white">Account &amp; Contact Details</h3>
+              <button type="button" id="saveClientProfBtn" class="ro-btn px-4 py-2 rounded-xl text-xs font-semibold text-white">Save Changes</button>
+            </div>
+            <div class="grid grid-cols-1 sm:grid-cols-2 gap-3.5">
+              <div><label class="ro-label">Full Name</label><input id="cpName" value="${esc(c.name)}" class="ro-input" /></div>
+              <div><label class="ro-label">Company / Business</label><input id="cpCompany" value="${esc(c.company)}" class="ro-input" /></div>
+              <div><label class="ro-label">Login Email</label><input id="cpEmail" type="email" value="${esc(c.email)}" disabled class="ro-input opacity-60" /><p class="text-[10px] text-slate-500 mt-1">Login email cannot be changed here. Your website enquiries are linked to this email.</p></div>
+              <div><label class="ro-label">Phone / WhatsApp</label><input id="cpPhone" type="tel" value="${esc(c.phone)}" class="ro-input" /></div>
+              <div class="sm:col-span-2"><label class="ro-label">City / Location</label><input id="cpCity" value="${esc(c.city)}" class="ro-input" /></div>
+            </div>
+          </div>
+
+          <div class="ro-glass rounded-2xl p-5 space-y-3.5">
+            <h3 class="text-sm font-bold text-white pb-2 border-b border-white/10">Change Password</h3>
+            <div class="grid grid-cols-1 sm:grid-cols-2 gap-3.5">
+              <div><label class="ro-label">Current Password</label><input id="cpCurPwd" type="password" placeholder="Enter current password" class="ro-input" /></div>
+              <div><label class="ro-label">New Password</label><input id="cpNewPwd" type="password" placeholder="Min 8 characters" class="ro-input" /></div>
+            </div>
+            <div class="flex justify-end">
+              <button type="button" id="saveClientPwdBtn" class="px-4 py-2 rounded-xl text-xs font-semibold text-skyGlow border border-sky-400/30 bg-sky-500/10 hover:bg-sky-500/20">Update Password</button>
+            </div>
+          </div>
+        </div>
+      `;
+    }
+
+    // =========================================================================
+    // MODAL: REQUEST A NEW CHANGE / REVISION
+    // =========================================================================
+    function openModal(title, html) {
+      document.getElementById('modalTitle').textContent = title;
+      document.getElementById('modalBody').innerHTML = html;
+      const m = document.getElementById('modalOverlay');
+      m.classList.remove('hidden'); m.classList.add('flex');
+      lucide.createIcons();
+    }
+    function closeModal() {
+      const m = document.getElementById('modalOverlay');
+      m.classList.add('hidden'); m.classList.remove('flex');
+    }
+    function openRequestChangeModal(preselectId) {
+      const pid = preselectId || state.selectedProjectId || state.projects[0].id;
+      openModal('Request a Project Change / Update', `
+        <form id="reqChangeForm" class="space-y-3.5">
+          <div>
+            <label class="ro-label">Select Project</label>
+            <select id="rcProjId" class="ro-input">
+              ${state.projects.map(p => `<option value="${p.id}" ${p.id === pid ? 'selected' : ''}>${p.id === 'PRJ-NEW' ? 'General request (no project yet)' : esc(p.name)}</option>`).join('')}
+            </select>
+          </div>
+          <div>
+            <label class="ro-label">Change Title</label>
+            <input id="rcTitle" required placeholder="e.g. Update homepage banner or add new payment option" class="ro-input" />
+          </div>
+          <div>
+            <label class="ro-label">Priority</label>
+            <select id="rcPriority" class="ro-input">
+              <option>Normal</option>
+              <option>Low</option>
+              <option>High</option>
+              <option>Urgent</option>
+            </select>
+          </div>
+          <div>
+            <label class="ro-label">Details / What Needs Changing</label>
+            <textarea id="rcDetails" rows="4" required placeholder="Describe clearly what you want updated or fixed..." class="ro-input"></textarea>
+          </div>
+          <div class="flex justify-end gap-2 pt-2">
+            <button type="button" id="rcCancel" class="px-4 py-2 rounded-xl text-xs font-semibold text-slate-300 bg-white/5 border border-white/10">Cancel</button>
+            <button type="submit" class="ro-btn px-4 py-2 rounded-xl text-xs font-bold text-white">Submit Request</button>
+          </div>
+        </form>
+      `);
+      document.getElementById('rcCancel').addEventListener('click', closeModal);
+      // Submission is handled by backend-bridge.js (real API call).
+    }
+
+    // =========================================================================
+    // MAIN RENDER & EVENT BINDING
+    // =========================================================================
+    const viewMeta = {
+      overview: ['Overview', 'Your total spend, active projects & direct contact with AutoWebix'],
+      projects: ['My Projects & Changes', 'Inspect each project, payment summary & every requested change'],
+      messages: ['Direct Messages', 'Stay in touch directly with the AutoWebix team'],
+      profile: ['My Profile', 'Manage your account details, phone & password']
+    };
+
+    let __awLastView = null, __awLastHtml = null;
+    function render() {
+      document.body.dataset.view = state.activeView;
+      const [t, s] = viewMeta[state.activeView] || viewMeta.overview;
+      const pt = document.getElementById('pageTitle'); if (pt.textContent !== t) pt.textContent = t;
+      const psub = document.getElementById('pageSub'); if (psub.textContent !== s) psub.textContent = s;
+      document.querySelectorAll('.ro-nav[data-view], .ro-tab-mob[data-view]').forEach(el => {
+        el.classList.toggle('active', el.dataset.view === state.activeView);
+      });
+
+      const mc = document.getElementById('mainContent');
+      let html;
+      if (state.activeView === 'overview') html = renderOverview();
+      else if (state.activeView === 'projects') html = renderProjectsView();
+      else if (state.activeView === 'messages') html = renderMessagesView();
+      else if (state.activeView === 'profile') html = renderProfileView();
+      else html = renderOverview();
+
+      const sameView = __awLastView === state.activeView;
+      /* Nothing visibly changed: skip the DOM swap entirely (zero flicker). */
+      if (sameView && html === __awLastHtml) { syncClientIdentity(); return; }
+
+      /* Lock scroll across the swap so the page never jumps. */
+      const scroller = document.getElementById('mainScroll');
+      const st = scroller ? scroller.scrollTop : 0;
+      const th = document.getElementById('chatThread');
+      const thSt = th ? th.scrollTop : 0;
+      const thNear = th ? (th.scrollHeight - th.scrollTop - th.clientHeight < 80) : true;
+
+      mc.classList.toggle('aw-silent', sameView);
+      mc.innerHTML = html;
+      if (scroller && st > 0) scroller.scrollTop = st;
+
+      syncClientIdentity();
+      lucide.createIcons();
+      const th2 = document.getElementById('chatThread');
+      if (th2) th2.scrollTop = thNear ? th2.scrollHeight : thSt;
+      bindViewEvents();
+      __awLastView = state.activeView;
+      __awLastHtml = html;
+    }
+
+    function bindViewEvents() {
+      document.querySelectorAll('[data-jump]').forEach(b => b.addEventListener('click', () => {
+        state.activeView = b.dataset.jump;
+        document.getElementById('mainScroll').scrollTop = 0;
+        render();
+      }));
+      document.querySelectorAll('[data-open-change]').forEach(b => b.addEventListener('click', () => openRequestChangeModal(b.dataset.openChange)));
+      document.querySelectorAll('[data-view-proj]').forEach(el => el.addEventListener('click', () => {
+        state.selectedProjectId = el.dataset.viewProj;
+        state.activeView = 'projects';
+        document.getElementById('mainScroll').scrollTop = 0;
+        render();
+      }));
+      document.querySelectorAll('[data-select-proj]').forEach(el => el.addEventListener('click', () => {
+        state.selectedProjectId = el.dataset.selectProj;
+        render();
+      }));
+      document.querySelectorAll('[data-pfilter]').forEach(b => b.addEventListener('click', () => {
+        state.projectFilter = b.dataset.pfilter;
+        render();
+      }));
+
+      function bindClientAttach(id, kind) {
+        const el = document.getElementById(id);
+        if (!el) return;
+        el.addEventListener('change', e => {
+          const f = e.target.files[0]; if (!f) return;
+          const sz = f.size > 1048576 ? (f.size / 1048576).toFixed(1) + ' MB' : Math.max(1, Math.round(f.size / 1024)) + ' KB';
+          const url = URL.createObjectURL(f);
+          state.pendingAttachment = { kind, name: f.name, size: sz, url };
+          state.pendingAttachmentFile = f;
+          render();
+        });
+      }
+      bindClientAttach('clientAttachImg', 'image');
+      bindClientAttach('clientAttachVid', 'video');
+      bindClientAttach('clientAttachFile', 'file');
+      /* Composer: attach dropdown + auto-growing textarea + Enter to send */
+      (function bindComposer() {
+        const btn = document.getElementById('clientAttachBtn');
+        const menu = document.getElementById('clientAttachMenu');
+        if (btn && menu) {
+          btn.addEventListener('click', e => {
+            e.stopPropagation();
+            const nowHidden = menu.classList.toggle('hidden');
+            btn.setAttribute('aria-expanded', nowHidden ? 'false' : 'true');
+          });
+          menu.querySelectorAll('label').forEach(l => l.addEventListener('click', () => { menu.classList.add('hidden'); btn.setAttribute('aria-expanded', 'false'); }));
+        }
+        if (!window.__awAttachDocBound) {
+          window.__awAttachDocBound = true;
+          document.addEventListener('click', e => {
+            ['adminAttachMenu', 'clientAttachMenu'].forEach(id => {
+              const m = document.getElementById(id);
+              if (m && !m.classList.contains('hidden') && !m.contains(e.target) && !e.target.closest('#adminAttachBtn,#clientAttachBtn')) m.classList.add('hidden');
+            });
+          });
+          document.addEventListener('keydown', e => {
+            if (e.key === 'Escape') ['adminAttachMenu', 'clientAttachMenu'].forEach(id => { const m = document.getElementById(id); if (m) m.classList.add('hidden'); });
+          });
+        }
+        const ta = document.getElementById('chatInput');
+        if (ta) {
+          const grow = () => { ta.style.height = 'auto'; ta.style.height = Math.min(ta.scrollHeight, 132) + 'px'; };
+          ta.addEventListener('input', grow);
+          ta.addEventListener('keydown', e => {
+            if (e.key === 'Enter' && !e.shiftKey) { e.preventDefault(); const f = document.getElementById('chatForm'); if (f) f.requestSubmit(); }
+          });
+          grow();
+        }
+      })();
+      const clrCAtt = document.getElementById('clearClientAttachBtn');
+      if (clrCAtt) clrCAtt.addEventListener('click', () => { state.pendingAttachment = null; state.pendingAttachmentFile = null; render(); });
+
+      const chatForm = document.getElementById('chatForm');
+      if (chatForm) {
+        const thread = document.getElementById('chatThread');
+        if (thread) thread.scrollTop = thread.scrollHeight;
+        chatForm.addEventListener('submit', e => {
+          e.preventDefault();
+          const inp = document.getElementById('chatInput');
+          const txt = inp.value.trim();
+          if (!txt && !state.pendingAttachment) return;
+          const now = new Date();
+          const tm = `Today, ${String(now.getHours()).padStart(2,'0')}:${String(now.getMinutes()).padStart(2,'0')}`;
+          state.messages.push({ id: 'M-' + Date.now(), sender: 'client', name: 'You', time: tm, text: txt, attachment: state.pendingAttachment });
+          state.pendingAttachment = null;
+          render();
+          showToast('Sent to AutoWebix team');
+        });
+      }
+      const copyWa = document.getElementById('copyWaBtn');
+      if (copyWa) copyWa.addEventListener('click', () => {
+        const num = state.agencyContact.whatsapp;
+        if (navigator.clipboard) navigator.clipboard.writeText(num).catch(() => {});
+        showToast(`WhatsApp: ${num} copied`);
+      });
+
+      const avUp = document.getElementById('cAvatarUp');
+      if (avUp) avUp.addEventListener('change', e => {
+        const f = e.target.files[0]; if (!f) return;
+        const r = new FileReader();
+        r.onload = ev => { state.client.avatarDataUrl = ev.target.result; render(); showToast('Profile photo updated'); };
+        r.readAsDataURL(f);
+      });
+      const saveProf = document.getElementById('saveClientProfBtn');
+      if (saveProf) saveProf.addEventListener('click', () => {
+        state.client.name = document.getElementById('cpName').value.trim() || state.client.name;
+        state.client.company = document.getElementById('cpCompany').value.trim();
+        state.client.email = document.getElementById('cpEmail').value.trim() || state.client.email;
+        state.client.phone = document.getElementById('cpPhone').value.trim();
+        state.client.city = document.getElementById('cpCity').value.trim();
+        render();
+        showToast('Profile updated');
+      });
+      const savePwd = document.getElementById('saveClientPwdBtn');
+      if (savePwd) savePwd.addEventListener('click', () => {
+        const cur = document.getElementById('cpCurPwd').value;
+        const nw = document.getElementById('cpNewPwd').value;
+        if (cur !== state.client.password) { showToast('Current password does not match'); return; }
+        if (nw.length < 8) { showToast('New password must be at least 8 characters'); return; }
+        state.client.password = nw;
+        render();
+        showToast('Password updated successfully');
+      });
+    }
+
+    // Global Controls
+    const sb = document.getElementById('sidebar'), bd = document.getElementById('sidebarBackdrop');
+    const openSb = () => { sb.classList.remove('-translate-x-full'); bd.classList.remove('hidden'); };
+    const closeSb = () => { sb.classList.add('-translate-x-full'); bd.classList.add('hidden'); };
+    document.getElementById('openSidebarBtn').addEventListener('click', openSb);
+    document.getElementById('closeSidebarBtn').addEventListener('click', closeSb);
+    bd.addEventListener('click', closeSb);
+    document.querySelectorAll('.ro-nav[data-view], .ro-tab-mob[data-view]').forEach(b => b.addEventListener('click', () => {
+      state.activeView = b.dataset.view;
+      closeSb();
+      document.getElementById('mainScroll').scrollTop = 0;
+      render();
+    }));
+    document.getElementById('topRequestChangeBtn').addEventListener('click', () => openRequestChangeModal());
+    document.getElementById('topChatBtn').addEventListener('click', () => { state.activeView = 'messages'; document.getElementById('mainScroll').scrollTop = 0; render(); });
+    document.getElementById('modalCloseBtn').addEventListener('click', closeModal);
+    document.getElementById('modalOverlay').addEventListener('click', e => { if (e.target.id === 'modalOverlay') closeModal(); });
+
+    // Sign Out (Uses main website login.html / sign-up.html flow)
+    document.getElementById('signOutBtn').addEventListener('click', () => {
+      closeSb();
+      showToast('Signing out...'); try{sessionStorage.removeItem('ro_client_auth');}catch(e){} setTimeout(() => { window.location.href = '/login'; }, 400);
+    });
+
+    render();
+  </script>
+<script src="assets/js/backend-bridge.js"></script>
+<script>RSLoadClient();</script>
+<!-- AW-PWA script (workstream F) --><script src="/assets/js/pwa.js" defer></script><!-- /AW-PWA script -->
+<!-- AW-PUSH script --><script src="/assets/js/push.js" defer></script><!-- /AW-PUSH script -->
+</body>
+</html>

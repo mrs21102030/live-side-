@@ -1,0 +1,2694 @@
+/* ==========================================================================
+   AutoWebix — Master 100% Responsive Engine (All Breakpoints: 320px -> 4K)
+   Loaded LAST after bootstrap.min.css, module-css/*, style.css & responsive.css
+   ========================================================================== */
+
+/* 0. Global Horizontal-Overflow Prevention (Preserves position: sticky on desktop!) */
+html,
+body,
+.page-wrapper {
+  max-width: 100% !important;
+  overflow-x: clip !important;
+}
+
+section,
+footer,
+header {
+  max-width: 100% !important;
+}
+
+/* Clip oversized decorative blur orbs/shapes inside every section so NOTHING bleeds horizontally */
+section:not(.services-details):not(.ro-cat-overview):not(.blog-details):not(.portfolio-details):not(.contact-one),
+.site-footer-two {
+  overflow-x: clip !important;
+}
+
+/* ==========================================================================
+   LAPTOP / COMPACT DESKTOP (<= 1360px)
+   ========================================================================== */
+@media (max-width: 1360px) {
+  .main-menu-two__top-inner,
+  .main-menu-two__wrapper-inner,
+  .stricky-header .main-menu-two__wrapper-inner {
+    padding-left: 18px !important;
+    padding-right: 18px !important;
+    gap: 12px !important;
+  }
+  .main-menu .main-menu__list > li + li {
+    margin-left: 22px !important;
+  }
+  .main-menu-two__top-text {
+    max-width: 380px;
+  }
+}
+
+/* ==========================================================================
+   TABLET & SMALL LAPTOP (<= 1199px)
+   ========================================================================== */
+@media (max-width: 1199px) {
+  .main-menu-two__top {
+    display: none !important;
+  }
+  .main-menu-two__wrapper-inner,
+  .stricky-header .main-menu-two__wrapper-inner {
+    padding: 12px 18px !important;
+    gap: 12px !important;
+  }
+  .main-menu-two__logo img {
+    max-height: 32px !important;
+    width: auto !important;
+  }
+  .main-menu-two__main-menu-box {
+    order: 3 !important;
+    flex: 0 0 auto !important;
+    justify-content: flex-end !important;
+  }
+  .main-menu-two__right {
+    display: flex !important;
+    order: 2 !important;
+    margin-left: auto !important;
+    padding: 0 !important;
+    gap: 10px !important;
+  }
+  .main-menu-two__login-box,
+  .main-menu-two__btn-box,
+  .main-menu-two__nav-sidebar-icon {
+    display: none !important;
+  }
+  .main-menu-two__search-box {
+    display: inline-flex !important;
+  }
+  .main-menu-two__search-box .main-menu-two__search {
+    width: 38px !important;
+    height: 38px !important;
+    font-size: 15px !important;
+  }
+  .mobile-nav__toggler {
+    font-size: 22px !important;
+    color: #FFFFFF !important;
+    width: 38px;
+    height: 38px;
+    display: inline-flex !important;
+    align-items: center;
+    justify-content: center;
+    border-radius: 10px;
+    border: 1px solid rgba(56, 189, 248, 0.30);
+    background: rgba(14, 190, 246, 0.08);
+  }
+  .main-slider-two__shield-check-icon {
+    display: none !important;
+  }
+  .services-two__hover-img {
+    display: none !important;
+  }
+  .contact-two__bg {
+    display: none !important;
+  }
+  .contact-two__left {
+    margin-left: 0 !important;
+  }
+}
+
+/* ==========================================================================
+   TABLET PORTRAIT (<= 991px)
+   ========================================================================== */
+@media (max-width: 991px) {
+  /* Disable sticky on stacked tablet/mobile views */
+  .services-details__left,
+  .ro-cat-overview .ro-cat-visual,
+  .ro-bd-sidebar,
+  .portfolio-details__right,
+  .about-two__left,
+  .about-four__left,
+  .contact-one__right,
+  .contact-two__left {
+    position: static !important;
+    top: auto !important;
+  }
+
+  /* Kill oversized fixed-px decorative shapes on tablet/mobile */
+  [class*="__shape-"] {
+    max-width: 100vw !important;
+  }
+  .site-footer-two__shape-2,
+  .site-footer__shape-4,
+  .process-one__shape-1 {
+    left: 0 !important;
+    max-width: 100% !important;
+  }
+  .process-one__process-list li:nth-child(1),
+  .process-one__process-list li:nth-child(2),
+  .process-one__process-list li:nth-child(3),
+  .process-one__process-list li:nth-child(4) {
+    margin-left: 0 !important;
+    margin-right: 0 !important;
+    width: 100% !important;
+  }
+
+  /* Hero Section Tablet */
+  .main-slider-two .container {
+    padding-top: 140px !important;
+    padding-bottom: 185px !important;
+  }
+  .main-slider-two__title {
+    font-size: 40px !important;
+    line-height: 1.24 !important;
+  }
+  .main-slider-two__text {
+    font-size: 16px !important;
+    line-height: 1.65 !important;
+  }
+
+  /* Trustpilot + Partner Logo Bar stacks cleanly */
+  .brand-two__inner {
+    flex-direction: column !important;
+    align-items: flex-start !important;
+    gap: 14px !important;
+    padding: 14px 20px !important;
+  }
+  .brand-two__left:before {
+    display: none !important;
+  }
+  .brand-two__right {
+    width: 100% !important;
+  }
+
+  /* About Section */
+  .about-two__left {
+    margin-bottom: 42px !important;
+  }
+  .about-two__img-box {
+    max-width: 520px;
+    margin: 0 auto;
+  }
+
+  /* Services Two Row -> Vertical Clean Cards */
+  .services-two__top {
+    flex-direction: column !important;
+    align-items: flex-start !important;
+    gap: 20px !important;
+  }
+  .services-two__round-text-box {
+    display: none !important;
+  }
+  .services-two__single {
+    flex-direction: column !important;
+    align-items: flex-start !important;
+    gap: 18px !important;
+    padding: 26px 22px !important;
+  }
+  .services-two__left,
+  .services-two__right,
+  .services-two__list-box {
+    width: 100% !important;
+    flex-wrap: wrap !important;
+  }
+
+  /* Portfolio Two Expandable Horizontal Strips -> Clean Stacked Cards on Tablet/Mobile! */
+  .portfolio-two__box {
+    display: flex !important;
+    flex-direction: column !important;
+    gap: 18px !important;
+  }
+  .portfolio-two__box li,
+  .portfolio-two__box li.active {
+    width: 100% !important;
+    min-width: 100% !important;
+    flex: 1 1 100% !important;
+    height: 300px !important;
+    min-height: 300px !important;
+  }
+  .portfolio-two__box li .portfolio-two__title {
+    display: none !important;
+  }
+  .portfolio-two__box li .portfolio-two__content-box {
+    opacity: 1 !important;
+    visibility: visible !important;
+    transform: none !important;
+    padding: 22px !important;
+  }
+
+  /* Why Choose Section */
+  .why-choose-one__left {
+    margin-bottom: 36px !important;
+  }
+  .why-choose-one__right {
+    margin-left: 0 !important;
+  }
+
+  /* Pricing Section */
+  .pricing-two__inner .row > [class*="col-"] {
+    margin-bottom: 24px !important;
+  }
+
+  /* Contact Section */
+  .contact-two {
+    padding: 80px 0 !important;
+  }
+  .contact-two__left {
+    margin-bottom: 36px !important;
+  }
+  .contact-two__contact-list {
+    max-width: 100% !important;
+  }
+  .contact-one__right {
+    margin-bottom: 32px !important;
+  }
+
+  /* CEO & Team Cards */
+  .ro-ceo-card {
+    grid-template-columns: 1fr !important;
+    gap: 24px !important;
+    padding: 24px !important;
+  }
+  .ro-ceo-card__media {
+    height: 300px !important;
+  }
+
+  /* Main Service Category Pages */
+  .ro-cat-visual img {
+    height: 320px !important;
+  }
+  .ro-subservice-card {
+    grid-template-columns: 1fr !important;
+  }
+  .ro-subservice-card__img {
+    height: 200px !important;
+    min-height: 200px !important;
+  }
+
+  /* Footer Columns */
+  .site-footer-two__about {
+    margin-bottom: 36px !important;
+  }
+  .footer-widget-two__quick-links,
+  .footer-widget-two__support,
+  .footer-widget-two__services {
+    margin-left: 0 !important;
+    margin-top: 24px !important;
+  }
+}
+
+/* ==========================================================================
+   MOBILE PHONES (<= 767px)
+   ========================================================================== */
+@media (max-width: 767px) {
+  .container {
+    padding-left: 16px !important;
+    padding-right: 16px !important;
+  }
+
+  /* Hero Mobile */
+  .main-slider-two .container {
+    padding-top: 118px !important;
+    padding-bottom: 195px !important;
+  }
+  .main-slider-two__sub-title-box {
+    padding: 5px 14px !important;
+    margin-bottom: 14px !important;
+  }
+  .main-slider-two__sub-title {
+    font-size: 12.5px !important;
+  }
+  .main-slider-two__title {
+    font-size: 29px !important;
+    line-height: 1.24 !important;
+  }
+  .main-slider-two__text {
+    font-size: 14.5px !important;
+    line-height: 1.6 !important;
+    margin-bottom: 24px !important;
+  }
+  .main-slider-two__btns-box {
+    gap: 12px !important;
+  }
+  .main-slider-two__btns-box .thm-btn {
+    padding: 13px 20px !important;
+    font-size: 14px !important;
+  }
+  .main-slider-two__nav {
+    display: none !important;
+  }
+
+  /* Section Spacing & Headings Mobile */
+  .about-two,
+  .counter-two,
+  .services-two,
+  .why-choose-one,
+  .process-two,
+  .portfolio-two,
+  .pricing-two,
+  .testimonial-two,
+  .blog-two,
+  .ro-home-team,
+  .ro-team-page-sec,
+  .ro-blog-grid-sec,
+  .ro-bd-sec,
+  .ro-cat-overview,
+  .ro-cat-subservices,
+  .ro-service-videos {
+    padding-top: 64px !important;
+    padding-bottom: 64px !important;
+  }
+
+  .section-title {
+    margin-bottom: 34px !important;
+  }
+  .section-title__title,
+  .section-title-two__title {
+    font-size: 26px !important;
+    line-height: 1.3 !important;
+    margin-top: 14px !important;
+  }
+
+  /* Page Header Banner Mobile */
+  .page-header {
+    padding-top: 120px !important;
+    padding-bottom: 64px !important;
+  }
+  .page-header__inner h2 {
+    font-size: 28px !important;
+    line-height: 1.25 !important;
+  }
+
+  /* About Overlapping Secondary Image Mobile Fix */
+  .about-two__img-2 {
+    position: relative !important;
+    right: auto !important;
+    bottom: auto !important;
+    margin-top: 16px !important;
+    width: 100% !important;
+  }
+  .about-two__img-2 img {
+    width: 100% !important;
+    height: auto !important;
+  }
+  .about-two__points-box {
+    flex-direction: column !important;
+    gap: 12px !important;
+  }
+  .about-two__btn-and-call-box {
+    flex-direction: column !important;
+    align-items: flex-start !important;
+    gap: 18px !important;
+  }
+
+  /* Pricing Tabs & Cards Mobile */
+  .pricing-two__main-tab-box .tab-buttons {
+    flex-wrap: wrap !important;
+    justify-content: center !important;
+    gap: 6px !important;
+    padding: 6px !important;
+    border-radius: 16px !important;
+  }
+  .pricing-two__main-tab-box .tab-buttons .tab-btn span {
+    padding: 8px 16px !important;
+    font-size: 13px !important;
+  }
+  .pricing-two__single {
+    padding: 28px 22px !important;
+  }
+
+  /* Contact Sliding Text & Contact Cards Mobile */
+  .contact-two__sliding-text-title {
+    font-size: 72px !important;
+    line-height: 90px !important;
+  }
+  .contact-two__right,
+  .contact-one__left {
+    padding: 24px 18px !important;
+  }
+  .contact-two__contact-list li .content p {
+    font-size: 16px !important;
+    line-height: 1.45 !important;
+    word-break: break-word;
+  }
+
+  /* Video CTA Mobile */
+  .ro-video-cta {
+    padding: 72px 0 !important;
+  }
+  .ro-video-cta__title {
+    font-size: 28px !important;
+  }
+  .ro-video-cta__text {
+    font-size: 15px !important;
+  }
+  .ro-video-cta__btns,
+  .ro-404-btns,
+  .ro-cat-actions,
+  .ro-ceo-actions {
+    flex-direction: column !important;
+    align-items: stretch !important;
+    width: 100% !important;
+  }
+  .ro-video-cta__btns a,
+  .ro-404-btns a,
+  .ro-cat-actions a,
+  .ro-ceo-actions a {
+    justify-content: center !important;
+    width: 100% !important;
+  }
+
+  /* Newsletter Mobile */
+  .newsletter-two__inner,
+  .newsletter-one__inner {
+    padding: 32px 20px !important;
+  }
+  .newsletter-two__title,
+  .newsletter-one__title {
+    font-size: 24px !important;
+    line-height: 1.3 !important;
+  }
+  .newsletter-two__form-inner,
+  .newsletter-one__form-inner {
+    flex-direction: column !important;
+    gap: 12px !important;
+  }
+  .newsletter-two__form-inner button,
+  .newsletter-one__form-inner button {
+    position: static !important;
+    width: 100% !important;
+    margin-top: 10px !important;
+  }
+
+  /* 404 & Coming Soon Mobile */
+  .ro-coming-soon {
+    padding-top: 115px !important;
+    padding-bottom: 64px !important;
+  }
+  .ro-cs-card {
+    padding: 32px 18px !important;
+  }
+  .ro-cs-timer {
+    grid-template-columns: repeat(2, 1fr) !important;
+    gap: 12px !important;
+  }
+  .ro-404-sec {
+    padding-top: 115px !important;
+    padding-bottom: 68px !important;
+  }
+  .ro-3d-stage {
+    width: 270px !important;
+    height: 270px !important;
+  }
+  .ro-bot-bubble {
+    right: auto !important;
+    left: 50% !important;
+    transform: translateX(-50%) !important;
+    font-size: 12px !important;
+    padding: 6px 13px !important;
+  }
+  .ro-bot-qmark {
+    left: 12px !important;
+  }
+
+  /* Blog Details Mobile */
+  .ro-article__h1 {
+    font-size: 26px !important;
+  }
+  .ro-article__lead {
+    font-size: 15.5px !important;
+  }
+  .ro-author-box {
+    flex-direction: column !important;
+    text-align: center !important;
+  }
+
+  /* Footer Mobile */
+  .site-footer-two__top {
+    padding-top: 64px !important;
+    padding-bottom: 48px !important;
+  }
+  .site-footer-two__bottom-inner {
+    flex-direction: column !important;
+    text-align: center !important;
+    gap: 14px !important;
+  }
+  .site-footer-two__social-box {
+    justify-content: center !important;
+  }
+}
+
+/* ==========================================================================
+   SMALL PHONES (<= 480px — iPhone SE / 360px Android)
+   ========================================================================== */
+@media (max-width: 480px) {
+  .main-menu-two__logo img {
+    max-height: 26px !important;
+  }
+  .main-slider-two__title {
+    font-size: 25px !important;
+  }
+  .section-title__title,
+  .section-title-two__title {
+    font-size: 23px !important;
+  }
+  .ro-cs-box strong {
+    font-size: 28px !important;
+  }
+  .ro-ceo-card__media {
+    height: 240px !important;
+  }
+  .ro-ceo-card__name {
+    font-size: 22px !important;
+  }
+  .ro-google-card {
+    padding: 22px 18px !important;
+  }
+  .ro-port-filter-btn {
+    padding: 8px 14px !important;
+    font-size: 12.5px !important;
+  }
+}
+
+
+/* ==========================================================================
+   CRITICAL MOBILE & TABLET ZERO-OVERFLOW OVERRIDES (Fixes ALL module-css Culprits!)
+   ========================================================================== */
+
+/* 1. Desktop nav list MUST stay hidden on <= 1199px; mobile drawer list MUST be vertical! */
+@media (max-width: 1199px) {
+  .main-menu .main-menu__list,
+  .stricky-header .main-menu__list {
+    display: none !important;
+  }
+  .mobile-nav__container .main-menu__list {
+    display: block !important;
+  }
+  .mobile-nav__container .main-menu__list > li {
+    display: block !important;
+    margin-left: 0 !important;
+  }
+  .mobile-nav__container .main-menu__list > li > a {
+    white-space: normal !important;
+  }
+  .mobile-nav__content {
+    max-width: 310px !important;
+    width: 86vw !important;
+    padding: 24px 20px !important;
+  }
+}
+
+/* 2. Reset ALL huge positive/negative desktop margins & paddings from module-css on <= 1199px */
+@media (max-width: 1199px) {
+  .about-one__left .section-title__title,
+  .about-two__right .section-title__title,
+  .about-four__right .section-title__title,
+  .why-choose-one__left .section-title__title,
+  .services-four__right .section-title__title,
+  .team-two__left .section-title__title {
+    margin-right: 0 !important;
+    margin-left: 0 !important;
+  }
+
+  .about-one__right,
+  .about-two__left,
+  .about-four__left,
+  .blog-details__left,
+  .contact-two__left,
+  .faq-one__img-box,
+  .services-four__left,
+  .skill-one__left,
+  .team-two__right,
+  .team-details__left,
+  .why-choose-one__right,
+  .why-choose-three__img,
+  .testimonial-two__client-info {
+    margin-left: 0 !important;
+    margin-right: 0 !important;
+  }
+
+  .footer-widget-two__support,
+  .footer-widget-two__services,
+  .footer-widget-two__quick-links {
+    padding-left: 0 !important;
+    padding-right: 0 !important;
+    margin-left: 0 !important;
+  }
+
+  .blog-two__content-two,
+  .blog-list__content,
+  .blog-list__single-2 .blog-list__content,
+  .blog-details__single-content {
+    padding-left: 0 !important;
+    padding-right: 0 !important;
+  }
+}
+
+/* 3. Clean Mobile Layout Fixes (<= 767px) for Every Home & Inner Section */
+@media (max-width: 767px) {
+  /* Force every section to clip decorative overflow on mobile */
+  section,
+  footer,
+  .page-wrapper {
+    overflow-x: clip !important;
+  }
+
+  /* Newsletter email input: remove desktop 200px right padding so user can type cleanly! */
+  .newsletter-two__input input[type="email"],
+  .newsletter-one__input input[type="email"] {
+    padding-left: 16px !important;
+    padding-right: 16px !important;
+  }
+  .newsletter-two__form-box,
+  .newsletter-one__form-box {
+    max-width: 100% !important;
+    width: 100% !important;
+  }
+
+  /* Home Blog Two right-side horizontal cards -> clean vertical cards on mobile! */
+  .blog-two__single-two {
+    flex-direction: column !important;
+    align-items: flex-start !important;
+    gap: 16px !important;
+    padding: 18px !important;
+  }
+  .blog-two__img-two {
+    width: 100% !important;
+    max-width: 100% !important;
+  }
+  .blog-two__img-two img {
+    width: 100% !important;
+    height: 200px !important;
+    object-fit: cover !important;
+    border-radius: 14px !important;
+  }
+  .blog-two__content-two {
+    width: 100% !important;
+    padding: 0 !important;
+  }
+  .blog-two__title,
+  .blog-two__title-two {
+    font-size: 19px !important;
+    line-height: 1.38 !important;
+  }
+
+  /* Home Counter Two: Crisp 2-column grid on mobile */
+  .counter-two__list {
+    display: grid !important;
+    grid-template-columns: repeat(2, 1fr) !important;
+    gap: 16px !important;
+  }
+  .counter-two__single {
+    width: 100% !important;
+    margin: 0 !important;
+    padding: 20px 14px !important;
+  }
+  .counter-two__count-box h3 {
+    font-size: 32px !important;
+  }
+
+  /* Sliding Text Marquee: Scaled cleanly for mobile */
+  .sliding-text-three__title {
+    font-size: 32px !important;
+    line-height: 1.2 !important;
+  }
+
+  /* Process Two arrows hidden on stacked mobile */
+  .process-two__arrow-1,
+  .process-two__arrow-2,
+  .process-two__shape-1,
+  .process-two__shape-2 {
+    display: none !important;
+  }
+
+  /* About Two & Four: Clean full-width images with zero negative overlap */
+  .about-two__img-1 img,
+  .about-four__img-1 img,
+  .why-choose-one__img img {
+    width: 100% !important;
+    height: auto !important;
+    border-radius: 18px !important;
+  }
+  .about-two__shape-1,
+  .about-two__shape-2,
+  .about-two__shape-3,
+  .why-choose-one__shape-1,
+  .why-choose-one__shape-2,
+  .why-choose-one__shape-3 {
+    display: none !important;
+  }
+
+  /* Services Two cards: Clean vertical stack on mobile */
+  .services-two__title {
+    font-size: 21px !important;
+    line-height: 1.35 !important;
+  }
+  .services-two__list-box {
+    flex-direction: column !important;
+    gap: 10px !important;
+  }
+
+  /* Portfolio Two cards: Crisp readable overlay cards on mobile */
+  .portfolio-two__box li,
+  .portfolio-two__box li.active {
+    height: 260px !important;
+    min-height: 260px !important;
+    border-radius: 18px !important;
+  }
+  .portfolio-two__title-2 {
+    font-size: 19px !important;
+    line-height: 1.35 !important;
+  }
+
+  /* Footer: Clean stacked mobile layout */
+  .site-footer-two__about {
+    padding: 26px 20px !important;
+  }
+  .site-footer-two__contact-info,
+  .site-footer-two__contact-info a {
+    font-size: 14px !important;
+    word-break: break-word;
+  }
+}
+
+/* 4. Extra-Small Phones (<= 400px) */
+@media (max-width: 400px) {
+  .counter-two__list {
+    grid-template-columns: 1fr !important;
+  }
+  .main-slider-two__title {
+    font-size: 24px !important;
+  }
+  .main-slider-two__btns-box {
+    flex-direction: column !important;
+    align-items: stretch !important;
+  }
+  .main-slider-two__btns-box .thm-btn,
+  .main-slider-two__btn-box-2,
+  .main-slider-two__btn-box-2 .thm-btn {
+    width: 100% !important;
+    justify-content: center !important;
+  }
+}
+
+
+/* ==========================================================================
+   AutoWebix — Native-App-Grade Compact Mobile Redesign (<= 991px / <= 767px)
+   Desktop (>= 992px) is 100% UNTOUCHED!
+   ========================================================================== */
+
+/* Hide desktop custom cursor ring/dot & intrusive vertical GO BACK TOP text on touch/mobile */
+@media (max-width: 1024px) {
+  .custom-cursor__cursor,
+  .custom-cursor__cursor-two {
+    display: none !important;
+  }
+  .scroll-to-top {
+    width: 40px !important;
+    height: 40px !important;
+    right: 19px !important;
+    bottom: 78px !important;
+    border-radius: 50% !important;
+    padding: 0 !important;
+    display: flex !important;
+    align-items: center !important;
+    justify-content: center !important;
+    background: linear-gradient(135deg, #0450F5, #0EBEF6) !important;
+    box-shadow: 0 6px 18px rgba(4, 80, 245, 0.45) !important;
+    transform: none !important;
+  }
+  .scroll-to-top__text,
+  .scroll-to-top__wrapper {
+    display: none !important;
+  }
+  .scroll-to-top::after {
+    content: "↑";
+    color: #FFFFFF;
+    font-size: 18px;
+    font-weight: 800;
+    line-height: 1;
+  }
+}
+
+@media (max-width: 767px) {
+  /* 1. Tighter, App-Like Vertical Rhythm across ALL sections (cuts endless scroll by 50%!) */
+  .about-two,
+  .counter-two,
+  .services-two,
+  .why-choose-one,
+  .process-two,
+  .portfolio-two,
+  .pricing-two,
+  .contact-two,
+  .testimonial-two,
+  .blog-two,
+  .ro-home-team,
+  .ro-team-page-sec,
+  .ro-blog-grid-sec,
+  .ro-bd-sec,
+  .ro-cat-overview,
+  .ro-cat-subservices,
+  .ro-service-videos {
+    padding-top: 46px !important;
+    padding-bottom: 46px !important;
+  }
+
+  .section-title {
+    margin-bottom: 24px !important;
+  }
+  .section-title__title,
+  .section-title-two__title {
+    font-size: 24px !important;
+    line-height: 1.28 !important;
+    margin-top: 10px !important;
+  }
+
+  /* 2. Hero Section: Zero Overlap, Compact Side-by-Side Buttons, Clean Trustpilot Bar */
+  .main-slider-two .container {
+    padding-top: 104px !important;
+    padding-bottom: 155px !important;
+  }
+  .main-slider-two__title {
+    font-size: 27px !important;
+    line-height: 1.22 !important;
+    margin-bottom: 10px !important;
+  }
+  .main-slider-two__text {
+    font-size: 13.5px !important;
+    line-height: 1.55 !important;
+    margin-top: 10px !important;
+    margin-bottom: 20px !important;
+  }
+  .main-slider-two__btns-box {
+    display: grid !important;
+    grid-template-columns: 1fr 1fr !important;
+    gap: 10px !important;
+    width: 100% !important;
+  }
+  .main-slider-two__btn-box-1,
+  .main-slider-two__btn-box-2 {
+    width: 100% !important;
+  }
+  .main-slider-two__btns-box .thm-btn {
+    width: 100% !important;
+    justify-content: center !important;
+    padding: 12px 10px !important;
+    font-size: 13px !important;
+    gap: 6px !important;
+  }
+
+  /* Compact Trustpilot + Partner Logo Bar (Zero overlap with buttons!) */
+  .brand-two {
+    background: rgba(5, 9, 20, 0.88) !important;
+    backdrop-filter: blur(10px);
+  }
+  .brand-two__inner {
+    padding: 12px 16px !important;
+    gap: 10px !important;
+  }
+  .main-slider__trustpilot-box {
+    display: flex !important;
+    align-items: center !important;
+    gap: 10px !important;
+  }
+  .main-slider__trustpilot-img-list {
+    display: none !important;
+  }
+  .ro-logo-item img {
+    height: 20px !important;
+  }
+  .ro-logo-track {
+    gap: 28px !important;
+  }
+
+  /* 3. About Section: Compact Single Image + 2x2 Checklist + Compact Experience Row */
+  .about-two__left {
+    margin-bottom: 24px !important;
+  }
+  .about-two__img-1 img {
+    max-height: 240px !important;
+    object-fit: cover !important;
+  }
+  .about-two__img-2 {
+    display: none !important;
+  }
+  .about-two__client-box {
+    position: relative !important;
+    margin-top: 12px !important;
+    padding: 12px 16px !important;
+    display: flex !important;
+    align-items: center !important;
+    justify-content: space-between !important;
+  }
+  .about-two__points-box {
+    display: grid !important;
+    grid-template-columns: 1fr 1fr !important;
+    gap: 10px !important;
+    margin: 18px 0 !important;
+  }
+  .about-two__points li {
+    font-size: 12.5px !important;
+    line-height: 1.4 !important;
+  }
+  .about-two__btn-and-call-box {
+    display: flex !important;
+    flex-direction: row !important;
+    flex-wrap: wrap !important;
+    align-items: center !important;
+    justify-content: space-between !important;
+    gap: 12px !important;
+    margin-top: 18px !important;
+  }
+  .about-two__experience-box {
+    margin-bottom: 12px !important;
+  }
+  .about-two__experience-count h3 {
+    font-size: 32px !important;
+  }
+
+  /* 4. Counter Section ("Ginti Wala"): Crisp Compact 2x2 Grid (NOT a tall 1-col stack!) */
+  .counter-two .row,
+  .counter-two__list {
+    display: grid !important;
+    grid-template-columns: repeat(2, 1fr) !important;
+    gap: 12px !important;
+    margin: 0 !important;
+  }
+  .counter-two .row > [class*="col-"],
+  .counter-two__list > li {
+    width: 100% !important;
+    max-width: 100% !important;
+    padding: 0 !important;
+    margin: 0 !important;
+  }
+  .counter-two__single {
+    display: flex !important;
+    flex-direction: column !important;
+    align-items: center !important;
+    text-align: center !important;
+    gap: 8px !important;
+    padding: 18px 12px !important;
+    border-radius: 16px !important;
+    background: rgba(11, 19, 40, 0.85) !important;
+    border: 1px solid rgba(56, 189, 248, 0.22) !important;
+    height: 100% !important;
+  }
+  .counter-two__icon {
+    width: 42px !important;
+    height: 42px !important;
+    font-size: 18px !important;
+    margin: 0 !important;
+  }
+  .counter-two__count-box {
+    justify-content: center !important;
+  }
+  .counter-two__count-box h3,
+  .counter-two__count-box span {
+    font-size: 26px !important;
+    line-height: 1.1 !important;
+  }
+  .counter-two__text {
+    font-size: 12px !important;
+    line-height: 1.35 !important;
+    margin: 0 !important;
+  }
+
+  /* 5. Our Services Section: Compact Glass Cards with 2-Column Features (60% Shorter!) */
+  .services-two__list {
+    display: flex !important;
+    flex-direction: column !important;
+    gap: 14px !important;
+  }
+  .services-two__single {
+    padding: 18px 16px !important;
+    border-radius: 16px !important;
+    background: #0B1328 !important;
+    border: 1px solid rgba(56, 189, 248, 0.18) !important;
+    gap: 12px !important;
+  }
+  .services-two__left {
+    display: flex !important;
+    align-items: center !important;
+    gap: 12px !important;
+  }
+  .services-two__count {
+    width: 34px !important;
+    height: 34px !important;
+    font-size: 13px !important;
+    flex-shrink: 0 !important;
+  }
+  .services-two__title {
+    font-size: 17px !important;
+    line-height: 1.3 !important;
+    margin: 0 !important;
+  }
+  .services-two__title br {
+    display: none !important;
+  }
+  .services-two__list-box {
+    display: grid !important;
+    grid-template-columns: repeat(2, 1fr) !important;
+    gap: 6px 12px !important;
+    width: 100% !important;
+    margin: 0 !important;
+  }
+  .services-two__list-box ul {
+    display: contents !important;
+  }
+  .services-two__list-box li {
+    font-size: 12.5px !important;
+    line-height: 1.4 !important;
+    margin: 0 !important;
+  }
+  .services-two__arrow {
+    display: none !important;
+  }
+
+  /* 6 & 7 replaced cleanly in V2 Polish block below */
+
+  /* 8. Team Grid on Home & Team Page: Compact 2-Column Mobile Grid! */
+  .ro-team-grid,
+  .ro-team-page-sec .row {
+    --bs-gutter-x: 12px !important;
+    --bs-gutter-y: 12px !important;
+  }
+  .ro-team-grid > [class*="col-"],
+  .ro-team-page-sec .row > [class*="col-"] {
+    width: 50% !important;
+    flex: 0 0 50% !important;
+  }
+  .ro-member-card__img,
+  .ro-clean-team-card__img {
+    height: 155px !important;
+  }
+  .ro-member-card__body,
+  .ro-clean-team-card__body {
+    padding: 12px 10px 14px !important;
+  }
+  .ro-member-card__name,
+  .ro-clean-team-card__name {
+    font-size: 14px !important;
+  }
+  .ro-member-card__role,
+  .ro-clean-team-card__spec {
+    font-size: 11.5px !important;
+    margin-bottom: 8px !important;
+  }
+  .ro-clean-team-card__desc {
+    display: none !important;
+  }
+  .ro-exp-badge-btn {
+    padding: 5px 10px !important;
+    font-size: 11px !important;
+  }
+  .ro-exp-pill {
+    display: none !important;
+  }
+
+  /* 9. Footer Link Columns: Compact 2-Column Grid on Mobile */
+  .site-footer-two__top .row {
+    display: flex !important;
+    flex-wrap: wrap !important;
+  }
+  .site-footer-two__top .col-xl-2,
+  .site-footer-two__top .col-xl-3 {
+    width: 50% !important;
+    flex: 0 0 50% !important;
+  }
+  .footer-widget-two__title {
+    font-size: 16px !important;
+    margin-bottom: 12px !important;
+  }
+  .footer-widget-two__quick-links-list li a {
+    font-size: 13px !important;
+  }
+}
+
+/* === AUTOWEBIX MOBILE POLISH V2 (7 SCREENSHOT FIXES + SITEWIDE) === */
+/* Desktop (>= 992px): hide mobile-only portfolio slider completely */
+@media (min-width: 992px) {
+  .ro-mob-portfolio-slider {
+    display: none !important;
+  }
+}
+
+/* Tablet & Mobile (<= 991px): 1-Card-at-a-Time Portfolio Carousel (Image 3 Fix) */
+@media (max-width: 991px) {
+  .portfolio-two__carousel {
+    display: none !important;
+  }
+  .ro-mob-portfolio-slider {
+    display: block !important;
+    width: 100% !important;
+    margin: 0 auto !important;
+  }
+  .ro-mob-pf-track {
+    position: relative !important;
+    width: 100% !important;
+  }
+  .ro-mob-pf-card {
+    display: none !important;
+    position: relative !important;
+    width: 100% !important;
+    min-height: 365px !important;
+    border-radius: 20px !important;
+    overflow: hidden !important;
+    border: 1px solid rgba(56, 189, 248, 0.28) !important;
+    box-shadow: 0 18px 42px rgba(4, 12, 34, 0.55) !important;
+    background: #0B1328 !important;
+    animation: roPfFadeIn 0.35s ease !important;
+  }
+  .ro-mob-pf-card.is-active {
+    display: flex !important;
+    flex-direction: column !important;
+    justify-content: flex-end !important;
+  }
+  @keyframes roPfFadeIn {
+    from { opacity: 0.35; transform: translateY(6px); }
+    to { opacity: 1; transform: translateY(0); }
+  }
+  .ro-mob-pf-bg {
+    position: absolute !important;
+    inset: 0 !important;
+    background-size: cover !important;
+    background-position: center !important;
+    z-index: 0 !important;
+  }
+  .ro-mob-pf-overlay {
+    position: absolute !important;
+    inset: 0 !important;
+    background: linear-gradient(180deg, rgba(5, 9, 20, 0.15) 0%, rgba(5, 9, 20, 0.65) 48%, rgba(5, 9, 20, 0.96) 100%) !important;
+    z-index: 1 !important;
+  }
+  .ro-mob-pf-arrow {
+    position: absolute !important;
+    top: 16px !important;
+    right: 16px !important;
+    width: 42px !important;
+    height: 42px !important;
+    border-radius: 50% !important;
+    background: linear-gradient(135deg, #0450F5 0%, #0EBEF6 100%) !important;
+    color: #FFFFFF !important;
+    display: flex !important;
+    align-items: center !important;
+    justify-content: center !important;
+    font-size: 16px !important;
+    z-index: 3 !important;
+    box-shadow: 0 6px 18px rgba(4, 80, 245, 0.45) !important;
+  }
+  .ro-mob-pf-body {
+    position: relative !important;
+    z-index: 2 !important;
+    padding: 20px 18px 20px !important;
+    text-align: left !important;
+  }
+  .ro-mob-pf-badge {
+    display: inline-block !important;
+    font-size: 11px !important;
+    font-weight: 600 !important;
+    letter-spacing: 0.06em !important;
+    text-transform: uppercase !important;
+    color: #38BDF8 !important;
+    background: rgba(56, 189, 248, 0.14) !important;
+    border: 1px solid rgba(56, 189, 248, 0.3) !important;
+    padding: 4px 10px !important;
+    border-radius: 999px !important;
+    margin-bottom: 10px !important;
+  }
+  .ro-mob-pf-title {
+    font-size: 20px !important;
+    line-height: 1.28 !important;
+    font-weight: 700 !important;
+    margin: 0 0 8px !important;
+  }
+  .ro-mob-pf-title a {
+    color: #FFFFFF !important;
+  }
+  .ro-mob-pf-desc {
+    font-size: 13.5px !important;
+    line-height: 1.55 !important;
+    color: #CBD5E1 !important;
+    margin: 0 0 14px !important;
+  }
+  .ro-mob-pf-link {
+    display: inline-flex !important;
+    align-items: center !important;
+    gap: 6px !important;
+    font-size: 13px !important;
+    font-weight: 600 !important;
+    color: #38BDF8 !important;
+  }
+  .ro-mob-pf-controls {
+    display: flex !important;
+    align-items: center !important;
+    justify-content: space-between !important;
+    margin-top: 16px !important;
+    padding: 0 2px !important;
+  }
+  .ro-mob-pf-dots {
+    display: flex !important;
+    align-items: center !important;
+    gap: 8px !important;
+  }
+  .ro-mob-pf-dot {
+    width: 9px !important;
+    height: 9px !important;
+    border-radius: 999px !important;
+    border: none !important;
+    padding: 0 !important;
+    background: rgba(148, 163, 184, 0.35) !important;
+    transition: all 0.25s ease !important;
+    cursor: pointer !important;
+  }
+  .ro-mob-pf-dot.is-active {
+    width: 24px !important;
+    background: linear-gradient(90deg, #0450F5, #0EBEF6) !important;
+  }
+  .ro-mob-pf-nav {
+    display: flex !important;
+    align-items: center !important;
+    gap: 8px !important;
+  }
+  .ro-mob-pf-counter {
+    font-size: 12px !important;
+    font-weight: 600 !important;
+    color: #94A3B8 !important;
+    margin-right: 4px !important;
+  }
+  .ro-mob-pf-btn {
+    width: 38px !important;
+    height: 38px !important;
+    border-radius: 10px !important;
+    border: 1px solid rgba(56, 189, 248, 0.38) !important;
+    background: rgba(11, 19, 40, 0.85) !important;
+    color: #38BDF8 !important;
+    font-size: 16px !important;
+    display: inline-flex !important;
+    align-items: center !important;
+    justify-content: center !important;
+    cursor: pointer !important;
+  }
+  .ro-mob-pf-btn:active {
+    background: #0450F5 !important;
+    color: #FFFFFF !important;
+  }
+}
+
+/* Mobile (<= 767px): All 7 Screenshot Fixes + Sitewide Compact App Polish */
+@media (max-width: 767px) {
+
+  /* FIX 1 (Image 1): CEO Pills left-to-right inline wrap (zero vertical stack waste) */
+  .ro-ceo-card__footer {
+    gap: 12px !important;
+  }
+  .ro-ceo-card__tags {
+    display: flex !important;
+    flex-direction: row !important;
+    flex-wrap: wrap !important;
+    align-items: center !important;
+    justify-content: flex-start !important;
+    gap: 6px !important;
+    width: 100% !important;
+  }
+  .ro-ceo-card__tags span {
+    display: inline-flex !important;
+    align-items: center !important;
+    width: auto !important;
+    flex: 0 0 auto !important;
+    padding: 4px 9px !important;
+    font-size: 10.5px !important;
+    line-height: 1.25 !important;
+    white-space: nowrap !important;
+  }
+  .ro-ceo-actions {
+    display: flex !important;
+    flex-direction: row !important;
+    flex-wrap: wrap !important;
+    align-items: center !important;
+    gap: 8px !important;
+  }
+  .ro-ceo-actions .ro-exp-badge-btn--lg {
+    padding: 7px 12px !important;
+    font-size: 11px !important;
+  }
+  .ro-ceo-actions .ro-ceo-btn {
+    padding: 9px 14px !important;
+    font-size: 12px !important;
+  }
+
+  /* FIX 2 (Image 2): Pricing Toggle Tabs (MONTHLY | YEARLY | PACKAGES) in ONE Horizontal Row */
+  .pricing-two__main-tab-box .tab-buttons,
+  .pricing-one__main-tab-box .tab-buttons {
+    display: inline-flex !important;
+    flex-direction: row !important;
+    flex-wrap: nowrap !important;
+    align-items: center !important;
+    justify-content: center !important;
+    width: auto !important;
+    max-width: 100% !important;
+    height: auto !important;
+    padding: 5px !important;
+    gap: 4px !important;
+    border-radius: 999px !important;
+    background: rgba(11, 19, 40, 0.9) !important;
+    border: 1px solid rgba(56, 189, 248, 0.28) !important;
+    margin: 0 auto 24px !important;
+  }
+  .pricing-two__main-tab-box,
+  .pricing-one__main-tab-box {
+    text-align: center !important;
+  }
+  .pricing-two__main-tab-box .tabs-content,
+  .pricing-one__main-tab-box .tabs-content {
+    text-align: left !important;
+  }
+  .pricing-two__main-tab-box .tab-buttons:before,
+  .pricing-one__main-tab-box .tab-buttons:before {
+    display: none !important;
+  }
+  .pricing-two__main-tab-box .tab-buttons .tab-btn,
+  .pricing-one__main-tab-box .tab-buttons .tab-btn {
+    margin: 0 !important;
+    width: auto !important;
+    flex: 0 0 auto !important;
+  }
+  .pricing-two__main-tab-box .tab-buttons .tab-btn span,
+  .pricing-one__main-tab-box .tab-buttons .tab-btn span {
+    padding: 8px 14px !important;
+    font-size: 11px !important;
+    line-height: 1.2 !important;
+    letter-spacing: 0.04em !important;
+    white-space: nowrap !important;
+    display: inline-block !important;
+    border-radius: 999px !important;
+  }
+
+  /* FIX 4 (Image 4): Process Section (01, 02, 03) Restored to Clean Original Vertical Layout */
+  .process-two {
+    padding: 56px 0 !important;
+  }
+  .process-two .row {
+    gap: 0 !important;
+    row-gap: 18px !important;
+  }
+  .process-two__single {
+    display: block !important;
+    text-align: center !important;
+    padding: 24px 18px !important;
+    margin: 0 !important;
+    border-radius: 18px !important;
+    background: rgba(11, 19, 40, 0.72) !important;
+    border: 1px solid rgba(56, 189, 248, 0.14) !important;
+  }
+  .process-two__count {
+    margin: 0 auto 14px !important;
+    width: 64px !important;
+    height: 64px !important;
+  }
+  .process-two__title {
+    font-size: 19px !important;
+    line-height: 1.3 !important;
+    margin: 0 0 8px !important;
+  }
+  .process-two__text {
+    font-size: 13.5px !important;
+    line-height: 1.6 !important;
+    margin: 0 !important;
+  }
+  .process-two__text br {
+    display: none !important;
+  }
+
+  /* FIX 5 (Image 5): About Us Button + Rameez Sadiq (CEO) Side-by-Side on ONE Row */
+  .why-choose-one__btn-and-client-info {
+    display: flex !important;
+    flex-direction: row !important;
+    flex-wrap: nowrap !important;
+    align-items: center !important;
+    justify-content: space-between !important;
+    gap: 10px !important;
+    padding-top: 16px !important;
+  }
+  .why-choose-one__btn-box {
+    margin: 0 !important;
+    flex-shrink: 0 !important;
+  }
+  .why-choose-one__btn-box .thm-btn {
+    padding: 10px 15px !important;
+    font-size: 12.5px !important;
+    white-space: nowrap !important;
+  }
+  .why-choose-one__client-box {
+    margin: 0 !important;
+    display: flex !important;
+    flex-direction: row !important;
+    align-items: center !important;
+    gap: 8px !important;
+    min-width: 0 !important;
+  }
+  .why-choose-one__client-img {
+    width: 40px !important;
+    height: 40px !important;
+    flex-shrink: 0 !important;
+  }
+  .why-choose-one__client-content h3 {
+    font-size: 14px !important;
+    line-height: 1.2 !important;
+    margin-bottom: 2px !important;
+    white-space: nowrap !important;
+  }
+  .why-choose-one__client-content span {
+    font-size: 11px !important;
+    line-height: 1.2 !important;
+    display: block !important;
+    white-space: nowrap !important;
+  }
+
+  /* FIX 6 (Image 6): Services Points — 2 Columns Side-by-Side + 3rd Group Centered Underneath */
+  .services-two {
+    padding: 52px 0 !important;
+  }
+  .services-two__services-list-single {
+    padding: 18px 14px !important;
+    margin-bottom: 14px !important;
+    border-radius: 16px !important;
+    background: rgba(11, 19, 40, 0.72) !important;
+    border: 1px solid rgba(56, 189, 248, 0.16) !important;
+    flex-direction: column !important;
+    align-items: stretch !important;
+    gap: 12px !important;
+  }
+  .services-two__count-and-title {
+    display: flex !important;
+    flex-direction: row !important;
+    align-items: center !important;
+    gap: 10px !important;
+    margin-bottom: 0 !important;
+  }
+  .services-two__title {
+    font-size: 17px !important;
+    line-height: 1.3 !important;
+    margin: 0 !important;
+  }
+  .services-two__title br {
+    display: none !important;
+  }
+  .services-two__service-list-box {
+    width: 100% !important;
+    margin: 0 !important;
+  }
+  .services-two__services-list-inner {
+    display: grid !important;
+    grid-template-columns: repeat(2, minmax(0, 1fr)) !important;
+    gap: 8px 12px !important;
+    width: 100% !important;
+    align-items: start !important;
+  }
+  .services-two__services-list-inner li {
+    max-width: 100% !important;
+    width: 100% !important;
+    margin-top: 0 !important;
+  }
+  .services-two__services-list-inner li + li {
+    margin-top: 0 !important;
+  }
+  .services-two__services-list-inner li p {
+    font-size: 12.5px !important;
+    line-height: 1.4 !important;
+    margin-bottom: 4px !important;
+  }
+  .services-two__services-list-inner li:nth-child(3) {
+    grid-column: 1 / -1 !important;
+    display: flex !important;
+    flex-direction: row !important;
+    flex-wrap: wrap !important;
+    align-items: center !important;
+    justify-content: center !important;
+    gap: 4px 18px !important;
+    padding-top: 8px !important;
+    margin-top: 2px !important;
+    border-top: 1px dashed rgba(56, 189, 248, 0.16) !important;
+  }
+  .services-two__services-list-inner li:nth-child(3) p {
+    margin-bottom: 0 !important;
+  }
+
+  /* FIX 7 (Image 7): Full-Width Natural Section Headings (No Awkward Narrow Line Breaks) */
+  .section-title {
+    width: 100% !important;
+    max-width: 100% !important;
+    margin-bottom: 24px !important;
+  }
+  .section-title__title {
+    width: 100% !important;
+    max-width: 100% !important;
+    margin-right: 0 !important;
+    font-size: 24px !important;
+    line-height: 1.3 !important;
+  }
+  .section-title__title br {
+    display: none !important;
+  }
+  .section-title__title .split-line,
+  .section-title__title .split-line > div {
+    display: inline !important;
+  }
+  .section-title__title .split-line::after {
+    content: " " !important;
+  }
+
+  /* Sitewide Inner-Page Mobile Polish (Tables, Buttons, Pagination, Forms) */
+  table {
+    display: block !important;
+    width: 100% !important;
+    overflow-x: auto !important;
+    -webkit-overflow-scrolling: touch !important;
+  }
+  .about-two__points-box {
+    margin-top: 16px !important;
+    margin-bottom: 16px !important;
+  }
+  .pricing-two__single,
+  .pricing-one__single {
+    padding: 22px 18px !important;
+  }
+  .blog-page .row,
+  .portfolio-page .row {
+    row-gap: 18px !important;
+  }
+}
+
+/* === AUTOWEBIX MOBILE POLISH V3 (6 SCREENSHOT FIXES) === */
+@media (max-width: 991px) {
+
+  /* FIX 4 (Image 4): Hero Section Top Padding so Header NEVER covers the Top Badge */
+  .main-slider-two .item {
+    padding-top: 112px !important;
+    padding-bottom: 36px !important;
+  }
+  .main-slider-two__content {
+    padding-top: 8px !important;
+  }
+
+  /* FIX 5 (Image 5): Search Popup Visible Close (X) Button + Clean Mobile Overlay */
+  .search-popup {
+    padding: 0 !important;
+  }
+  .search-popup .color-layer {
+    background: rgba(5, 9, 20, 0.92) !important;
+  }
+  .search-popup .close-search {
+    position: fixed !important;
+    top: 14px !important;
+    right: 14px !important;
+    width: 44px !important;
+    height: 44px !important;
+    border-radius: 12px !important;
+    background: rgba(11, 19, 40, 0.95) !important;
+    border: 1px solid rgba(56, 189, 248, 0.55) !important;
+    color: #FFFFFF !important;
+    font-size: 20px !important;
+    display: flex !important;
+    align-items: center !important;
+    justify-content: center !important;
+    z-index: 999999 !important;
+    cursor: pointer !important;
+    box-shadow: 0 6px 20px rgba(0, 0, 0, 0.45) !important;
+  }
+  .search-active .search-popup .close-search {
+    opacity: 1 !important;
+    visibility: visible !important;
+    transform: none !important;
+  }
+  .search-popup form {
+    position: relative !important;
+    top: auto !important;
+    left: auto !important;
+    transform: none !important;
+    width: calc(100% - 32px) !important;
+    max-width: 520px !important;
+    margin: 76px auto 0 !important;
+    padding: 0 !important;
+    z-index: 99999 !important;
+  }
+  .search-popup .form-group {
+    border-radius: 14px !important;
+    overflow: hidden !important;
+    box-shadow: 0 12px 32px rgba(4, 80, 245, 0.25) !important;
+  }
+
+  /* FIX 6 (Image 6): Mobile Nav Drawer — Zero Horizontal Scroll on Submenus + Single Clean Arrow */
+  .mobile-nav__content {
+    overflow-x: hidden !important;
+    overflow-y: auto !important;
+    width: 300px !important;
+    max-width: 86vw !important;
+    padding: 22px 18px 28px !important;
+  }
+  .mobile-nav__container,
+  .mobile-nav__container .main-menu__list,
+  .mobile-nav__container ul {
+    width: 100% !important;
+    max-width: 100% !important;
+    min-width: 0 !important;
+    margin-left: 0 !important;
+    margin-right: 0 !important;
+    padding-right: 0 !important;
+    box-sizing: border-box !important;
+  }
+  .mobile-nav__container ul ul {
+    position: static !important;
+    top: auto !important;
+    left: auto !important;
+    right: auto !important;
+    transform: none !important;
+    opacity: 1 !important;
+    visibility: visible !important;
+    box-shadow: none !important;
+    background: transparent !important;
+    border: none !important;
+    border-left: 2px solid rgba(56, 189, 248, 0.25) !important;
+    padding: 4px 0 6px 12px !important;
+    margin: 4px 0 8px 4px !important;
+  }
+  .mobile-nav__container li {
+    position: relative !important;
+    width: 100% !important;
+    display: block !important;
+  }
+  .mobile-nav__container li > a {
+    position: relative !important;
+    display: flex !important;
+    align-items: center !important;
+    justify-content: space-between !important;
+    width: 100% !important;
+    padding-right: 38px !important;
+    box-sizing: border-box !important;
+    white-space: normal !important;
+    word-break: break-word !important;
+    line-height: 1.4 !important;
+  }
+  /* Remove duplicate desktop flyout '>' pseudo-arrows inside mobile drawer */
+  .mobile-nav__container li > a::before,
+  .mobile-nav__container li > a::after,
+  .mobile-nav__container li.dropdown > a::before,
+  .mobile-nav__container li.dropdown > a::after {
+    display: none !important;
+    content: none !important;
+  }
+  .mobile-nav__container li > a > button {
+    position: absolute !important;
+    right: 0 !important;
+    top: 50% !important;
+    transform: translateY(-50%) !important;
+    width: 28px !important;
+    height: 28px !important;
+    margin: 0 !important;
+    flex-shrink: 0 !important;
+    border-radius: 6px !important;
+  }
+}
+
+@media (max-width: 767px) {
+
+  /* FIX 1 (Image 1): Home Blog Cards (Right-Column Cards) — Horizontal Author Pill, Zero Text Overlap */
+  .blog-two__single-two {
+    flex-direction: column !important;
+    padding: 16px !important;
+    gap: 14px !important;
+  }
+  .blog-two__img-two {
+    width: 100% !important;
+    max-width: 100% !important;
+  }
+  .blog-two__img-two img {
+    width: 100% !important;
+    height: 185px !important;
+    object-fit: cover !important;
+    border-radius: 14px !important;
+  }
+  .blog-two__content-two {
+    padding-left: 0 !important;
+    width: 100% !important;
+  }
+  .blog-two__user-two {
+    position: relative !important;
+    top: auto !important;
+    left: auto !important;
+    transform: none !important;
+    display: inline-flex !important;
+    flex-direction: row !important;
+    align-items: center !important;
+    flex-wrap: nowrap !important;
+    gap: 8px !important;
+    padding: 4px 12px 4px 4px !important;
+    margin: 0 0 12px 0 !important;
+    border-radius: 999px !important;
+    background: rgba(14, 190, 246, 0.08) !important;
+    border: 1px solid rgba(56, 189, 248, 0.25) !important;
+  }
+  .blog-two__user-two:before {
+    display: none !important;
+  }
+  .blog-two__user-two-img {
+    width: 28px !important;
+    height: 28px !important;
+    flex-shrink: 0 !important;
+  }
+  .blog-two__user-two-img img {
+    width: 28px !important;
+    height: 28px !important;
+    border-radius: 50% !important;
+    object-fit: cover !important;
+  }
+  .blog-two__user-two-title {
+    font-size: 12.5px !important;
+    line-height: 1.2 !important;
+    margin: 0 !important;
+    color: #E2E8F0 !important;
+    white-space: nowrap !important;
+  }
+  .blog-two__tags-two {
+    display: flex !important;
+    flex-wrap: wrap !important;
+    gap: 6px !important;
+    margin-bottom: 10px !important;
+  }
+  .blog-two__title-two {
+    font-size: 18px !important;
+    line-height: 1.35 !important;
+    margin-bottom: 10px !important;
+  }
+  .blog-two__meta-two {
+    display: flex !important;
+    flex-wrap: wrap !important;
+    gap: 12px !important;
+    margin-bottom: 14px !important;
+  }
+
+  /* FIX 2 (Image 2): About Us Button + Rameez Sadiq — Clean Tight Spacing (No Big Empty Middle Gap) */
+  .why-choose-one__btn-and-client-info {
+    display: flex !important;
+    flex-direction: row !important;
+    flex-wrap: nowrap !important;
+    align-items: center !important;
+    justify-content: flex-start !important;
+    gap: 16px !important;
+    padding-top: 16px !important;
+  }
+
+  /* FIX 3 (Image 3): 120K Satisfied Client Box — Full Width, Single Crisp Line */
+  .about-two__client-box {
+    width: 100% !important;
+    max-width: 100% !important;
+    position: relative !important;
+    left: auto !important;
+    right: auto !important;
+    bottom: auto !important;
+    display: flex !important;
+    flex-direction: row !important;
+    align-items: center !important;
+    justify-content: center !important;
+    gap: 14px !important;
+    padding: 14px 16px !important;
+    margin-top: 14px !important;
+    box-sizing: border-box !important;
+  }
+  .about-two__client-img-list {
+    flex-shrink: 0 !important;
+    margin: 0 !important;
+    display: flex !important;
+    align-items: center !important;
+  }
+  .about-two__client-text {
+    margin: 0 !important;
+    text-align: left !important;
+    font-size: 14px !important;
+    line-height: 1.3 !important;
+    white-space: nowrap !important;
+  }
+}
+
+/* === AUTOWEBIX MOBILE POLISH V4 (HERO FULL-SCREEN + SUBMENU IN-DRAWER FIX) === */
+@media (max-width: 991px) {
+
+  /* FIX 1 (Image 1): Full-Height Mobile Hero Below Header (Zero Clipping, Bold First Screen) */
+  .main-slider-two {
+    min-height: 100svh !important;
+    min-height: 640px !important;
+    overflow: hidden !important;
+  }
+  .main-slider-two .swiper-container,
+  .main-slider-two .swiper-wrapper,
+  .main-slider-two .swiper-slide {
+    min-height: 100svh !important;
+    min-height: 640px !important;
+  }
+  .main-slider-two .container {
+    padding-top: 142px !important;
+    padding-bottom: 225px !important;
+  }
+  .main-slider-two__sub-title-box {
+    margin-top: 4px !important;
+    margin-bottom: 18px !important;
+  }
+  .main-slider-two__title {
+    font-size: 30px !important;
+    line-height: 1.24 !important;
+    margin-bottom: 14px !important;
+  }
+  .main-slider-two__text {
+    font-size: 14.5px !important;
+    line-height: 1.6 !important;
+    margin-bottom: 26px !important;
+  }
+  .brand-two {
+    overflow: hidden !important;
+    padding-bottom: 8px !important;
+  }
+  .brand-two__right,
+  .brand-two__carousel {
+    overflow: hidden !important;
+  }
+
+  /* FIX 2 (Image 2): Mobile Drawer 3rd-Level Flyout Submenus Expand Cleanly Inside Drawer */
+  .mobile-nav__container .ro-has-flyout > ul.ro-flyout-menu,
+  .mobile-nav__container .ro-has-flyout:hover > ul.ro-flyout-menu,
+  .mobile-nav__container ul.ro-services-dropdown > li > ul.ro-flyout-menu,
+  .mobile-nav__container ul.ro-services-dropdown > li:hover > ul.ro-flyout-menu {
+    position: static !important;
+    top: auto !important;
+    left: auto !important;
+    right: auto !important;
+    bottom: auto !important;
+    width: 100% !important;
+    min-width: 0 !important;
+    max-width: 100% !important;
+    opacity: 1 !important;
+    visibility: visible !important;
+    transform: none !important;
+    background: rgba(14, 190, 246, 0.05) !important;
+    border: none !important;
+    border-left: 2px solid rgba(56, 189, 248, 0.45) !important;
+    border-radius: 0 8px 8px 0 !important;
+    box-shadow: none !important;
+    padding: 4px 0 6px 12px !important;
+    margin: 4px 0 8px 4px !important;
+  }
+  .mobile-nav__container ul.ro-flyout-menu > li {
+    border-bottom: 1px solid rgba(255, 255, 255, 0.06) !important;
+  }
+  .mobile-nav__container ul.ro-flyout-menu > li:last-child {
+    border-bottom: none !important;
+  }
+  .mobile-nav__container ul.ro-flyout-menu > li > a {
+    font-size: 13px !important;
+    color: #CBD5E1 !important;
+    padding: 8px 8px 8px 4px !important;
+    line-height: 1.35 !important;
+  }
+  .mobile-nav__container .ro-has-flyout > a::after,
+  .mobile-nav__container .ro-has-flyout:hover > a::after {
+    display: none !important;
+    content: none !important;
+  }
+}
+
+/* === AUTOWEBIX FULL-SITE INNER-PAGES RESPONSIVE POLISH V5 === */
+@media (max-width: 991px) {
+
+  /* 1. All Inner Pages — Page Header Banner Clears Fixed Mobile Header Cleanly */
+  .page-header {
+    padding: 132px 0 54px !important;
+    min-height: auto !important;
+    overflow: hidden !important;
+  }
+  .page-header__inner {
+    padding: 0 !important;
+  }
+  .page-header__inner h2,
+  .page-header__inner h1 {
+    font-size: 28px !important;
+    line-height: 1.25 !important;
+    margin-bottom: 10px !important;
+  }
+  .thm-breadcrumb {
+    display: inline-flex !important;
+    flex-wrap: wrap !important;
+    align-items: center !important;
+    justify-content: center !important;
+    gap: 6px !important;
+    font-size: 13px !important;
+  }
+  .page-header__shape-1,
+  .page-header__shape-2,
+  .page-header__shape-3 {
+    opacity: 0.35 !important;
+    pointer-events: none !important;
+  }
+
+  /* 2. Disable Desktop Sticky Sidebars on Tablet/Mobile so Nothing Overlaps */
+  .ro-sticky-col,
+  .ro-bd-sidebar,
+  .services-details__sidebar,
+  .portfolio-details__sidebar,
+  .contact-one__left {
+    position: static !important;
+    top: auto !important;
+  }
+
+  /* 3. Coming Soon & 404 — Clear Fixed Header Cleanly */
+  .ro-coming-soon {
+    padding: 126px 16px 56px !important;
+    min-height: 100svh !important;
+  }
+  .ro-404-sec {
+    padding: 122px 16px 56px !important;
+    min-height: 100svh !important;
+  }
+}
+
+@media (max-width: 767px) {
+
+  /* Global Inner-Page Section Rhythm & Zero Horizontal Overflow */
+  .about-four,
+  .why-choose-three,
+  .team-two,
+  .process-one,
+  .services-four,
+  .services-details,
+  .ro-service-videos,
+  .faq-two,
+  .pricing-one,
+  .portfolio-page,
+  .portfolio-details,
+  .ro-team-page-sec,
+  .ro-team-video-sec,
+  .ro-blog-grid-sec,
+  .ro-bd-sec,
+  .contact-one,
+  .ro-cat-overview,
+  .ro-cat-subservices,
+  .ro-cat-cta {
+    padding-top: 48px !important;
+    padding-bottom: 48px !important;
+  }
+
+  /* 4. About Page (.about-four, .process-one, .why-choose-three) */
+  .about-four__left,
+  .about-four__right,
+  .why-choose-three__left,
+  .why-choose-three__right {
+    margin-left: 0 !important;
+    margin-right: 0 !important;
+  }
+  .about-four__img img {
+    max-height: 270px !important;
+    width: 100% !important;
+    object-fit: cover !important;
+    border-radius: 16px !important;
+  }
+  .process-one__single {
+    display: block !important;
+    text-align: center !important;
+    padding: 22px 16px !important;
+    border-radius: 16px !important;
+    background: rgba(11, 19, 40, 0.72) !important;
+    border: 1px solid rgba(56, 189, 248, 0.14) !important;
+  }
+  .process-one__text br,
+  .why-choose-three__text br,
+  .about-four__text br {
+    display: none !important;
+  }
+
+  /* 5. 4 Dedicated Service Category Pages (Software, Cybersecurity, Cloud, Data) */
+  .ro-cat-visual {
+    margin-bottom: 20px !important;
+  }
+  .ro-cat-visual img {
+    height: 220px !important;
+    width: 100% !important;
+    object-fit: cover !important;
+    border-radius: 16px !important;
+  }
+  .ro-cat-metrics-row,
+  .ro-pd-metrics {
+    display: grid !important;
+    grid-template-columns: repeat(2, minmax(0, 1fr)) !important;
+    gap: 10px !important;
+    margin: 18px 0 !important;
+  }
+  .ro-cat-metric {
+    padding: 14px 12px !important;
+    border-radius: 14px !important;
+    text-align: center !important;
+  }
+  .ro-cat-actions {
+    display: grid !important;
+    grid-template-columns: 1fr 1fr !important;
+    gap: 10px !important;
+    width: 100% !important;
+  }
+  .ro-cat-actions .thm-btn,
+  .ro-cat-actions a {
+    width: 100% !important;
+    justify-content: center !important;
+    padding: 11px 10px !important;
+    font-size: 12.5px !important;
+    text-align: center !important;
+  }
+  .ro-subservice-card__img img {
+    height: 170px !important;
+    width: 100% !important;
+    object-fit: cover !important;
+  }
+  .ro-subservice-card__body {
+    padding: 16px !important;
+  }
+  .ro-cat-cta__box {
+    padding: 28px 18px !important;
+    border-radius: 18px !important;
+    text-align: center !important;
+  }
+
+  /* 6. Service Details (.services-details, .ro-service-videos, .ro-scope-clarity, .faq-two) */
+  .ro-scope-clarity {
+    gap: 14px !important;
+  }
+  .ro-scope-box--yes,
+  .ro-scope-box--no {
+    padding: 18px 16px !important;
+    border-radius: 16px !important;
+  }
+  .ro-service-videos video,
+  .ro-service-videos img,
+  .ro-pd-video-wrap video,
+  .ro-team-video-sec video {
+    width: 100% !important;
+    height: auto !important;
+    aspect-ratio: 16 / 9 !important;
+    object-fit: cover !important;
+    border-radius: 14px !important;
+  }
+  .faq-two .accrodion-title h4 {
+    font-size: 15px !important;
+    line-height: 1.4 !important;
+    padding-right: 28px !important;
+  }
+
+  /* 7. Portfolio & Portfolio Details */
+  .portfolio-page__single {
+    margin-bottom: 16px !important;
+  }
+  .ro-pd-tech-pills {
+    display: flex !important;
+    flex-direction: row !important;
+    flex-wrap: wrap !important;
+    gap: 6px !important;
+  }
+  .ro-pd-tech-pills span {
+    padding: 5px 10px !important;
+    font-size: 11.5px !important;
+    white-space: nowrap !important;
+  }
+  .ro-port-pagination,
+  .pg-pagination,
+  .blog-list__pagination {
+    display: flex !important;
+    flex-direction: row !important;
+    flex-wrap: nowrap !important;
+    align-items: center !important;
+    justify-content: center !important;
+    gap: 8px !important;
+  }
+
+  /* 8. Blog Grid & Blog Details */
+  .ro-port-filters {
+    display: flex !important;
+    flex-direction: row !important;
+    flex-wrap: wrap !important;
+    justify-content: center !important;
+    gap: 6px !important;
+    margin-bottom: 22px !important;
+  }
+  .ro-port-filter-btn {
+    padding: 7px 12px !important;
+    font-size: 12px !important;
+    white-space: nowrap !important;
+  }
+  .ro-blog-card__img img {
+    height: 185px !important;
+    width: 100% !important;
+    object-fit: cover !important;
+  }
+  .ro-blog-card__body {
+    padding: 16px !important;
+  }
+  .ro-article__h1 {
+    font-size: 24px !important;
+    line-height: 1.3 !important;
+  }
+  .ro-article__badges,
+  .ro-article__meta {
+    display: flex !important;
+    flex-wrap: wrap !important;
+    gap: 8px !important;
+  }
+  .ro-article__cover img {
+    height: 210px !important;
+    width: 100% !important;
+    object-fit: cover !important;
+    border-radius: 14px !important;
+  }
+  .ro-author-box {
+    flex-direction: row !important;
+    align-items: flex-start !important;
+    gap: 14px !important;
+    padding: 18px 16px !important;
+  }
+  .ro-author-box__avatar {
+    width: 56px !important;
+    height: 56px !important;
+    flex-shrink: 0 !important;
+  }
+  .ro-bd-sidebar {
+    margin-top: 28px !important;
+  }
+  .ro-bd-widget {
+    padding: 18px 16px !important;
+  }
+
+  /* 9. Contact Page & Inputs (Prevent iOS Auto-Zoom with 16px Font) */
+  .contact-one__form input,
+  .contact-one__form textarea,
+  .contact-one__form select,
+  .contact-two__form input,
+  .contact-two__form textarea {
+    font-size: 16px !important;
+  }
+  .google-map-one iframe,
+  .google-map__one {
+    height: 270px !important;
+    width: 100% !important;
+  }
+
+  /* 10. Coming Soon — 4-Column Single-Row Countdown Timer */
+  .ro-cs-card {
+    padding: 26px 18px !important;
+    border-radius: 20px !important;
+  }
+  .ro-cs-title {
+    font-size: 26px !important;
+    line-height: 1.25 !important;
+  }
+  .ro-cs-timer {
+    display: grid !important;
+    grid-template-columns: repeat(4, minmax(0, 1fr)) !important;
+    gap: 8px !important;
+    margin: 20px 0 !important;
+  }
+  .ro-cs-box {
+    padding: 12px 6px !important;
+    border-radius: 12px !important;
+  }
+  .ro-cs-box strong {
+    font-size: 22px !important;
+    line-height: 1.15 !important;
+  }
+  .ro-cs-box span {
+    font-size: 10.5px !important;
+  }
+  .ro-cs-form {
+    flex-direction: column !important;
+    gap: 10px !important;
+  }
+  .ro-cs-form input,
+  .ro-cs-form button {
+    width: 100% !important;
+    font-size: 15px !important;
+  }
+
+  /* 11. 404 Page — Centered 3D Orbit Bot + Side-by-Side Action Buttons */
+  .ro-404-wrap {
+    padding: 10px 4px !important;
+    text-align: center !important;
+  }
+  .ro-3d-stage {
+    transform: scale(0.84) !important;
+    transform-origin: center center !important;
+    margin: -10px auto 4px !important;
+    max-width: 100% !important;
+  }
+  .ro-404-code {
+    font-size: 48px !important;
+    line-height: 1.05 !important;
+  }
+  .ro-404-title {
+    font-size: 22px !important;
+    line-height: 1.3 !important;
+  }
+  .ro-404-btns {
+    display: grid !important;
+    grid-template-columns: 1fr 1fr !important;
+    gap: 10px !important;
+    width: 100% !important;
+  }
+  .ro-404-btns a,
+  .ro-404-btns .thm-btn {
+    width: 100% !important;
+    justify-content: center !important;
+    padding: 11px 10px !important;
+    font-size: 12.5px !important;
+    white-space: nowrap !important;
+  }
+
+  /* 12. Newsletter Bars Across All Inner Pages */
+  .newsletter-two,
+  .newsletter-one {
+    padding: 36px 0 !important;
+  }
+  .newsletter-two__inner,
+  .newsletter-one__inner {
+    padding: 24px 18px !important;
+    border-radius: 18px !important;
+  }
+  .newsletter-two__title,
+  .newsletter-one__title {
+    font-size: 22px !important;
+    line-height: 1.3 !important;
+  }
+  .newsletter-two__form,
+  .newsletter-one__form {
+    flex-direction: column !important;
+    gap: 10px !important;
+  }
+  .newsletter-two__form input,
+  .newsletter-one__form input {
+    width: 100% !important;
+    font-size: 16px !important;
+  }
+  .newsletter-two__form button,
+  .newsletter-one__form button {
+    width: 100% !important;
+    position: static !important;
+    transform: none !important;
+    justify-content: center !important;
+  }
+}
+
+/* === AUTOWEBIX MULTI-PASS QA AUDIT FIXES (V6) === */
+@media (max-width: 991px) {
+  /* Reset desktop horizontal margins caught in Pass 2 QA */
+  .blog-two__left,
+  .blog-two__right {
+    margin-left: 0 !important;
+    margin-right: 0 !important;
+  }
+  /* Hide rotated desktop Hero side rails on tablet/mobile */
+  .main-slider-two__menu,
+  .main-slider-two__social-box {
+    display: none !important;
+  }
+  /* Prevent oversized decorative background shapes (>= 400px) from causing horizontal overflow */
+  .site-footer-two,
+  .process-one,
+  .testimonial-two,
+  .newsletter-one,
+  .newsletter-two {
+    overflow-x: clip !important;
+  }
+  .site-footer-two__shape-1,
+  .site-footer-two__shape-3,
+  .process-one__shape-3,
+  .testimonial-two__shape-1,
+  .testimonial-two__shape-2,
+  .newsletter-one__shape-2,
+  .newsletter-one__shape-3 {
+    max-width: 100% !important;
+    pointer-events: none !important;
+  }
+}
+
+@media (max-width: 767px) {
+  /* Ensure zero horizontal scrollbar across every single inner section */
+  section,
+  footer {
+    overflow-x: clip !important;
+  }
+  .blog-two__user-img {
+    transform: none !important;
+  }
+  .portfolio-one__year {
+    display: none !important;
+  }
+  .contact-two__sliding-text-list li {
+    margin-left: 16px !important;
+    margin-right: 16px !important;
+  }
+}
+
+/* === AUTOWEBIX SITEWIDE MOBILE POLISH V7 (5 SCREENSHOT FIXES) === */
+@media (max-width: 991px) {
+
+  /* FIX 1A (Image 1): Slim, Sleek Mobile Header (~58px instead of 96px) */
+  .main-menu-two__left,
+  .stricky-header .main-menu-two__left {
+    padding: 11px 0 !important;
+  }
+  .main-menu-two__right,
+  .stricky-header .main-menu-two__right {
+    padding: 9px 0 !important;
+  }
+  .main-menu-two__wrapper-inner,
+  .stricky-header .main-menu-two__wrapper-inner {
+    min-height: 58px !important;
+    padding-top: 0 !important;
+    padding-bottom: 0 !important;
+  }
+  .main-menu-two__logo img,
+  .stricky-header .main-menu-two__logo img {
+    max-height: 30px !important;
+    width: auto !important;
+  }
+  .main-menu-two__search-box .search-toggler,
+  .mobile-nav__toggler {
+    width: 38px !important;
+    height: 38px !important;
+  }
+
+  /* FIX 1B (Image 1): Taller, Commanding Inner-Page Hero (.page-header) Across All 16 Inner Pages */
+  .page-header {
+    padding: 118px 0 88px !important;
+    min-height: 275px !important;
+    display: flex !important;
+    align-items: center !important;
+  }
+  .page-header__inner h2,
+  .page-header__inner h1 {
+    font-size: 30px !important;
+    line-height: 1.24 !important;
+    margin-bottom: 14px !important;
+  }
+
+  /* FIX 1C (Image 1): Taller, Bold Full-Screen Home Page Hero (.main-slider-two) */
+  .main-slider-two,
+  .main-slider-two .swiper-container,
+  .main-slider-two .swiper-wrapper,
+  .main-slider-two .swiper-slide {
+    min-height: 100svh !important;
+    min-height: 760px !important;
+  }
+  .main-slider-two .container {
+    padding-top: 122px !important;
+    padding-bottom: 275px !important;
+  }
+}
+
+@media (max-width: 767px) {
+
+  /* FIX 2 & 5 (Images 2 & 5): KPI Metric Cards Fill 100% of Their 50% Grid Column (Zero Skinny Pills!) */
+  .ro-cat-metrics-row,
+  .ro-pd-metrics {
+    display: grid !important;
+    grid-template-columns: repeat(2, minmax(0, 1fr)) !important;
+    gap: 12px !important;
+    margin: 20px 0 24px !important;
+    width: 100% !important;
+    margin-left: 0 !important;
+    margin-right: 0 !important;
+  }
+  .ro-cat-metrics-row > [class*="col-"],
+  .ro-pd-metrics > [class*="col-"] {
+    width: 100% !important;
+    max-width: 100% !important;
+    flex: none !important;
+    padding: 0 !important;
+    margin: 0 !important;
+  }
+  .ro-cat-metric {
+    width: 100% !important;
+    max-width: 100% !important;
+    height: 100% !important;
+    display: flex !important;
+    flex-direction: column !important;
+    align-items: center !important;
+    justify-content: center !important;
+    text-align: center !important;
+    padding: 16px 12px !important;
+    border-radius: 14px !important;
+    box-sizing: border-box !important;
+  }
+  .ro-cat-metric strong {
+    font-size: 22px !important;
+    line-height: 1.2 !important;
+    margin-bottom: 4px !important;
+    white-space: nowrap !important;
+  }
+  .ro-cat-metric span {
+    font-size: 12px !important;
+    line-height: 1.35 !important;
+    display: block !important;
+    white-space: normal !important;
+  }
+
+  /* FIX 3 (Image 3): Kill Desktop <br> Breaks Inside ALL Headings & Paragraphs Sitewide on Mobile */
+  h1 br,
+  h2 br,
+  h3 br,
+  h4 br,
+  h5 br,
+  p br {
+    display: none !important;
+  }
+  .portfolio-details__title,
+  .services-details__title-1,
+  .services-details__title-2,
+  .blog-details__title-1 {
+    width: 100% !important;
+    max-width: 100% !important;
+    font-size: 24px !important;
+    line-height: 1.3 !important;
+  }
+
+  /* FIX 4 (Image 4): Portfolio Details Meta (Clients, Budget, Locations, Industries, End Date) in 2-Column Grid */
+  .portfolio-details__portfolio-list-inner {
+    display: grid !important;
+    grid-template-columns: repeat(2, minmax(0, 1fr)) !important;
+    gap: 14px 12px !important;
+    margin-top: 18px !important;
+    padding-top: 18px !important;
+  }
+  .portfolio-details__portfolio-list,
+  .portfolio-details__portfolio-list-2 {
+    display: contents !important;
+  }
+  .portfolio-details__portfolio-list li {
+    display: flex !important;
+    flex-direction: row !important;
+    align-items: flex-start !important;
+    gap: 10px !important;
+    margin: 0 !important;
+    padding: 12px 10px !important;
+    border-radius: 14px !important;
+    background: rgba(11, 19, 40, 0.72) !important;
+    border: 1px solid rgba(56, 189, 248, 0.16) !important;
+    width: 100% !important;
+  }
+  .portfolio-details__portfolio-list li .icon {
+    width: 34px !important;
+    height: 34px !important;
+    min-width: 34px !important;
+    font-size: 14px !important;
+    flex-shrink: 0 !important;
+  }
+  .portfolio-details__portfolio-list li .content {
+    min-width: 0 !important;
+  }
+  .portfolio-details__portfolio-list li .content span {
+    font-size: 11px !important;
+    line-height: 1.2 !important;
+    display: block !important;
+    margin-bottom: 3px !important;
+  }
+  .portfolio-details__portfolio-list li .content p {
+    font-size: 13px !important;
+    line-height: 1.35 !important;
+    margin: 0 !important;
+    word-break: break-word !important;
+  }
+}
+
+/* ==========================================================================
+   AutoWebix UI — Dec 2026 (owner's ZIP as the reference style)
+   The site now uses the template's own look from the ZIP the owner sent:
+   its services rows, blog ribbons, colours and text. Only the small
+   defect fixes below are kept, plus the owner's own dropdown + footer.
+   ========================================================================== */
+
+/* 1. Headings: balanced line wraps (no dangling single words like "AI" alone
+   on a line). Typographic fix only; fonts, sizes and colours are the
+   template's own. */
+.section-title__title,
+.page-header__title,
+h1, h2 {
+  text-wrap: balance;
+}
+
+/* 2. Dropdowns bolder (owner request): the Services mega-menu + header
+   submenu links the owner asked to keep. */
+.main-menu .main-menu__list > li.megamenu ul.ro-mega-col__list > li > a,
+.stricky-header .main-menu__list > li.megamenu ul.ro-mega-col__list > li > a {
+  font-size: 13.5px !important;
+  font-weight: 600 !important;
+  color: #E2E8F0 !important;
+}
+.main-menu .main-menu__list > li > ul > li > a,
+.stricky-header .main-menu__list > li > ul > li > a {
+  font-weight: 600 !important;
+}
+.main-menu .main-menu__list > li > a,
+.stricky-header .main-menu__list > li > a {
+  font-weight: 600 !important;
+}
+
+/* 3. Pricing tab labels never split across two lines ("ONE-" / "TIME"). */
+.tab-btn {
+  white-space: nowrap !important;
+}
+
+/* 4. Services feature lists: the template forces each feature onto one
+   line (white-space: nowrap), so long features ("WordPress & WooCommerce")
+   overflowed into the next column. Let them wrap inside their own
+   column instead — layout, spacing and colours stay the template's. */
+.services-two__services-list-inner li p {
+  white-space: normal !important;
+}
+
+
+/* ==========================================================================
+   AutoWebix UI/UX Audit Fixes (Dec 2026) — Mobile Drawer Mega-Menu
+   ========================================================================== */
+@media (max-width: 1199px) {
+  .mobile-nav__content .main-menu__list > li.megamenu > ul.ro-mega-menu > li.ro-mega-col > a.ro-mega-col__title {
+    height: auto !important;
+    padding: 10px 0 6px !important;
+    font-size: 13px !important;
+    font-weight: 700 !important;
+    color: #38BDF8 !important;
+    text-transform: uppercase;
+    letter-spacing: 0.6px;
+  }
+  .mobile-nav__content .main-menu__list > li.megamenu > ul.ro-mega-menu > li.ro-mega-col > a.ro-mega-col__title > button {
+    display: none !important;
+  }
+  .mobile-nav__content .main-menu__list > li.megamenu ul.ro-mega-col__list > li > a {
+    height: auto !important;
+    line-height: 1.45 !important;
+    padding: 8px 0 !important;
+    font-size: 13.5px !important;
+    color: #E2E8F0 !important;
+  }
+  .mobile-nav__content .ro-mega-col__note {
+    padding: 8px 0 12px !important;
+  }
+}
+
+/* AutoWebix logo lockup (auth/legal pages) */
+
+
+/* ==========================================================================
+   FIX ROUND 2026-12-08 (Mahac feedback): new logo, header size/centering,
+   services dropdown overlay bug
+   ========================================================================== */
+
+/* --- New AutoWebix logo (Mahac's mark): icon + wordmark lockup --- */
+.aw-logo { display: inline-flex; align-items: center; gap: 11px; line-height: 0; }
+
+.aw-logo img { display: block; width: auto !important; max-height: none !important; }
+
+.aw-logo-icon {
+  height: 54px !important;
+  animation: awIconFloat 4.5s ease-in-out infinite;
+  filter: drop-shadow(0 0 7px rgba(56, 189, 248, .35));
+}
+
+.aw-logo-word { height: 33px !important; }
+
+  .aw-logo-icon { animation: none; }
+
+.main-menu-two__logo .aw-logo-icon, .stricky-header .aw-logo-icon { height: 54px !important; }
+
+.main-menu-two__logo .aw-logo-word, .stricky-header .aw-logo-word { height: 33px !important; }
+
+  .main-menu-two__logo .aw-logo-icon, .stricky-header .aw-logo-icon { height: 48px !important; }
+
+  .main-menu-two__logo .aw-logo-word, .stricky-header .aw-logo-word { height: 30px !important; }
+
+  .main-menu-two__logo .aw-logo-icon, .stricky-header .aw-logo-icon { height: 44px !important; }
+
+  .main-menu-two__logo .aw-logo-word, .stricky-header .aw-logo-word { height: 27px !important; }
+
+  .aw-logo { gap: 9px; }
+
+  .main-menu-two__logo .aw-logo-icon, .stricky-header .aw-logo-icon { height: 40px !important; }
+
+  .main-menu-two__logo .aw-logo-word, .stricky-header .aw-logo-word { height: 25px !important; }
+
+
+/* Footer / sidebar / mobile drawer / dashboards / auth logo sizes */
+.site-footer-two__logo .aw-logo-icon, .logo-box .aw-logo-icon { height: 46px !important; }
+
+.site-footer-two__logo .aw-logo-word, .logo-box .aw-logo-word { height: 28px !important; }
+
+.mobile-nav__content .logo-box .aw-logo-icon,
+.xs-sidebar-widget .logo .aw-logo-icon,
+.sidebar-info-contents .logo .aw-logo-icon { height: 44px !important; max-height: 44px !important; }
+
+.mobile-nav__content .logo-box .aw-logo-word,
+.xs-sidebar-widget .logo .aw-logo-word,
+.sidebar-info-contents .logo .aw-logo-word { height: 27px !important; max-height: 27px !important; }
+
+.dash-sidebar .aw-logo-icon, .auth-card .aw-logo-icon, .auth-logo .aw-logo-icon { height: 44px !important; }
+
+.dash-sidebar .aw-logo-word, .auth-card .aw-logo-word, .auth-logo .aw-logo-word { height: 27px !important; }
+
+
+/* --- Logo: balanced size, wordmark still clearly readable --- */
+.aw-logo-icon { height: 44px !important; animation-duration: 5s; }
+
+.aw-logo-word { height: 27px !important; }
+
+.main-menu-two__logo .aw-logo-icon, .stricky-header .aw-logo-icon { height: 44px !important; }
+
+.main-menu-two__logo .aw-logo-word, .stricky-header .aw-logo-word { height: 27px !important; }
+
+  .main-menu-two__logo .aw-logo-icon, .stricky-header .aw-logo-icon { height: 40px !important; }
+
+  .main-menu-two__logo .aw-logo-word, .stricky-header .aw-logo-word { height: 25px !important; }
+
+  .main-menu-two__logo .aw-logo-icon, .stricky-header .aw-logo-icon { height: 36px !important; }
+
+  .main-menu-two__logo .aw-logo-word, .stricky-header .aw-logo-word { height: 22px !important; }
+
+  .aw-logo { gap: 8px; }
+
+  .main-menu-two__logo .aw-logo-icon, .stricky-header .aw-logo-icon { height: 34px !important; }
+
+  .main-menu-two__logo .aw-logo-word, .stricky-header .aw-logo-word { height: 21px !important; }
+
+.mobile-nav__content .logo-box .aw-logo-icon { height: 38px !important; max-height: 38px !important; }
+
+.mobile-nav__content .logo-box .aw-logo-word { height: 24px !important; max-height: 24px !important; }
+
+  .main-menu-two__logo .aw-logo-word { height: 19px !important; }
+
+.stricky-header .aw-logo-icon { height: 36px !important; animation: none !important; }
+
+.stricky-header .aw-logo-word { height: 22px !important; }
+
+  .stricky-header .aw-logo-icon { height: 34px !important; }
+
+  .stricky-header .aw-logo-word { height: 21px !important; }
+
+
+/* Sticky logo: stronger selectors so compact size always wins in scrolled bar */
+.stricky-header .main-menu-two__logo .aw-logo-icon { height: 36px !important; max-height: 36px !important; }
+
+.stricky-header .main-menu-two__logo .aw-logo-word { height: 22px !important; max-height: 22px !important; }
+
+  .stricky-header .main-menu-two__logo .aw-logo-icon { height: 34px !important; max-height: 34px !important; }
+
+  .stricky-header .main-menu-two__logo .aw-logo-word { height: 21px !important; max-height: 21px !important; }
